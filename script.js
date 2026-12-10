@@ -7,7 +7,7 @@
 // =========================================================================
 // true  = Activa Black Friday (50% OFF en todo el catálogo y fichas)
 // false = Muestra los precios regulares normales
-window.BLACK_FRIDAY_ACTIVE = true;
+window.BLACK_FRIDAY_ACTIVE = false;
 
 document.addEventListener('DOMContentLoaded', () => {
     // 0. Black Friday / Catalog Price Rendering
