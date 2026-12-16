@@ -17,6 +17,16 @@ const ESTRATO_GALLERY = [
     // { src: 'assets/estrato/estrato01_02.jpg', alt: { es: '…', en: '…' } },
 ];
 
+// Capas de fondo animadas (SMIL): se pausan si el sistema pide reducir movimiento.
+document.addEventListener('DOMContentLoaded', () => {
+    const strata = document.querySelector('.estrato-strata');
+    if (!strata || typeof strata.pauseAnimations !== 'function') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => (mq.matches ? strata.pauseAnimations() : strata.unpauseAnimations());
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     const wrap = document.getElementById('eg-main-wrap');
     const img = document.getElementById('eg-main-img');

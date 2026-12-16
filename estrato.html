@@ -55,11 +55,29 @@
 
     <!-- 1. Presentación de la sub-marca -->
     <header class="estrato-hero">
+        <!-- Capas de fondo: la forma de cada onda cambia lentamente (SMIL, funciona en todos los navegadores)
+             y además derivan de lado (CSS). Con "reducir movimiento", estrato.js las pausa. -->
         <svg class="estrato-strata" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 120 C240 90 420 150 700 115 S1150 80 1440 112" />
-            <path class="t" d="M0 210 C260 175 460 245 760 205 S1180 180 1440 214" />
-            <path class="p" d="M0 300 C200 262 470 340 790 290 S1200 270 1440 305 L1440 360 C1220 335 980 385 700 350 S240 345 0 372 Z" />
-            <path d="M0 450 C300 420 520 470 820 440 S1250 425 1440 448" />
+            <path d="M0 120 C240 90 420 150 700 115 S1150 80 1440 112">
+                <animate attributeName="d" dur="17s" begin="-3s" repeatCount="indefinite" calcMode="spline"
+                    keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M0 120 C240 90 420 150 700 115 S1150 80 1440 112;M0 106 C240 126 420 116 700 132 S1150 106 1440 96;M0 130 C240 100 420 132 700 100 S1150 94 1440 124;M0 120 C240 90 420 150 700 115 S1150 80 1440 112" />
+            </path>
+            <path class="t" d="M0 210 C260 175 460 245 760 205 S1180 180 1440 214">
+                <animate attributeName="d" dur="21s" begin="-9s" repeatCount="indefinite" calcMode="spline"
+                    keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M0 210 C260 175 460 245 760 205 S1180 180 1440 214;M0 196 C260 218 460 208 760 226 S1180 202 1440 192;M0 220 C260 188 460 232 760 190 S1180 176 1440 226;M0 210 C260 175 460 245 760 205 S1180 180 1440 214" />
+            </path>
+            <path class="p" d="M0 300 C200 262 470 340 790 290 S1200 270 1440 305 L1440 360 C1220 335 980 385 700 350 S240 345 0 372 Z">
+                <animate attributeName="d" dur="26s" begin="-5s" repeatCount="indefinite" calcMode="spline"
+                    keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M0 300 C200 262 470 340 790 290 S1200 270 1440 305 L1440 360 C1220 335 980 385 700 350 S240 345 0 372 Z;M0 288 C200 302 470 298 790 312 S1200 292 1440 284 L1440 350 C1220 364 980 356 700 370 S240 352 0 358 Z;M0 308 C200 274 470 322 790 276 S1200 260 1440 316 L1440 372 C1220 340 980 376 700 338 S240 362 0 380 Z;M0 300 C200 262 470 340 790 290 S1200 270 1440 305 L1440 360 C1220 335 980 385 700 350 S240 345 0 372 Z" />
+            </path>
+            <path d="M0 450 C300 420 520 470 820 440 S1250 425 1440 448">
+                <animate attributeName="d" dur="19s" begin="-12s" repeatCount="indefinite" calcMode="spline"
+                    keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M0 450 C300 420 520 470 820 440 S1250 425 1440 448;M0 438 C300 458 520 446 820 462 S1250 446 1440 432;M0 458 C300 428 520 464 820 428 S1250 418 1440 458;M0 450 C300 420 520 470 820 440 S1250 425 1440 448" />
+            </path>
         </svg>
         <div class="container estrato-hero-inner">
             <div class="estrato-hero-top">
@@ -300,7 +318,7 @@
     </footer>
 
     <script src="script.js?v=13"></script>
-    <script src="estrato.js?v=1"></script>
+    <script src="estrato.js?v=2"></script>
 </body>
 
 </html>
