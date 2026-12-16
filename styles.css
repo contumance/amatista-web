@@ -2574,3 +2574,74 @@ strong {
     line-height: 1.4;
     margin: 0;
 }
+
+/* =========================================
+   ESTRATO (Amatista × Vórtice) — enlace de menú y bloque en portada
+   La página completa tiene sus estilos propios en estrato.html.
+   ========================================= */
+.nav-links a.nav-estrato {
+    color: #d8b4d6;
+}
+
+.nav-links a.nav-estrato.is-current {
+    color: var(--clr-text-main);
+}
+
+.estrato-teaser {
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(142, 63, 138, 0.16), transparent 60%),
+        linear-gradient(180deg, var(--clr-bg-dark) 0%, #0E0D0C 18%, #0E0D0C 82%, var(--clr-bg-dark) 100%);
+    border-top: 1px solid var(--clr-border);
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.estrato-teaser-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.estrato-teaser-visual {
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(142, 63, 138, 0.18);
+    transition: transform var(--trans-normal), box-shadow var(--trans-normal);
+}
+
+.estrato-teaser-visual:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.6), 0 0 80px rgba(142, 63, 138, 0.28);
+}
+
+.estrato-teaser-visual img {
+    width: 100%;
+    height: auto;
+}
+
+.estrato-teaser-text .section-title {
+    margin-bottom: 1rem;
+}
+
+.estrato-teaser-tag {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    color: #CFC6BA;
+    margin-bottom: 1.25rem;
+}
+
+.estrato-teaser-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+@media (max-width: 900px) {
+    .estrato-teaser-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.25rem;
+    }
+}
