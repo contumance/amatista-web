@@ -4,390 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ESTRATO — Amatista × Vórtice</title>
+    <title>ESTRATO #01 — Controlador MIDI · Amatista × Vórtice</title>
     <meta name="description"
-        content="ESTRATO: objetos musicales de colección diseñados y desarrollados en Uruguay por Amatista y Vórtice. ESTRATO #01, controlador MIDI de madera y resina epoxi violeta con seis footswitches.">
+        content="ESTRATO #01: controlador MIDI de madera y resina epoxi con seis footswitches, diseñado y desarrollado en Uruguay por Amatista y Vórtice. Pieza única, USD 220.">
     <meta property="og:title" content="ESTRATO #01 — Amatista × Vórtice">
-    <meta property="og:description" content="Capas de materia. Capas de tecnología. Controlador MIDI de madera y resina, pieza única.">
+    <meta property="og:description"
+        content="Capas de materia. Capas de tecnología. Controlador MIDI de madera y resina, pieza única. USD 220.">
     <meta property="og:image" content="https://amatista-efectos.online/assets/estrato_01.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Archivo:wght@500;800&family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Archivo:wght@800&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=9">
+    <link rel="stylesheet" href="styles.css?v=10">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
-    <style>
-        /* ESTRATO — sub-marca Amatista × Vórtice. Estilos acotados a .estrato
-           para no interferir con el sistema de diseño de Amatista. */
-        body.estrato-page {
-            background: #0E0D0C;
-        }
-
-        .estrato {
-            --e-bg: #0E0D0C;
-            --e-ink: #E9E3D9;
-            --e-soft: #CFC6BA;
-            --e-mute: #8C847B;
-            --e-taupe: #A08270;
-            --e-plum: #8E3F8A;
-            --e-plum-light: #C9A2C9;
-            --e-line: #2A2522;
-            --e-card: #171513;
-            background: var(--e-bg);
-            color: var(--e-ink);
-            font: 16px/1.55 Inter, system-ui, sans-serif;
-            overflow-x: clip;
-            padding-top: 90px;
-        }
-
-        .estrato p {
-            margin: 0;
-            font-size: inherit;
-            color: inherit;
-            line-height: inherit;
-        }
-
-        .estrato .e-wrap {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding-inline: 28px;
-        }
-
-        .estrato .mono {
-            font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 11px;
-            letter-spacing: .16em;
-            text-transform: uppercase;
-            color: var(--e-mute);
-        }
-
-        .estrato .serif {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-style: italic;
-            font-weight: 400;
-        }
-
-        /* Hero */
-        .e-hero {
-            padding-top: 48px;
-        }
-
-        .e-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-
-        .e-top .mono {
-            text-align: right;
-            line-height: 1.7;
-        }
-
-        .e-hero h1 {
-            margin: 36px 0 0;
-            font-family: Archivo, Inter, sans-serif;
-            font-weight: 800;
-            font-size: clamp(52px, 14vw, 168px);
-            line-height: .9;
-            letter-spacing: -.04em;
-            white-space: nowrap;
-            text-transform: none;
-            color: var(--e-ink);
-        }
-
-        .e-hero-foot {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 16px 32px;
-        }
-
-        .e-tag {
-            margin-top: 22px !important;
-            font-size: clamp(26px, 4vw, 40px) !important;
-            line-height: 1.1 !important;
-            color: var(--e-soft) !important;
-        }
-
-        .e-by {
-            color: var(--e-taupe) !important;
-            padding-bottom: 6px;
-        }
-
-        .e-rise {
-            opacity: 0;
-            transform: translateY(10px);
-            animation: e-rise .9s cubic-bezier(.2, .7, .2, 1) forwards;
-        }
-
-        .e-hero .e-rise:nth-child(2) { animation-delay: .08s; }
-        .e-hero .e-rise:nth-child(3) { animation-delay: .16s; }
-
-        @keyframes e-rise {
-            to { opacity: 1; transform: none; }
-        }
-
-        /* Producto */
-        .e-product {
-            margin-top: 48px;
-        }
-
-        .e-product img {
-            display: block;
-            width: 100%;
-            height: auto;
-            border-radius: 6px;
-        }
-
-        .e-cap {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
-            padding-top: 14px;
-        }
-
-        .e-cap b {
-            font-weight: 600;
-            font-size: 17px;
-            letter-spacing: .06em;
-            color: var(--e-ink);
-        }
-
-        .e-desc {
-            margin-top: 18px !important;
-            max-width: 680px;
-            color: var(--e-soft) !important;
-            font-size: 17px !important;
-        }
-
-        /* Secciones con línea superior */
-        .estrato .e-block {
-            margin-top: 72px;
-            padding-top: 28px;
-            /* línea superior alineada con el contenido (sin el padding lateral) */
-            background: linear-gradient(var(--e-line), var(--e-line)) top center / calc(100% - 56px) 1px no-repeat;
-        }
-
-        .e-words {
-            margin-top: 26px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: baseline;
-            gap: 10px 22px;
-            text-align: center;
-            max-width: 760px;
-            margin-inline: auto;
-        }
-
-        .e-words .a { font-size: 22px; font-weight: 500; }
-        .e-words .b { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 24px; color: var(--e-soft); }
-        .e-words .c { font-size: 15px; color: var(--e-soft); }
-        .e-words .p { color: var(--e-plum-light); }
-
-        .e-duo {
-            margin-top: 22px;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .e-card {
-            background: var(--e-card);
-            border: 1px solid var(--e-line);
-            border-radius: 14px;
-            padding: 20px 18px;
-        }
-
-        .e-card h2 {
-            margin: 0;
-            font-size: 17px;
-            font-weight: 600;
-            letter-spacing: .06em;
-            text-transform: none;
-            color: var(--e-ink);
-        }
-
-        .e-card .role {
-            margin: 4px 0 14px !important;
-            color: var(--e-taupe) !important;
-            font-size: 10px !important;
-        }
-
-        .e-card p:not(.role) {
-            font-size: 14px !important;
-            line-height: 1.5 !important;
-            color: #A69D92 !important;
-        }
-
-        .e-card a {
-            display: inline-block;
-            margin-top: 14px;
-            color: var(--e-plum-light);
-            font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 11px;
-            letter-spacing: .04em;
-            overflow-wrap: anywhere;
-        }
-
-        .e-card a:hover { color: var(--e-ink); }
-
-        /* Cómo adquirir */
-        .e-buy-grid {
-            margin-top: 22px;
-            display: grid;
-            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-            gap: 32px;
-            align-items: start;
-        }
-
-        .e-buy h2 {
-            margin: 0;
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-style: italic;
-            font-weight: 400;
-            font-size: clamp(30px, 4.4vw, 44px);
-            line-height: 1.08;
-            text-transform: none;
-            letter-spacing: 0;
-            color: var(--e-ink);
-        }
-
-        .e-buy-text {
-            margin-top: 16px !important;
-            color: var(--e-soft) !important;
-            max-width: 520px;
-        }
-
-        .e-steps {
-            margin: 22px 0 0;
-            padding: 0;
-            list-style: none;
-            counter-reset: e-step;
-        }
-
-        .e-steps li {
-            counter-increment: e-step;
-            display: flex;
-            gap: 14px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--e-line);
-            color: var(--e-soft);
-            font-size: 15px;
-        }
-
-        .e-steps li::before {
-            content: "0" counter(e-step);
-            font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 11px;
-            letter-spacing: .12em;
-            color: var(--e-taupe);
-            padding-top: 4px;
-        }
-
-        .e-ig {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .e-ig-btn {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 18px 20px;
-            border: 1px solid var(--e-line);
-            border-radius: 14px;
-            background: var(--e-card);
-            color: var(--e-ink);
-            transition: border-color .2s, background .2s, transform .2s;
-        }
-
-        .e-ig-btn:hover {
-            border-color: var(--e-plum);
-            background: #1d1719;
-            transform: translateY(-1px);
-        }
-
-        .e-ig-btn.primary {
-            background: var(--e-plum);
-            border-color: var(--e-plum);
-        }
-
-        .e-ig-btn.primary:hover {
-            background: #a04b9b;
-            border-color: #a04b9b;
-        }
-
-        .e-ig-btn svg {
-            flex: none;
-        }
-
-        .e-ig-btn .who {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.3;
-        }
-
-        .e-ig-btn .who b {
-            font-weight: 600;
-            letter-spacing: .04em;
-        }
-
-        .e-ig-btn .who span {
-            font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 11px;
-            letter-spacing: .06em;
-            opacity: .75;
-        }
-
-        .e-ig-btn .arrow {
-            margin-left: auto;
-            opacity: .7;
-        }
-
-        .e-ig-note {
-            color: var(--e-mute) !important;
-            font-size: 13px !important;
-            margin-top: 4px !important;
-        }
-
-        /* Cierre de marca */
-        .e-sign {
-            margin-top: 80px;
-            padding: 32px 28px 64px;
-            border-top: 1px solid var(--e-line);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-            text-align: center;
-        }
-
-        .e-sign .serif {
-            font-size: 22px;
-            color: var(--e-soft);
-        }
-
-        .e-sign .ink { color: var(--e-ink); }
-
-        @media (max-width: 760px) {
-            .e-buy-grid { grid-template-columns: minmax(0, 1fr); }
-            .e-product .e-wrap.e-img-wrap { padding-inline: 0; }
-            .e-product img { border-radius: 0; }
-        }
-
-        @media (max-width: 380px) {
-            .e-duo { grid-template-columns: minmax(0, 1fr); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .e-rise { animation: none; opacity: 1; transform: none; }
-        }
-    </style>
 </head>
 
 <body class="estrato-page">
@@ -423,11 +53,17 @@
         </div>
     </nav>
 
-    <main class="estrato">
-
-        <section class="e-hero e-wrap">
-            <div class="e-top e-rise">
-                <svg width="58" height="58" viewBox="0 0 58 58" role="img"
+    <!-- 1. Presentación de la sub-marca -->
+    <header class="estrato-hero">
+        <svg class="estrato-strata" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 120 C240 90 420 150 700 115 S1150 80 1440 112" />
+            <path class="t" d="M0 210 C260 175 460 245 760 205 S1180 180 1440 214" />
+            <path class="p" d="M0 300 C200 262 470 340 790 290 S1200 270 1440 305 L1440 360 C1220 335 980 385 700 350 S240 345 0 372 Z" />
+            <path d="M0 450 C300 420 520 470 820 440 S1250 425 1440 448" />
+        </svg>
+        <div class="container estrato-hero-inner">
+            <div class="estrato-hero-top">
+                <svg class="estrato-mark" width="58" height="58" viewBox="0 0 58 58" role="img"
                     aria-label="Logotipo de ESTRATO: sección geológica en capas">
                     <rect x=".5" y=".5" width="57" height="57" fill="none" stroke="#E9E3D9" />
                     <path d="M0 14 C12 10 22 17 34 13 S52 10 58 13" fill="none" stroke="#E9E3D9" stroke-width="1.5" />
@@ -436,127 +72,189 @@
                         fill="#8E3F8A" />
                     <path d="M0 50 C14 47 26 53 40 49 S54 48 58 50" fill="none" stroke="#E9E3D9" stroke-width="1.5" />
                 </svg>
-                <span class="mono" data-i18n="estrato-collection">Nº 01<br>Colección</span>
+                <span class="section-eyebrow estrato-eyebrow" data-i18n="estrato-hero-eyebrow">Nº 01 · Colección ·
+                    Amatista × Vórtice</span>
             </div>
-            <h1 class="e-rise">ESTRATO</h1>
-            <div class="e-hero-foot e-rise">
-                <p class="e-tag serif" data-i18n="estrato-tagline">Capas de materia.<br>Capas de tecnología.</p>
-                <p class="e-by mono">Amatista × Vórtice</p>
+            <h1 class="estrato-wordmark">ESTRATO</h1>
+            <div class="estrato-hero-foot">
+                <p class="estrato-serif estrato-tagline" data-i18n="estrato-tagline">Capas de materia.<br>Capas de
+                    tecnología.</p>
+                <p class="estrato-hero-intro" data-i18n="estrato-hero-intro">Una línea de objetos musicales de
+                    colección, diseñados y desarrollados en Uruguay. Amatista pone la tecnología; Vórtice, la
+                    materia.</p>
             </div>
-        </section>
+        </div>
+    </header>
 
-        <section class="e-product">
-            <div class="e-wrap e-img-wrap">
-                <img src="assets/estrato_01.jpg" width="1100" height="553" decoding="async"
-                    alt="ESTRATO #01: controlador MIDI de madera clara con vetas de resina epoxi violeta y seis footswitches en dos filas de tres">
-            </div>
-            <div class="e-wrap">
-                <div class="e-cap"><b>ESTRATO #01</b><span class="mono" data-i18n="estrato-kind">Controlador
-                        MIDI</span></div>
-                <p class="e-desc" data-i18n="estrato-desc">El resultado de una cuidadosa selección de materiales, una
-                    construcción de calidad y un diseño boutique. Cada unidad es una pieza única, concebida para ofrecer
-                    la máxima comodidad y personalidad en tu home studio, sin renunciar a la robustez y exigencia que
-                    demanda el escenario.</p>
-            </div>
-        </section>
+    <!-- 2. Ficha de producto (mismo esquema que las fichas de plugins) -->
+    <section class="section estrato-product-section" id="estrato-01">
+        <div class="container">
+            <div class="plugin-single-grid">
+                <div class="plugin-gallery estrato-gallery">
+                    <div class="main-image-container estrato-main" id="eg-main-wrap" role="button" tabindex="0"
+                        aria-label="Ampliar imagen">
+                        <img src="assets/estrato_01.jpg" id="eg-main-img" width="1100" height="553" decoding="async"
+                            alt="ESTRATO #01: controlador MIDI de madera clara con vetas de resina epoxi violeta y seis footswitches">
+                        <button class="estrato-nav-arrow prev" id="eg-prev" aria-label="Anterior"
+                            hidden>&#8249;</button>
+                        <button class="estrato-nav-arrow next" id="eg-next" aria-label="Siguiente"
+                            hidden>&#8250;</button>
+                        <span class="zoom-hint" data-i18n="zoom-hint">🔍 Clic para ampliar</span>
+                        <span class="estrato-counter" id="eg-counter" hidden></span>
+                    </div>
+                    <div class="gallery-thumbnails estrato-thumbs" id="eg-thumbs"></div>
+                </div>
 
-        <section class="e-block e-wrap">
-            <span class="mono" data-i18n="estrato-concepts">Conceptos</span>
-            <div class="e-words">
-                <span class="mono">Firmware</span>
-                <span class="a" data-i18n="estrato-w-midi">Controlador MIDI</span>
-                <span class="b p" data-i18n="estrato-w-resin">resina epoxi</span>
-                <span class="c" data-i18n="estrato-w-elec">Electrónica</span>
-                <span class="b" data-i18n="estrato-w-wood">madera</span>
-                <span class="mono">USB-MIDI</span>
-                <span class="a">6 footswitches</span>
-                <span class="c" data-i18n="estrato-w-arch">Arquitectura MIDI</span>
-                <span class="mono" data-i18n="estrato-w-config">Configuración</span>
-                <span class="b" data-i18n="estrato-w-design">diseño material</span>
-                <span class="c" data-i18n="estrato-w-finish">Terminaciones</span>
-                <span class="mono" data-i18n="estrato-w-prog">Programación</span>
-                <span class="b" data-i18n="estrato-w-piece">pieza de colección</span>
-            </div>
-        </section>
+                <div class="plugin-extended-info">
+                    <h3 class="family-label estrato-family" data-i18n="estrato-family">ESTRATO · Controlador MIDI</h3>
+                    <div class="title-wrap">
+                        <h1>ESTRATO #01</h1>
+                        <span class="tag tag-estrato" data-i18n="estrato-badge">Pieza única</span>
+                    </div>
 
-        <section class="e-block e-wrap">
-            <span class="mono" data-i18n="estrato-collab">Colaboración</span>
-            <div class="e-duo">
-                <div class="e-card">
-                    <h2>AMATISTA</h2>
-                    <p class="role mono" data-i18n="estrato-role-tech">Tecnología</p>
+                    <div class="price-wrap">
+                        <span class="price-large">$220.00 USD</span>
+                    </div>
+
+                    <p class="extended-desc" data-i18n="estrato-desc">El resultado de una cuidadosa selección de
+                        materiales, una construcción de calidad y un diseño boutique. Cada unidad es una pieza única,
+                        concebida para ofrecer la máxima comodidad y personalidad en tu home studio, sin renunciar a la
+                        robustez y exigencia que demanda el escenario.</p>
+
+                    <div class="features-box estrato-features">
+                        <h4 data-i18n="estrato-features-title">Características</h4>
+                        <ul class="features-list-extended">
+                            <li data-i18n="estrato-feat-1">6 footswitches en dos filas de tres</li>
+                            <li data-i18n="estrato-feat-2">Conexión USB-MIDI</li>
+                            <li data-i18n="estrato-feat-3">Carcasa de madera con vetas de resina epoxi</li>
+                            <li data-i18n="estrato-feat-4">Firmware y arquitectura MIDI propios de Amatista</li>
+                            <li data-i18n="estrato-feat-5">Fabricación artesanal de Vórtice: no hay dos iguales</li>
+                        </ul>
+                    </div>
+
+                    <div class="action-box estrato-action" id="adquirir">
+                        <p class="estrato-action-title" data-i18n="estrato-buy-lead">La venta se coordina por mensaje
+                            directo en Instagram.</p>
+                        <a class="btn btn-primary btn-block glow-effect estrato-ig" href="https://ig.me/m/amatista.efectos"
+                            target="_blank" rel="noopener">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4.2" />
+                                <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                            <span data-i18n="estrato-ig-amatista">Escribir a Amatista</span>
+                        </a>
+                        <a class="btn btn-secondary btn-block estrato-ig estrato-ig-vortice"
+                            href="https://ig.me/m/vortice.custom.guitars" target="_blank" rel="noopener">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4.2" />
+                                <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                            <span data-i18n="estrato-ig-vortice">Escribir a Vórtice</span>
+                        </a>
+                        <p class="estrato-action-note" data-i18n="estrato-ig-note">Unidades limitadas. Precio en
+                            dólares; el envío se coordina según tu destino.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Colaboración y conceptos -->
+    <section class="section estrato-collab-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow estrato-eyebrow" data-i18n="estrato-collab">Colaboración</span>
+                <h2 class="section-title center" data-i18n="estrato-collab-title">Dos oficios, <span
+                        class="estrato-highlight">una pieza</span></h2>
+            </div>
+            <div class="estrato-duo">
+                <article class="estrato-card">
+                    <span class="estrato-role" data-i18n="estrato-role-tech">Tecnología</span>
+                    <h3>AMATISTA</h3>
                     <p data-i18n="estrato-amatista-desc">Electrónica, firmware, arquitectura MIDI, programación y
                         configuración.</p>
                     <a href="https://www.instagram.com/amatista.efectos/" target="_blank"
                         rel="noopener">@amatista.efectos ↗</a>
-                </div>
-                <div class="e-card">
-                    <h2>VÓRTICE</h2>
-                    <p class="role mono" data-i18n="estrato-role-matter">Materia</p>
+                </article>
+                <div class="estrato-duo-x" aria-hidden="true">×</div>
+                <article class="estrato-card estrato-card-matter">
+                    <span class="estrato-role" data-i18n="estrato-role-matter">Materia</span>
+                    <h3>VÓRTICE</h3>
                     <p data-i18n="estrato-vortice-desc">Diseño material, fabricación de carcasas, madera, resina y
                         terminaciones.</p>
                     <a href="https://www.instagram.com/vortice.custom.guitars/" target="_blank"
                         rel="noopener">@vortice.custom.guitars ↗</a>
-                </div>
+                </article>
             </div>
-        </section>
 
-        <section class="e-block e-wrap e-buy" id="adquirir">
-            <span class="mono" data-i18n="estrato-buy-eyebrow">Cómo adquirir</span>
-            <div class="e-buy-grid">
-                <div>
-                    <h2 data-i18n="estrato-buy-title">Cada ESTRATO se coordina<br>de forma personal.</h2>
-                    <p class="e-buy-text" data-i18n="estrato-buy-text">Por ahora la venta de ESTRATO #01 se realiza
-                        directamente por mensaje privado en Instagram, con Amatista o con Vórtice. Así acordamos
-                        contigo disponibilidad, precio, envío y la configuración de tu unidad.</p>
-                    <ol class="e-steps">
-                        <li data-i18n="estrato-step-1">Escríbenos por Instagram a cualquiera de las dos cuentas.</li>
-                        <li data-i18n="estrato-step-2">Coordinamos disponibilidad, precio, pago y envío.</li>
-                        <li data-i18n="estrato-step-3">Recibes tu pieza única, lista para configurar.</li>
-                    </ol>
-                </div>
-                <div class="e-ig">
-                    <a class="e-ig-btn primary" href="https://ig.me/m/amatista.efectos" target="_blank"
-                        rel="noopener">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2" y="2" width="20" height="20" rx="5" />
-                            <circle cx="12" cy="12" r="4.2" />
-                            <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none" />
-                        </svg>
-                        <span class="who"><b data-i18n="estrato-ig-amatista">Escribir a Amatista</b><span>@amatista.efectos</span></span>
-                        <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="e-ig-btn" href="https://ig.me/m/vortice.custom.guitars" target="_blank" rel="noopener">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2" y="2" width="20" height="20" rx="5" />
-                            <circle cx="12" cy="12" r="4.2" />
-                            <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none" />
-                        </svg>
-                        <span class="who"><b data-i18n="estrato-ig-vortice">Escribir a Vórtice</b><span>@vortice.custom.guitars</span></span>
-                        <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <p class="e-ig-note" data-i18n="estrato-ig-note">Unidades limitadas. Cada pieza es única: la veta de
-                        la madera y la resina cambian de una unidad a otra.</p>
-                </div>
+            <div class="estrato-words" aria-label="Conceptos">
+                <span class="m">Firmware</span>
+                <span class="a" data-i18n="estrato-w-midi">Controlador MIDI</span>
+                <span class="s p" data-i18n="estrato-w-resin">resina epoxi</span>
+                <span class="c" data-i18n="estrato-w-elec">Electrónica</span>
+                <span class="s" data-i18n="estrato-w-wood">madera</span>
+                <span class="m">USB-MIDI</span>
+                <span class="a">6 footswitches</span>
+                <span class="c" data-i18n="estrato-w-arch">Arquitectura MIDI</span>
+                <span class="m" data-i18n="estrato-w-config">Configuración</span>
+                <span class="s" data-i18n="estrato-w-design">diseño material</span>
+                <span class="c" data-i18n="estrato-w-finish">Terminaciones</span>
+                <span class="m" data-i18n="estrato-w-prog">Programación</span>
+                <span class="s p" data-i18n="estrato-w-piece">pieza de colección</span>
             </div>
-        </section>
-
-        <div class="e-sign">
-            <svg width="34" height="34" viewBox="0 0 58 58" aria-hidden="true">
-                <rect x=".5" y=".5" width="57" height="57" fill="none" stroke="#E9E3D9" stroke-width="1.6" />
-                <path d="M0 14 C12 10 22 17 34 13 S52 10 58 13" fill="none" stroke="#E9E3D9" stroke-width="2.4" />
-                <path d="M0 24 C14 20 24 27 36 23 S50 21 58 24" fill="none" stroke="#A08270" stroke-width="2.4" />
-                <path d="M0 33 C10 29 24 38 38 32 S52 30 58 34 L58 42 C48 39 38 44 26 40 S8 39 0 43 Z"
-                    fill="#8E3F8A" />
-                <path d="M0 50 C14 47 26 53 40 49 S54 48 58 50" fill="none" stroke="#E9E3D9" stroke-width="2.4" />
-            </svg>
-            <span class="serif" data-i18n="estrato-tagline-inline">Capas de materia. Capas de tecnología.</span>
-            <span class="mono" data-i18n="estrato-made-in">Diseñado y desarrollado en Uruguay</span>
-            <span class="mono ink">Amatista × Vórtice</span>
         </div>
-    </main>
+    </section>
+
+    <!-- 4. Cómo adquirir -->
+    <section class="section estrato-buy-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow estrato-eyebrow" data-i18n="estrato-buy-eyebrow">Cómo adquirir</span>
+                <h2 class="section-title center" data-i18n="estrato-buy-title">Cada ESTRATO se coordina <span
+                        class="estrato-highlight">de forma personal</span></h2>
+                <p class="estrato-buy-text" data-i18n="estrato-buy-text">Por ahora la venta de ESTRATO #01 se
+                    realiza por mensaje directo en Instagram, con Amatista o con Vórtice. Así acordamos contigo
+                    disponibilidad, pago, envío y la configuración de tu unidad.</p>
+            </div>
+            <ol class="estrato-steps">
+                <li>
+                    <span class="estrato-step-n">01</span>
+                    <p data-i18n="estrato-step-1">Escríbenos por Instagram a cualquiera de las dos cuentas.</p>
+                </li>
+                <li>
+                    <span class="estrato-step-n">02</span>
+                    <p data-i18n="estrato-step-2">Coordinamos disponibilidad, pago y envío.</p>
+                </li>
+                <li>
+                    <span class="estrato-step-n">03</span>
+                    <p data-i18n="estrato-step-3">Recibes tu pieza única, lista para configurar.</p>
+                </li>
+            </ol>
+            <div class="estrato-buy-actions">
+                <a class="btn btn-primary btn-estrato glow-effect" href="https://ig.me/m/amatista.efectos" target="_blank"
+                    rel="noopener" data-i18n="estrato-ig-amatista">Escribir a Amatista</a>
+                <a class="btn btn-secondary" href="https://ig.me/m/vortice.custom.guitars" target="_blank"
+                    rel="noopener" data-i18n="estrato-ig-vortice">Escribir a Vórtice</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Firma de la sub-marca -->
+    <div class="estrato-sign">
+        <svg width="34" height="34" viewBox="0 0 58 58" aria-hidden="true">
+            <rect x=".5" y=".5" width="57" height="57" fill="none" stroke="#E9E3D9" stroke-width="1.6" />
+            <path d="M0 14 C12 10 22 17 34 13 S52 10 58 13" fill="none" stroke="#E9E3D9" stroke-width="2.4" />
+            <path d="M0 24 C14 20 24 27 36 23 S50 21 58 24" fill="none" stroke="#A08270" stroke-width="2.4" />
+            <path d="M0 33 C10 29 24 38 38 32 S52 30 58 34 L58 42 C48 39 38 44 26 40 S8 39 0 43 Z" fill="#8E3F8A" />
+            <path d="M0 50 C14 47 26 53 40 49 S54 48 58 50" fill="none" stroke="#E9E3D9" stroke-width="2.4" />
+        </svg>
+        <span class="estrato-serif" data-i18n="estrato-tagline-inline">Capas de materia. Capas de tecnología.</span>
+        <span class="estrato-sign-mono" data-i18n="estrato-made-in">Diseñado y desarrollado en Uruguay</span>
+    </div>
 
     <footer class="footer">
         <div class="container footer-content">
@@ -603,7 +301,8 @@
         </div>
     </footer>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=11"></script>
+    <script src="estrato.js?v=1"></script>
 </body>
 
 </html>
