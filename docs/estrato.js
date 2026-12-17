@@ -76,14 +76,19 @@ window.docsTranslations.es.estrato = {
                 <li>Toca un footswitch o un pedal en el dibujo y elige qué hace. Con <strong>+ Banco</strong> agregas bancos.</li>
                 <li>Toca <strong>Guardar en ESTRATO</strong>. ESTRATO primero revisa la configuración (si algo está mal no cambia nada y te dice qué) y después la guarda. Listo: ya puedes desconectarlo.</li>
             </ol>
+            <h4>Probar ESTRATO</h4>
+            <p>En la pestaña <strong>Probar</strong> del configurador ves en vivo lo que envía ESTRATO: al pisar un footswitch se enciende en pantalla, con el mensaje MIDI que envió, y los pedales muestran una barra de 0 a 127. Una lista marca qué switches respondieron y si cada pedal llegó a su mínimo y su máximo. Sirve para comprobar que todo funciona sin abrir el DAW. No necesita conectar el puerto de configuración: escucha el MIDI, como cualquier programa (si en Windows tu DAW tiene tomado ESTRATO01, ciérralo mientras pruebas).</p>
+
             <h4>Compatibilidad del configurador</h4>
             <table class='estrato-doc-table'>
-                <tr><th></th><th>Armar y descargar</th><th>Conectar y guardar</th></tr>
-                <tr><td><strong>Chrome, Edge u Opera</strong> en Windows 10/11, macOS, Linux o ChromeOS</td><td>Sí</td><td>Sí</td></tr>
-                <tr><td><strong>Safari</strong> (Mac) y <strong>Firefox</strong></td><td>Sí</td><td>No</td></tr>
-                <tr><td><strong>iPhone, iPad y Android</strong></td><td>Sí</td><td>No</td></tr>
+                <tr><th></th><th>Armar y descargar</th><th>Guardar en ESTRATO</th><th>Probar</th></tr>
+                <tr><td><strong>Chrome, Edge u Opera</strong> en Windows 10/11, macOS, Linux o ChromeOS</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+                <tr><td><strong>Firefox</strong> en computadora</td><td>Sí</td><td>No</td><td>Sí</td></tr>
+                <tr><td><strong>Safari</strong> (Mac)</td><td>Sí</td><td>No</td><td>No</td></tr>
+                <tr><td><strong>Chrome en Android</strong> (adaptador USB OTG)</td><td>Sí</td><td>No</td><td>Sí</td></tr>
+                <tr><td><strong>iPhone y iPad</strong></td><td>Sí</td><td>No</td><td>No</td></tr>
             </table>
-            <p>La conexión usa <em>Web Serial</em>, que por ahora solo tienen Chrome, Edge y Opera de computadora (versión 89 o posterior). No hace falta instalar drivers. En Linux, si el puerto no aparece o da error de permisos, agrega tu usuario al grupo <code>dialout</code> (o <code>uucp</code>) y vuelve a iniciar sesión. Esto vale solo para <em>configurar</em>: para tocar, ESTRATO funciona sin drivers en Windows, macOS, Linux e iPad, con cualquier programa.</p>
+            <p>Guardar usa <em>Web Serial</em>, que por ahora solo tienen Chrome, Edge y Opera de computadora (versión 89 o posterior); probar usa <em>Web MIDI</em>. No hace falta instalar drivers. En Linux, si el puerto no aparece o da error de permisos, agrega tu usuario al grupo <code>dialout</code> (o <code>uucp</code>) y vuelve a iniciar sesión. Esto vale solo para el configurador: para tocar, ESTRATO funciona sin drivers en Windows, macOS, Linux e iPad, con cualquier programa.</p>
             <p>Con <strong>Descargar config.txt</strong> guardas una copia en tu computadora, y con <strong>Abrir archivo</strong> la vuelves a cargar. En el navegador que no permite la conexión puedes igual armar la configuración y descargarla para enviarla después desde otra computadora.</p>
             <p>Si el configurador no encuentra el puerto, cierra cualquier otro programa que lo esté usando (por ejemplo el monitor serie del IDE de Arduino) y prueba con <em>«Mostrar todos los puertos»</em>. Los programas de música (Ableton, Logic, etc.) pueden seguir abiertos: usan el MIDI, no el puerto de configuración.</p>
 
@@ -217,14 +222,19 @@ window.docsTranslations.en.estrato = {
                 <li>Tap a footswitch or a pedal in the drawing and choose what it does. Add banks with <strong>+ Bank</strong>.</li>
                 <li>Press <strong>Save to ESTRATO</strong>. ESTRATO first checks the configuration (if something is wrong it changes nothing and tells you what) and then saves it. Done: you can unplug it.</li>
             </ol>
+            <h4>Testing ESTRATO</h4>
+            <p>The configurator's <strong>Test</strong> tab shows live what ESTRATO sends: when you press a footswitch it lights up on screen with the MIDI message it sent, and the pedals show a bar from 0 to 127. A list marks which switches responded and whether each pedal reached its minimum and maximum. Use it to check that everything works without opening your DAW. It does not need the configuration port: it listens to MIDI like any software (on Windows, if your DAW has ESTRATO01 open, close it while testing).</p>
+
             <h4>Configurator compatibility</h4>
             <table class='estrato-doc-table'>
-                <tr><th></th><th>Build and download</th><th>Connect and save</th></tr>
-                <tr><td><strong>Chrome, Edge or Opera</strong> on Windows 10/11, macOS, Linux or ChromeOS</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td><strong>Safari</strong> (Mac) and <strong>Firefox</strong></td><td>Yes</td><td>No</td></tr>
-                <tr><td><strong>iPhone, iPad and Android</strong></td><td>Yes</td><td>No</td></tr>
+                <tr><th></th><th>Build and download</th><th>Save to ESTRATO</th><th>Test</th></tr>
+                <tr><td><strong>Chrome, Edge or Opera</strong> on Windows 10/11, macOS, Linux or ChromeOS</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td><strong>Firefox</strong> on a computer</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+                <tr><td><strong>Safari</strong> (Mac)</td><td>Yes</td><td>No</td><td>No</td></tr>
+                <tr><td><strong>Chrome on Android</strong> (USB OTG adapter)</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+                <tr><td><strong>iPhone and iPad</strong></td><td>Yes</td><td>No</td><td>No</td></tr>
             </table>
-            <p>The connection uses <em>Web Serial</em>, which for now only desktop Chrome, Edge and Opera have (version 89 or later). No drivers needed. On Linux, if the port does not show up or you get a permission error, add your user to the <code>dialout</code> group (or <code>uucp</code>) and log in again. This only applies to <em>setting up</em>: for playing, ESTRATO works driverless on Windows, macOS, Linux and iPad, with any software.</p>
+            <p>Saving uses <em>Web Serial</em>, which for now only desktop Chrome, Edge and Opera have (version 89 or later); testing uses <em>Web MIDI</em>. No drivers needed. On Linux, if the port does not show up or you get a permission error, add your user to the <code>dialout</code> group (or <code>uucp</code>) and log in again. This only applies to the configurator: for playing, ESTRATO works driverless on Windows, macOS, Linux and iPad, with any software.</p>
             <p><strong>Download config.txt</strong> keeps a copy on your computer, and <strong>Open file</strong> loads it again. In a browser that cannot connect, you can still build the configuration and download it to send later from another computer.</p>
             <p>If the configurator cannot find the port, close any other program using it (for example the Arduino IDE serial monitor) and try <em>"Show all ports"</em>. Music software (Ableton, Logic, etc.) can stay open: it uses MIDI, not the configuration port.</p>
 
