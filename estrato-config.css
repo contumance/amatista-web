@@ -156,6 +156,98 @@
     font-size: 0.92rem;
 }
 
+/* --- Compatibilidad --- */
+.ec-compat {
+    margin-top: 0.8rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    background: var(--clr-bg-card);
+}
+
+.ec-compat summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.8rem 1.4rem;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--clr-text-main);
+}
+
+.ec-compat-you {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--clr-emerald);
+}
+
+.ec-compat-you.no {
+    color: #fcd34d;
+}
+
+.ec-compat-body {
+    padding: 0 1.4rem 1.2rem;
+}
+
+.ec-compat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.ec-compat-table th,
+.ec-compat-table td {
+    text-align: left;
+    padding: 0.55rem 0.6rem;
+    border-bottom: 1px solid var(--clr-border);
+    color: var(--clr-text-muted);
+    vertical-align: top;
+}
+
+.ec-compat-table th {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--clr-text-dim);
+}
+
+.ec-compat-table td.yes,
+.ec-compat-table td.no {
+    text-align: center;
+    font-weight: 700;
+    width: 22%;
+}
+
+.ec-compat-table th:nth-child(n+2) {
+    text-align: center;
+}
+
+.ec-compat-table td.yes {
+    color: var(--clr-emerald);
+}
+
+.ec-compat-table td.no {
+    color: var(--clr-garnet);
+}
+
+.ec-compat-notes {
+    list-style: disc;
+    padding-left: 1.1rem;
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--clr-text-muted);
+    line-height: 1.55;
+}
+
+.ec-compat-notes li {
+    margin-bottom: 0.35rem;
+}
+
 /* --- Bancos --- */
 .ec-banks {
     display: flex;

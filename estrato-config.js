@@ -35,6 +35,20 @@
             'save': 'Guardar en ESTRATO',
             'disconnect': 'Desconectar',
             'all-ports': '¿No aparece en la lista? Mostrar todos los puertos',
+            'compat-title': 'Compatibilidad: navegadores y sistemas',
+            'compat-col-where': 'Dónde',
+            'compat-col-build': 'Armar y descargar',
+            'compat-col-usb': 'Guardar en ESTRATO',
+            'compat-row-chrome': '<strong>Chrome, Edge u Opera</strong> en una computadora: Windows 10/11, macOS, Linux o ChromeOS',
+            'compat-row-safari': '<strong>Safari</strong> (Mac) y <strong>Firefox</strong> (cualquier sistema)',
+            'compat-row-mobile': '<strong>iPhone, iPad y Android</strong> (cualquier navegador)',
+            'compat-no': 'No',
+            'compat-note-why': 'Para hablar con ESTRATO por USB, la página usa <em>Web Serial</em>, que por ahora solo tienen Chrome, Edge y Opera de computadora (versión 89 o posterior; conviene tenerlos actualizados). No hace falta instalar drivers ni programas.',
+            'compat-note-file': 'Desde un navegador sin conexión puedes armar la configuración, descargar el <code>config.txt</code> y luego abrirlo en Chrome o Edge en una computadora para guardarlo.',
+            'compat-note-midi': 'Esto es solo para <em>configurar</em>. Para <em>tocar</em>, ESTRATO funciona como controlador MIDI USB sin drivers en Windows, macOS, Linux e iPad, con cualquier programa o navegador.',
+            'compat-note-linux': 'En Linux, si no aparece el puerto o da error de permisos, agrega tu usuario al grupo <code>dialout</code> (o <code>uucp</code>, según la distribución) y vuelve a iniciar sesión.',
+            'compat-you-ok': 'Tu navegador: puede conectarse ✓',
+            'compat-you-no': 'Tu navegador: solo armar y descargar',
             'st-off': 'Sin conectar',
             'st-off-sub': 'Puedes armar la configuración y descargarla. Conecta ESTRATO por USB para leer y guardar.',
             'st-nosupport-sub': 'Arma la configuración y descárgala; para enviarla usa Chrome o Edge.',
@@ -230,6 +244,20 @@
             'save': 'Save to ESTRATO',
             'disconnect': 'Disconnect',
             'all-ports': 'Not in the list? Show all ports',
+            'compat-title': 'Compatibility: browsers and systems',
+            'compat-col-where': 'Where',
+            'compat-col-build': 'Build and download',
+            'compat-col-usb': 'Save to ESTRATO',
+            'compat-row-chrome': '<strong>Chrome, Edge or Opera</strong> on a computer: Windows 10/11, macOS, Linux or ChromeOS',
+            'compat-row-safari': '<strong>Safari</strong> (Mac) and <strong>Firefox</strong> (any system)',
+            'compat-row-mobile': '<strong>iPhone, iPad and Android</strong> (any browser)',
+            'compat-no': 'No',
+            'compat-note-why': 'To talk to ESTRATO over USB the page uses <em>Web Serial</em>, which for now only desktop Chrome, Edge and Opera have (version 89 or later; keep them up to date). No drivers or programs to install.',
+            'compat-note-file': 'In a browser that cannot connect you can build the configuration, download the <code>config.txt</code> and later open it in Chrome or Edge on a computer to save it.',
+            'compat-note-midi': 'This is only for <em>setting up</em>. For <em>playing</em>, ESTRATO works as a driverless USB MIDI controller on Windows, macOS, Linux and iPad, with any software or browser.',
+            'compat-note-linux': 'On Linux, if the port does not show up or you get a permission error, add your user to the <code>dialout</code> group (or <code>uucp</code>, depending on the distribution) and log in again.',
+            'compat-you-ok': 'Your browser: can connect ✓',
+            'compat-you-no': 'Your browser: build and download only',
             'st-off': 'Not connected',
             'st-off-sub': 'You can build a configuration and download it. Plug ESTRATO in over USB to read and save.',
             'st-nosupport-sub': 'Build the configuration and download it; use Chrome or Edge to send it.',
@@ -580,6 +608,9 @@
         const supported = 'serial' in navigator;
         const on = !!state.link;
         $('ec-unsupported').hidden = supported;
+        const you = $('ec-compat-you');
+        you.textContent = t(supported ? 'compat-you-ok' : 'compat-you-no');
+        you.classList.toggle('no', !supported);
         $('ec-dot').className = 'ec-dot' + (on ? ' on' : '');
         $('ec-status-title').textContent = on ? t('st-on') : t('st-off');
         $('ec-status-sub').textContent = on
@@ -1345,6 +1376,7 @@
         try { lang = localStorage.getItem('amatista_lang') || 'es'; } catch (e) { /* nada */ }
         if (!T[lang]) lang = 'es';
         restore();
+        if (!('serial' in navigator)) $('ec-compat').open = true;
 
         $('ec-connect').addEventListener('click', () => connect(false));
         $('ec-allports').addEventListener('click', () => connect(true));

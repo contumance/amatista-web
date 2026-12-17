@@ -14,7 +14,7 @@
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Archivo:wght@800&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=12">
-    <link rel="stylesheet" href="estrato-config.css?v=1">
+    <link rel="stylesheet" href="estrato-config.css?v=2">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
 </head>
 
@@ -85,6 +85,48 @@
 
             <div class="ec-dirty" id="ec-dirty" hidden data-ec="dirty"></div>
 
+            <!-- Compatibilidad -->
+            <details class="ec-compat" id="ec-compat">
+                <summary>
+                    <span data-ec="compat-title">Compatibilidad: navegadores y sistemas</span>
+                    <span class="ec-compat-you" id="ec-compat-you"></span>
+                </summary>
+                <div class="ec-compat-body">
+                    <table class="ec-compat-table">
+                        <thead>
+                            <tr>
+                                <th data-ec="compat-col-where">Dónde</th>
+                                <th data-ec="compat-col-build">Armar y descargar</th>
+                                <th data-ec="compat-col-usb">Conectar y guardar en ESTRATO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-ec="compat-row-chrome">Chrome, Edge u Opera en Windows 10/11, macOS, Linux o ChromeOS</td>
+                                <td class="yes">✓</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td data-ec="compat-row-safari">Safari (Mac) y Firefox (cualquier sistema)</td>
+                                <td class="yes">✓</td>
+                                <td class="no" data-ec="compat-no">No</td>
+                            </tr>
+                            <tr>
+                                <td data-ec="compat-row-mobile">iPhone, iPad y Android (cualquier navegador)</td>
+                                <td class="yes">✓</td>
+                                <td class="no" data-ec="compat-no">No</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul class="ec-compat-notes">
+                        <li data-ec="compat-note-why"></li>
+                        <li data-ec="compat-note-file"></li>
+                        <li data-ec="compat-note-midi"></li>
+                        <li data-ec="compat-note-linux"></li>
+                    </ul>
+                </div>
+            </details>
+
             <!-- Bancos -->
             <div class="ec-banks" role="tablist" id="ec-banks"></div>
             <p class="ec-hint" id="ec-bank-hint" hidden></p>
@@ -153,7 +195,7 @@
 
     <script src="script.js?v=14"></script>
     <script src="estrato-config-format.js?v=1"></script>
-    <script src="estrato-config.js?v=1"></script>
+    <script src="estrato-config.js?v=2"></script>
 </body>
 
 </html>
