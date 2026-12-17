@@ -1,0 +1,29 @@
+# Bancos: 3 bancos de 6 footswitches (4 como máximo)
+# Lo global (CHANNEL, PCRESET, LONGTIME, EXP) vale para todos los bancos.
+CHANNEL = 1
+LONGTIME = 600
+EXP1 = CC 11
+EXP2 = CC 7
+
+# Antes del primer BANK: comunes a todos los bancos (cada banco puede reemplazarlas)
+FS5 = BANK -1                       # banco anterior
+FS6 = BANK +1                       # banco siguiente
+FS6 LONG = BANK 1                   # mantener FS6: volver al banco 1
+
+BANK 1   # Verso
+FS1 = CC 80                         # Drive
+FS2 = CC 81                         # Delay
+FS3 = CC 82                         # Reverb
+FS4 = CC 83 MOMENTARY               # Freeze
+
+BANK 2   # Solo
+FS1 = CC 84                         # Boost
+FS2 = CC 85                         # Octavador
+FS3 = CC 86 + CC 81 TOGGLE          # Wah y Delay juntos
+FS4 = NOTE 60 TRIGGER               # dispara un sample
+
+BANK 3   # Presets del ampli (canal 2)
+FS1 = PC 0 CH 2
+FS2 = PC 1 CH 2
+FS3 = PC 2 CH 2
+FS4 = PC 3 CH 2 + BANK 1            # preset 3 y vuelve al banco 1

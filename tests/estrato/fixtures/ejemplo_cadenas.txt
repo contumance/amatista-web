@@ -1,0 +1,16 @@
+# Varios mensajes por pisada (cadenas con "+")
+CHANNEL = 1
+PCRESET = ON
+LONGTIME = 600
+
+FS1 = PC 5 CH 2 + CC 80 ON 127                  # preset 5 del ampli (canal 2) + Drive en Ableton
+FS2 = CC 80 + CC 81 TOGGLE                      # Drive y Delay juntos
+FS3 = CC 80 ON 127 OFF 0 + CC 81 ON 0 OFF 127   # alterna entre Drive y Delay
+FS4 = CC 0 ON 1 TRIGGER + PC 5                  # banco 1 (CC 0) + programa 5 del equipo
+FS5 = PC -1 MAX 7                               # banco LIVE anterior
+FS6 = PC +1 MAX 7                               # banco LIVE siguiente
+
+FS6 LONG = PC 0 + CC 82 ON 0 TRIGGER            # mantener FS6: banco 1 y Reverb apagada
+
+EXP1 = CC 11
+EXP2 = CC 7

@@ -1,0 +1,16 @@
+# Amatista MIDI - configuración de fábrica
+# (la que trae el firmware; enviarla equivale a la orden FACTORY,
+#  salvo que conserva la calibración de los pedales)
+CHANNEL = 1
+PCRESET = OFF
+LONGTIME = 500
+
+FS1 = CC 80 TOGGLE
+FS2 = CC 81 TOGGLE
+FS3 = CC 82 MOMENTARY
+FS4 = CC 83 MOMENTARY
+FS5 = PC 0
+FS6 = PC 1
+
+EXP1 = CC 11        # expresión / wah
+EXP2 = CC 7         # volumen

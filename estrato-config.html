@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador ESTRATO #01 · Amatista × Vórtice</title>
+    <meta name="description"
+        content="Configura tu ESTRATO #01 desde el navegador: qué hace cada footswitch, bancos, pedales de expresión. Se conecta por USB con Chrome o Edge.">
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Archivo:wght@800&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=12">
+    <link rel="stylesheet" href="estrato-config.css?v=2">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+</head>
+
+<body class="estrato-page ec-page">
+    <nav id="navbar" class="navbar scrolled always-scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo" aria-label="Amatista">
+                <img src="assets/amatista_logo_horizontal.png" alt="Amatista Logo" class="brand-logo-img">
+                <span class="brand-logo-text">AMATISTA</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#about" data-i18n="nav-about">Sobre Amatista</a></li>
+                <li><a href="index.html#plugins" data-i18n="nav-plugins">Plugins</a></li>
+                <li><a href="estrato.html" class="nav-estrato is-current">ESTRATO</a></li>
+                <li><a href="index.html#media" data-i18n="nav-media">Media</a></li>
+                <li><a href="docs.html#pacto-creativo" data-i18n="nav-pact" class="nav-pact">Pacto Creativo</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="es">ES</button>
+                    <span class="lang-sep">|</span>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <a href="docs.html#estrato" class="cta-button" data-i18n="estrato-nav-manual">Manual</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round" class="menu-icon">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="ec-main">
+        <div class="container">
+            <header class="ec-head">
+                <span class="section-eyebrow estrato-eyebrow" data-ec="eyebrow">ESTRATO #01 · Configurador</span>
+                <h1 class="ec-title" data-ec="title">Configura tu ESTRATO</h1>
+                <p class="ec-lead" data-ec="lead"></p>
+            </header>
+
+            <!-- Navegador sin Web Serial -->
+            <div class="ec-notice" id="ec-unsupported" hidden>
+                <strong data-ec="unsupported-title"></strong>
+                <span data-ec="unsupported-body"></span>
+            </div>
+
+            <!-- Conexión -->
+            <section class="ec-connect" aria-live="polite">
+                <div class="ec-status">
+                    <span class="ec-dot" id="ec-dot"></span>
+                    <div>
+                        <div class="ec-status-title" id="ec-status-title"></div>
+                        <div class="ec-status-sub" id="ec-status-sub"></div>
+                    </div>
+                </div>
+                <div class="ec-connect-actions">
+                    <button class="btn btn-primary" id="ec-connect" data-ec="connect">Conectar</button>
+                    <button class="btn btn-secondary" id="ec-read" data-ec="read" hidden>Leer de ESTRATO</button>
+                    <button class="btn btn-primary" id="ec-save" data-ec="save" hidden>Guardar en ESTRATO</button>
+                    <button class="ec-link" id="ec-disconnect" data-ec="disconnect" hidden>Desconectar</button>
+                </div>
+                <button class="ec-link ec-allports" id="ec-allports" data-ec="all-ports" hidden></button>
+            </section>
+
+            <div class="ec-dirty" id="ec-dirty" hidden data-ec="dirty"></div>
+
+            <!-- Compatibilidad -->
+            <details class="ec-compat" id="ec-compat">
+                <summary>
+                    <span data-ec="compat-title">Compatibilidad: navegadores y sistemas</span>
+                    <span class="ec-compat-you" id="ec-compat-you"></span>
+                </summary>
+                <div class="ec-compat-body">
+                    <table class="ec-compat-table">
+                        <thead>
+                            <tr>
+                                <th data-ec="compat-col-where">Dónde</th>
+                                <th data-ec="compat-col-build">Armar y descargar</th>
+                                <th data-ec="compat-col-usb">Conectar y guardar en ESTRATO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-ec="compat-row-chrome">Chrome, Edge u Opera en Windows 10/11, macOS, Linux o ChromeOS</td>
+                                <td class="yes">✓</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td data-ec="compat-row-safari">Safari (Mac) y Firefox (cualquier sistema)</td>
+                                <td class="yes">✓</td>
+                                <td class="no" data-ec="compat-no">No</td>
+                            </tr>
+                            <tr>
+                                <td data-ec="compat-row-mobile">iPhone, iPad y Android (cualquier navegador)</td>
+                                <td class="yes">✓</td>
+                                <td class="no" data-ec="compat-no">No</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul class="ec-compat-notes">
+                        <li data-ec="compat-note-why"></li>
+                        <li data-ec="compat-note-file"></li>
+                        <li data-ec="compat-note-midi"></li>
+                        <li data-ec="compat-note-linux"></li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- Bancos -->
+            <div class="ec-banks" role="tablist" id="ec-banks"></div>
+            <p class="ec-hint" id="ec-bank-hint" hidden></p>
+
+            <div class="ec-layout">
+                <!-- Pedalera -->
+                <section class="ec-board-wrap">
+                    <div class="ec-board" id="ec-board">
+                        <div class="ec-board-top">
+                            <span class="ec-port">MIDI OUT</span>
+                            <span class="ec-port">USB</span>
+                            <button class="ec-global-btn" id="ec-global-btn" data-ec="global-btn">Ajustes generales</button>
+                        </div>
+                        <div class="ec-exps" id="ec-exps"></div>
+                        <div class="ec-switches" id="ec-switches"></div>
+                        <div class="ec-board-brand">ESTRATO</div>
+                    </div>
+                    <p class="ec-board-help" data-ec="board-help"></p>
+                </section>
+
+                <!-- Panel de edición -->
+                <section class="ec-panel" id="ec-panel" aria-live="polite"></section>
+            </div>
+
+            <!-- Archivo -->
+            <section class="ec-file">
+                <h2 data-ec="file-title">Archivo</h2>
+                <p data-ec="file-body"></p>
+                <div class="ec-file-actions">
+                    <button class="btn btn-secondary" id="ec-download" data-ec="download">Descargar config.txt</button>
+                    <label class="btn btn-secondary ec-open">
+                        <span data-ec="open">Abrir archivo</span>
+                        <input type="file" id="ec-open" accept=".txt,text/plain" hidden>
+                    </label>
+                    <button class="btn btn-secondary" id="ec-factory" data-ec="factory">Volver a fábrica</button>
+                </div>
+                <details class="ec-text">
+                    <summary data-ec="see-text">Ver la configuración como texto</summary>
+                    <pre id="ec-text"></pre>
+                </details>
+            </section>
+
+            <p class="ec-footnote">
+                <a href="docs.html#estrato" data-ec="manual-link">Manual de usuario</a>
+                · <a href="estrato.html">ESTRATO #01</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Diálogo de progreso / resultado -->
+    <div class="ec-modal" id="ec-modal" hidden>
+        <div class="ec-modal-card" role="dialog" aria-modal="true" aria-labelledby="ec-modal-title">
+            <h3 id="ec-modal-title"></h3>
+            <p id="ec-modal-body"></p>
+            <div class="ec-progress" id="ec-progress" hidden><span></span></div>
+            <ul class="ec-modal-list" id="ec-modal-list"></ul>
+            <div class="ec-modal-actions" id="ec-modal-actions"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-i18n="footer-copy">&copy; 2026 Amatista Efectos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=14"></script>
+    <script src="estrato-config-format.js?v=1"></script>
+    <script src="estrato-config.js?v=2"></script>
+</body>
+
+</html>
