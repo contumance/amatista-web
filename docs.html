@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=12">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
     <style>
         /* =====================================================
@@ -615,6 +615,10 @@
                                 </li>
                             </ul>
                         </li>
+                        <li>
+                            <a href="#estrato" data-i18n="idx5">5. ESTRATO #01 (controlador MIDI)</a>
+                            <button class="print-btn" onclick="printSection('estrato')" title="Imprimir manual a PDF">PDF</button>
+                        </li>
                     </ul>
                 </details>
             </nav>
@@ -632,19 +636,24 @@
                 <div class="page-break"></div>
                 
                 <section id="manuales" class="docs-section"></section>
+
+                <div class="page-break"></div>
+
+                <section id="estrato" class="docs-section"></section>
             </main>
         </div>
     </div>
 
     <!-- Script de traducciones de la documentación modulares -->
-    <script src="docs/common.js?v=5"></script>
+    <script src="docs/common.js?v=6"></script>
     <script src="docs/bienvenida.js?v=5"></script>
     <script src="docs/pactoCreativo.js?v=5"></script>
     <script src="docs/instalacion.js?v=5"></script>
     <script src="docs/impulsoPrimario.js?v=5"></script>
     <script src="docs/frecuenciaBase.js?v=5"></script>
     <script src="docs/sykoOne.js?v=6"></script>
-    <script src="docs.js?v=5"></script>
+    <script src="docs/estrato.js?v=1"></script>
+    <script src="docs.js?v=6"></script>
     <script>
         function printSection(id) {
             const el = document.getElementById(id);

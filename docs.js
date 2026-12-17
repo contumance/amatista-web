@@ -165,6 +165,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             secMan.innerHTML = html;
         }
+
+        // 6. Render 'ESTRATO' (manual del controlador MIDI)
+        const secEstrato = document.getElementById('estrato');
+        if (secEstrato && t.estrato) {
+            let html = `<h2>${t.common.idx5}</h2>`;
+            html += `<p class="muted">${t.estrato.subtitle}</p>`;
+            html += `<div class="estrato-doc-cta"><p>${t.estrato.ctaText}</p>`;
+            html += `<a class="btn btn-primary" href="estrato-config.html">${t.estrato.ctaBtn} →</a></div>`;
+            html += t.estrato.sections.join('');
+            secEstrato.innerHTML = html;
+        }
     }
 
     function applyDocsLang(lang) {
@@ -193,4 +204,10 @@ document.addEventListener('DOMContentLoaded', () => {
         initialLang = localStorage.getItem('amatista_lang') || 'es';
     } catch (e) {}
     applyDocsLang(initialLang);
+
+    // Las secciones se dibujan con JS: al llegar con #ancla, ir a ella ya dibujada.
+    if (location.hash) {
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) requestAnimationFrame(() => target.scrollIntoView());
+    }
 });

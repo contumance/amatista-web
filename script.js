@@ -310,7 +310,11 @@ document.addEventListener('DOMContentLoaded', () => {
             "estrato-step-1": "Escríbenos por Instagram a cualquiera de las dos cuentas.",
             "estrato-step-2": "Coordinamos disponibilidad, pago y envío.",
             "estrato-step-3": "Recibes tu pieza única, lista para configurar.",
-            "estrato-made-in": "Diseñado y desarrollado en Uruguay"
+            "estrato-made-in": "Diseñado y desarrollado en Uruguay",
+            "estrato-nav-manual": "Manual",
+            "estrato-manual-title": "Manual y configuración",
+            "estrato-manual-text": "Todo lo que hace ESTRATO y cómo elegir la función de cada footswitch, paso a paso.",
+            "estrato-manual-btn": "Leer el manual de usuario"
         },
         en: {
             // Navbar
@@ -468,7 +472,11 @@ document.addEventListener('DOMContentLoaded', () => {
             "estrato-step-1": "Send us a message on Instagram, to either account.",
             "estrato-step-2": "We arrange availability, payment and shipping.",
             "estrato-step-3": "You receive your one-of-a-kind piece, ready to configure.",
-            "estrato-made-in": "Designed and developed in Uruguay"
+            "estrato-made-in": "Designed and developed in Uruguay",
+            "estrato-nav-manual": "Manual",
+            "estrato-manual-title": "Manual & setup",
+            "estrato-manual-text": "Everything ESTRATO does and how to choose what each footswitch does, step by step.",
+            "estrato-manual-btn": "Read the user manual"
         }
     };
 

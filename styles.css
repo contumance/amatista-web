@@ -3181,3 +3181,107 @@ strong {
         gap: 2.25rem;
     }
 }
+
+/* Enlace al manual en la ficha de ESTRATO */
+.estrato-manual-card {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(201, 162, 201, 0.28);
+    background: rgba(142, 63, 138, 0.08);
+    border-radius: var(--radius);
+    transition: var(--trans-fast);
+}
+
+.estrato-manual-card:hover {
+    border-color: var(--estrato-plum-light);
+    background: rgba(142, 63, 138, 0.16);
+    transform: translateY(-2px);
+}
+
+.estrato-manual-icon {
+    color: var(--estrato-plum-light);
+    padding-top: 0.15rem;
+}
+
+.estrato-manual-txt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.estrato-manual-txt strong {
+    color: var(--estrato-ink);
+}
+
+.estrato-manual-txt span {
+    color: var(--clr-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.estrato-manual-txt em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--estrato-plum-light);
+    margin-top: 0.3rem;
+}
+
+.estrato-manual-txt em::after {
+    content: " →";
+}
+
+/* Manual de ESTRATO en docs.html */
+.estrato-doc-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid rgba(201, 162, 201, 0.35);
+    background: linear-gradient(135deg, rgba(142, 63, 138, 0.18), rgba(142, 63, 138, 0.05));
+    border-radius: var(--radius);
+}
+
+.estrato-doc-cta p {
+    margin: 0;
+    flex: 1 1 280px;
+}
+
+.estrato-doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.8rem 0 1.4rem;
+    font-size: 0.95rem;
+}
+
+.estrato-doc-table th,
+.estrato-doc-table td {
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid var(--clr-border);
+    vertical-align: top;
+}
+
+.estrato-doc-table th {
+    color: var(--clr-text-main);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.estrato-doc-table td {
+    color: var(--clr-text-muted);
+}
+
+@media print {
+    .estrato-doc-cta {
+        display: none;
+    }
+}
