@@ -40,8 +40,14 @@
             'compat-col-build': 'Armar y descargar',
             'compat-col-usb': 'Guardar en ESTRATO',
             'compat-row-chrome': '<strong>Chrome, Edge u Opera</strong> en una computadora: Windows 10/11, macOS, Linux o ChromeOS',
-            'compat-row-safari': '<strong>Safari</strong> (Mac) y <strong>Firefox</strong> (cualquier sistema)',
-            'compat-row-mobile': '<strong>iPhone, iPad y Android</strong> (cualquier navegador)',
+            'compat-row-firefox': '<strong>Firefox</strong> en una computadora',
+            'compat-row-safari': '<strong>Safari</strong> (Mac)',
+            'compat-row-android': '<strong>Chrome en Android</strong> (con adaptador USB OTG)',
+            'compat-row-ios': '<strong>iPhone y iPad</strong> (cualquier navegador)',
+            'compat-col-test': 'Probar (MIDI)',
+            'compat-note-test': 'La pestaña <strong>Probar</strong> usa <em>Web MIDI</em>, que también tienen Firefox de computadora (pide un permiso) y Chrome en Android. Safari, iPhone e iPad no lo tienen.',
+            'board-help-test': 'Pisa los footswitches de ESTRATO: aquí se encienden los LEDs como en el equipo y cada switch que responde queda marcado con ✓.',
+            't-role-pc': 'elige el preset',
             'compat-no': 'No',
             'compat-note-why': 'Para hablar con ESTRATO por USB, la página usa <em>Web Serial</em>, que por ahora solo tienen Chrome, Edge y Opera de computadora (versión 89 o posterior; conviene tenerlos actualizados). No hace falta instalar drivers ni programas.',
             'compat-note-file': 'Desde un navegador sin conexión puedes armar la configuración, descargar el <code>config.txt</code> y luego abrirlo en Chrome o Edge en una computadora para guardarlo.',
@@ -49,6 +55,44 @@
             'compat-note-linux': 'En Linux, si no aparece el puerto o da error de permisos, agrega tu usuario al grupo <code>dialout</code> (o <code>uucp</code>, según la distribución) y vuelve a iniciar sesión.',
             'compat-you-ok': 'Tu navegador: puede conectarse ✓',
             'compat-you-no': 'Tu navegador: solo armar y descargar',
+            'mode-edit': 'Editar',
+            'mode-test': 'Probar',
+            't-title': 'Probar ESTRATO',
+            't-help': 'Pisa los footswitches y mueve los pedales: aquí ves en vivo lo que envía ESTRATO por MIDI, igual que lo recibe tu programa. Para saber qué switch fue, se usa la configuración en pantalla.',
+            't-help-noserial': 'Consejo: conecta ESTRATO arriba (o lee su configuración) para que la prueba use la configuración real de la placa.',
+            't-device': 'Entrada MIDI',
+            't-start': 'Empezar a escuchar',
+            't-asking': 'Pidiendo permiso para usar MIDI…',
+            't-listening': 'Escuchando {0}',
+            't-no-input': 'No se encuentra ESTRATO como entrada MIDI. ¿Está enchufado por USB?',
+            't-choose': 'Elige la entrada de ESTRATO (suele llamarse «ESTRATO01»).',
+            't-denied': 'El navegador no dio permiso para usar MIDI. Haz clic en el ícono del candado junto a la dirección, permite «Dispositivos MIDI» y vuelve a intentar.',
+            't-busy': 'No se pudo abrir {0}: otro programa lo está usando. En Windows solo un programa a la vez puede usar una entrada MIDI: cierra tu DAW o desactiva ESTRATO01 en sus preferencias y vuelve a intentar.',
+            't-unsupported': 'Este navegador no tiene Web MIDI. Para probar usa Chrome, Edge u Opera (computadora o Android) o Firefox de computadora.',
+            't-reset': 'Reiniciar la prueba',
+            't-switches': 'Footswitches que respondieron',
+            't-unassigned': 'Sin función en ningún banco (no envían MIDI, no se pueden probar aquí): {0}.',
+            't-pedals': 'Pedales de expresión',
+            't-exp-off': 'apagado en la configuración',
+            't-exp-wait': 'mueve el pedal de punta a punta',
+            't-min': 'mínimo',
+            't-max': 'máximo',
+            't-log': 'Mensajes recibidos',
+            't-log-empty': 'Todavía no llegó nada. Pisa un footswitch.',
+            't-total': '{0} mensajes',
+            't-role-on': 'prende',
+            't-role-off': 'apaga',
+            't-role-step': 'cambia de preset',
+            't-role-note-on': 'toca',
+            't-role-note-off': 'suelta',
+            't-long': '(larga)',
+            't-or': ' o ',
+            't-nomatch': 'no coincide con la configuración en pantalla',
+            't-bank-guess': '→ banco {0}',
+            't-note': 'Nota {0}',
+            't-note-off': 'Nota {0} off',
+            't-vel': 'vel {0}',
+            't-ch': 'canal {0}',
             'st-off': 'Sin conectar',
             'st-off-sub': 'Puedes armar la configuración y descargarla. Conecta ESTRATO por USB para leer y guardar.',
             'st-nosupport-sub': 'Arma la configuración y descárgala; para enviarla usa Chrome o Edge.',
@@ -249,8 +293,14 @@
             'compat-col-build': 'Build and download',
             'compat-col-usb': 'Save to ESTRATO',
             'compat-row-chrome': '<strong>Chrome, Edge or Opera</strong> on a computer: Windows 10/11, macOS, Linux or ChromeOS',
-            'compat-row-safari': '<strong>Safari</strong> (Mac) and <strong>Firefox</strong> (any system)',
-            'compat-row-mobile': '<strong>iPhone, iPad and Android</strong> (any browser)',
+            'compat-row-firefox': '<strong>Firefox</strong> on a computer',
+            'compat-row-safari': '<strong>Safari</strong> (Mac)',
+            'compat-row-android': '<strong>Chrome on Android</strong> (with a USB OTG adapter)',
+            'compat-row-ios': '<strong>iPhone and iPad</strong> (any browser)',
+            'compat-col-test': 'Test (MIDI)',
+            'compat-note-test': 'The <strong>Test</strong> tab uses <em>Web MIDI</em>, which desktop Firefox (asks for permission) and Chrome on Android also have. Safari, iPhone and iPad do not.',
+            'board-help-test': 'Press ESTRATO\'s footswitches: the LEDs light up here as on the unit, and each switch that responds gets a ✓.',
+            't-role-pc': 'picks the preset',
             'compat-no': 'No',
             'compat-note-why': 'To talk to ESTRATO over USB the page uses <em>Web Serial</em>, which for now only desktop Chrome, Edge and Opera have (version 89 or later; keep them up to date). No drivers or programs to install.',
             'compat-note-file': 'In a browser that cannot connect you can build the configuration, download the <code>config.txt</code> and later open it in Chrome or Edge on a computer to save it.',
@@ -258,6 +308,44 @@
             'compat-note-linux': 'On Linux, if the port does not show up or you get a permission error, add your user to the <code>dialout</code> group (or <code>uucp</code>, depending on the distribution) and log in again.',
             'compat-you-ok': 'Your browser: can connect ✓',
             'compat-you-no': 'Your browser: build and download only',
+            'mode-edit': 'Edit',
+            'mode-test': 'Test',
+            't-title': 'Test ESTRATO',
+            't-help': 'Press the footswitches and move the pedals: here you see live what ESTRATO sends over MIDI, just as your software receives it. To tell which switch it was, the configuration on screen is used.',
+            't-help-noserial': 'Tip: connect ESTRATO above (or read its configuration) so the test uses the board\'s real configuration.',
+            't-device': 'MIDI input',
+            't-start': 'Start listening',
+            't-asking': 'Asking for permission to use MIDI…',
+            't-listening': 'Listening to {0}',
+            't-no-input': 'ESTRATO is not found as a MIDI input. Is it plugged in over USB?',
+            't-choose': 'Choose the ESTRATO input (usually called "ESTRATO01").',
+            't-denied': 'The browser did not allow MIDI. Click the lock icon next to the address, allow "MIDI devices" and try again.',
+            't-busy': 'Could not open {0}: another program is using it. On Windows only one program at a time can use a MIDI input: close your DAW or disable ESTRATO01 in its preferences and try again.',
+            't-unsupported': 'This browser has no Web MIDI. To test, use Chrome, Edge or Opera (computer or Android) or desktop Firefox.',
+            't-reset': 'Restart the test',
+            't-switches': 'Footswitches that responded',
+            't-unassigned': 'No function in any bank (they send no MIDI, cannot be tested here): {0}.',
+            't-pedals': 'Expression pedals',
+            't-exp-off': 'off in the configuration',
+            't-exp-wait': 'move the pedal from end to end',
+            't-min': 'minimum',
+            't-max': 'maximum',
+            't-log': 'Received messages',
+            't-log-empty': 'Nothing yet. Press a footswitch.',
+            't-total': '{0} messages',
+            't-role-on': 'turns on',
+            't-role-off': 'turns off',
+            't-role-step': 'changes preset',
+            't-role-note-on': 'plays',
+            't-role-note-off': 'releases',
+            't-long': '(hold)',
+            't-or': ' or ',
+            't-nomatch': 'does not match the configuration on screen',
+            't-bank-guess': '→ bank {0}',
+            't-note': 'Note {0}',
+            't-note-off': 'Note {0} off',
+            't-vel': 'vel {0}',
+            't-ch': 'channel {0}',
             'st-off': 'Not connected',
             'st-off-sub': 'You can build a configuration and download it. Plug ESTRATO in over USB to read and save.',
             'st-nosupport-sub': 'Build the configuration and download it; use Chrome or Edge to send it.',
@@ -452,6 +540,8 @@
         common: new Array(2 * NUM_SW).fill(false),   // slot -> igual en todos los bancos
         labels: [[]],                                 // labels[banco][switch]
         bank: 0,
+        mode: 'edit',         // edit | test
+        midi: { access: null, input: null, status: 'idle', error: null, inputs: [] },
         sel: { kind: 'sw', index: 0, long: false },   // kind: sw | exp | global
         deviceText: null,     // lo que tiene el controlador (para saber si hay cambios)
         link: null,
@@ -590,6 +680,7 @@
         opts = opts || {};
         renderStatic();
         renderStatus();
+        renderModeBar();
         renderBanks();
         renderBoard();
         if (!opts.keepPanel) renderPanel();
@@ -633,9 +724,10 @@
             box.append(el('button', {
                 class: 'ec-bank' + (b === state.bank ? ' is-sel' : ''), role: 'tab',
                 'aria-selected': b === state.bank ? 'true' : 'false',
-                onclick: () => { state.bank = b; render(); }
+                onclick: () => { state.bank = b; monitor.bank = b; render(); }
             }, t('bank', b + 1), active ? el('span', { class: 'ec-bank-live', title: 'active' }) : null));
         });
+        if (state.mode === 'test') { $('ec-bank-hint').hidden = true; return; }
         if (n < F.MAX_BANKS) {
             box.append(el('button', { class: 'ec-bank ec-bank-add', onclick: addBank }, t('add-bank')));
         }
@@ -681,6 +773,7 @@
             const a = currentBank().sw[i];
             const long = currentBank().long[i];
             const label = (state.labels[state.bank] || [])[i];
+            if (state.mode === 'test') { sw.append(testSwitch(i, a, long, label)); continue; }
             const sel = state.sel.kind === 'sw' && state.sel.index === i;
             sw.append(el('button', {
                 class: 'ec-fs' + (sel ? ' is-sel' : '') + (a.msgs.length ? '' : ' is-empty'),
@@ -698,6 +791,7 @@
         const ex = $('ec-exps');
         ex.innerHTML = '';
         state.cfg.exp.forEach((e, i) => {
+            if (state.mode === 'test') { ex.append(testExp(i, e)); return; }
             const sel = state.sel.kind === 'exp' && state.sel.index === i;
             ex.append(el('button', {
                 class: 'ec-exp' + (sel ? ' is-sel' : '') + (e.enabled ? '' : ' is-off'),
@@ -706,6 +800,7 @@
                 el('span', { class: 'ec-exp-sub' }, e.enabled ? 'CC ' + e.cc : t('exp-off'))));
         });
         $('ec-global-btn').classList.toggle('is-sel', state.sel.kind === 'global');
+        $('ec-global-btn').hidden = state.mode === 'test';
     }
 
     function focusPanel() {
@@ -758,7 +853,8 @@
     function renderPanel() {
         const p = $('ec-panel');
         p.innerHTML = '';
-        if (state.sel.kind === 'global') p.append(globalPanel());
+        if (state.mode === 'test') { p.append(testPanel()); renderLive(); }
+        else if (state.sel.kind === 'global') p.append(globalPanel());
         else if (state.sel.kind === 'exp') p.append(expPanel(state.sel.index));
         else p.append(switchPanel(state.sel.index));
     }
@@ -978,6 +1074,252 @@
             default: break;
         }
         return card;
+    }
+
+
+    // ---------------------------------------------------------------
+    // Modo prueba (Web MIDI): ver en vivo lo que envía ESTRATO
+    // ---------------------------------------------------------------
+    const monitor = new window.EstratoMonitor.Monitor();
+    let liveFrame = 0, flashTimer = 0;
+
+    function renderModeBar() {
+        $('ec-mode-edit').classList.toggle('is-sel', state.mode === 'edit');
+        $('ec-mode-test').classList.toggle('is-sel', state.mode === 'test');
+        $('ec-mode-edit').setAttribute('aria-selected', state.mode === 'edit' ? 'true' : 'false');
+        $('ec-mode-test').setAttribute('aria-selected', state.mode === 'test' ? 'true' : 'false');
+        document.body.classList.toggle('ec-testing', state.mode === 'test');
+        const help = document.querySelector('.ec-board-help');
+        help.setAttribute('data-ec', state.mode === 'test' ? 'board-help-test' : 'board-help');
+        help.innerHTML = t(help.getAttribute('data-ec'));
+    }
+
+    function setMode(mode) {
+        if (state.mode === mode) return;
+        state.mode = mode;
+        if (mode === 'test') {
+            if (monitor.bank >= state.cfg.banks.length) monitor.bank = 0;
+            monitor.bank = state.bank;
+            if (state.midi.status === 'idle' && state.midi.access === null && 'requestMIDIAccess' in navigator) startMidi();
+        } else {
+            state.bank = Math.min(state.bank, state.cfg.banks.length - 1);
+        }
+        render();
+    }
+
+    async function startMidi() {
+        const mi = state.midi;
+        if (!('requestMIDIAccess' in navigator)) { mi.status = 'unsupported'; render(); return; }
+        mi.status = 'asking';
+        mi.error = null;
+        render();
+        try {
+            mi.access = await navigator.requestMIDIAccess({ sysex: false });
+        } catch (e) {
+            mi.status = 'denied';
+            render();
+            return;
+        }
+        mi.access.onstatechange = () => { refreshInputs(false); };
+        await refreshInputs(true);
+    }
+
+    async function refreshInputs(choose) {
+        const mi = state.midi;
+        if (!mi.access) return;
+        mi.inputs = [...mi.access.inputs.values()].filter(i => i.state !== 'disconnected');
+        const current = mi.input && mi.inputs.find(i => i.id === mi.input.id);
+        if (!current) {
+            if (mi.input) { mi.input.onmidimessage = null; mi.input = null; }
+            const pick = mi.inputs.find(i => /estrato/i.test(i.name || '')) || (mi.inputs.length === 1 ? mi.inputs[0] : null);
+            if (pick && (choose || /estrato/i.test(pick.name || ''))) { await useInput(pick); return; }
+            mi.status = mi.inputs.length ? 'choose' : 'none';
+        }
+        if (state.mode === 'test') render();
+    }
+
+    async function useInput(input) {
+        const mi = state.midi;
+        if (mi.input) mi.input.onmidimessage = null;
+        mi.input = null;
+        try {
+            await input.open();
+        } catch (e) {
+            mi.status = 'busy';
+            mi.error = input.name;
+            render();
+            return;
+        }
+        mi.input = input;
+        mi.status = 'listening';
+        input.onmidimessage = (ev) => onMidi(ev.data);
+        render();
+    }
+
+    function onMidi(data) {
+        if (state.mode !== 'test') return;
+        monitor.handle(state.cfg, data, performance.now());
+        if (monitor.bank !== state.bank) state.bank = monitor.bank;
+        scheduleLive();
+    }
+
+    // Muchos mensajes por segundo (pedales): se redibuja una vez por cuadro.
+    function scheduleLive() {
+        if (liveFrame) return;
+        liveFrame = requestAnimationFrame(() => {
+            liveFrame = 0;
+            renderBanks();
+            renderBoard();
+            renderLive();
+            clearTimeout(flashTimer);
+            const until = Math.max(...monitor.flash) - performance.now();
+            if (until > 0) flashTimer = setTimeout(scheduleLive, until + 20);
+        });
+    }
+
+    function msgText(m) {
+        const ch = t('t-ch', m.channel);
+        switch (m.type) {
+            case 'CC': return `CC ${m.number} = ${m.value} · ${ch}`;
+            case 'PC': return `PC ${m.number} · ${ch}`;
+            case 'NOTE_ON': return `${t('t-note', noteName(m.number))} · ${t('t-vel', m.value)} · ${ch}`;
+            default: return `${t('t-note-off', noteName(m.number))} · ${ch}`;
+        }
+    }
+
+    function swName(i, bank) {
+        const label = (state.labels[bank] || [])[i];
+        return t('fs', i + 1) + (label ? ' (' + label + ')' : '');
+    }
+
+    function roleText(h, msg) {
+        if (h.role === 'step') return t('t-role-step');
+        if (msg.type === 'PC') return t('t-role-pc');
+        if (msg.type.startsWith('NOTE')) return t(h.role === 'on' ? 't-role-note-on' : 't-role-note-off');
+        return t(h.role === 'on' ? 't-role-on' : 't-role-off');
+    }
+
+    function testSwitch(i, a, long, label) {
+        const now = performance.now();
+        const lit = !!monitor.ledsOf(state.bank)[i];
+        const flashing = monitor.isFlashing(i, now);
+        const last = monitor.lastOf(state.bank, i);
+        const done = monitor.responded.has(i);
+        return el('div', {
+            class: 'ec-fs ec-fs-test' + (flashing ? ' is-hit' : '') + (done ? ' is-done' : '') + (a.msgs.length || long.msgs.length ? '' : ' is-empty'),
+            'data-fs': i + 1
+        },
+            el('span', { class: 'ec-led' + ((lit !== flashing) ? ' on' : '') }),
+            el('span', { class: 'ec-fs-num' }, t('fs', i + 1)),
+            el('span', { class: 'ec-fs-name' }, label || shortText(a)),
+            el('span', { class: 'ec-fs-sub ec-fs-last' }, last ? msgText(last).split(' · ').slice(0, 1).join('') : (done ? '' : '—')),
+            el('span', { class: 'ec-fs-cap' }));
+    }
+
+    function testExp(i, e) {
+        const v = monitor.exp[i].value;
+        return el('div', { class: 'ec-exp ec-exp-test' + (e.enabled ? '' : ' is-off'), 'data-exp': i + 1 },
+            el('span', { class: 'ec-jack' }), el('span', { class: 'ec-exp-name' }, t('exp', i + 1)),
+            el('span', { class: 'ec-exp-sub' }, e.enabled ? (v === null ? 'CC ' + e.cc : String(v)) : t('exp-off')));
+    }
+
+    function testPanel() {
+        const mi = state.midi;
+        const box = el('div', { class: 'ec-test' },
+            el('h2', { class: 'ec-panel-title' }, t('t-title')),
+            el('p', { class: 'ec-panel-help' }, t('t-help')));
+        if (!state.link && 'serial' in navigator) box.append(el('p', { class: 'ec-note ec-test-tip' }, t('t-help-noserial')));
+
+        const dev = el('div', { class: 'ec-test-dev' });
+        const statusText = {
+            idle: '', asking: t('t-asking'), unsupported: t('t-unsupported'), denied: t('t-denied'),
+            none: t('t-no-input'), choose: t('t-choose'), busy: t('t-busy', mi.error),
+            listening: t('t-listening', mi.input ? mi.input.name : '')
+        }[mi.status] || '';
+        dev.append(el('div', { class: 'ec-test-status ' + mi.status },
+            el('span', { class: 'ec-dot' + (mi.status === 'listening' ? ' on' : '') }), el('span', {}, statusText)));
+        if (mi.inputs.length > 1 || (mi.inputs.length && mi.status !== 'listening')) {
+            dev.append(selectField(t('t-device'), mi.input ? mi.input.id : '',
+                [{ value: '', label: '—' }, ...mi.inputs.map(i => ({ value: i.id, label: i.name }))],
+                (id) => { const inp = mi.inputs.find(i => i.id === id); if (inp) useInput(inp); }));
+        }
+        if (['idle', 'denied', 'none', 'busy'].includes(mi.status) && 'requestMIDIAccess' in navigator) {
+            dev.append(el('button', {
+                class: 'btn btn-secondary ec-test-start',
+                onclick: () => { if (mi.access) { refreshInputs(true); if (mi.status === 'busy' && mi.inputs.length) useInput(mi.inputs.find(i => i.name === mi.error) || mi.inputs[0]); } else startMidi(); }
+            }, mi.access ? t('retry') : t('t-start')));
+        }
+        box.append(dev, el('div', { id: 'ec-test-live' }));
+        return box;   // el contenido en vivo lo completa renderLive (ver renderPanel)
+    }
+
+    function renderLive() {
+        const live = $('ec-test-live');
+        if (!live || state.mode !== 'test') return;
+        live.innerHTML = '';
+        const cfg = state.cfg;
+
+        // Footswitches
+        const usable = [];
+        for (let i = 0; i < NUM_SW; i++) {
+            if (cfg.banks.some(b => b.sw[i].msgs.some(m => m.type !== 'BANK' && m.type !== 'BANK_STEP') ||
+                b.long[i].msgs.some(m => m.type !== 'BANK' && m.type !== 'BANK_STEP'))) usable.push(i);
+        }
+        const done = usable.filter(i => monitor.responded.has(i)).length;
+        const chips = el('div', { class: 'ec-chips' });
+        for (let i = 0; i < NUM_SW; i++) {
+            const ok = monitor.responded.has(i), na = !usable.includes(i);
+            chips.append(el('span', { class: 'ec-chip' + (ok ? ' ok' : '') + (na ? ' na' : '') }, (ok ? '✓ ' : '') + t('fs', i + 1)));
+        }
+        live.append(el('h3', { class: 'ec-h3' }, t('t-switches') + ` · ${done}/${usable.length}`), chips);
+        const na = [];
+        for (let i = 0; i < NUM_SW; i++) if (!usable.includes(i)) na.push(t('fs', i + 1));
+        if (na.length) live.append(el('small', { class: 'ec-note' }, t('t-unassigned', na.join(', '))));
+
+        // Pedales
+        live.append(el('h3', { class: 'ec-h3' }, t('t-pedals')));
+        cfg.exp.forEach((e, i) => {
+            const st = monitor.exp[i];
+            const row = el('div', { class: 'ec-meter' + (e.enabled ? '' : ' is-off') });
+            row.append(el('div', { class: 'ec-meter-head' }, el('strong', {}, t('exp', i + 1)),
+                el('span', {}, e.enabled ? ('CC ' + e.cc + (st.value === null ? '' : ' = ' + st.value)) : t('t-exp-off'))));
+            if (e.enabled) {
+                const bar = el('div', { class: 'ec-meter-bar' });
+                if (st.min !== null) {
+                    bar.append(el('span', { class: 'ec-meter-range', style: `left:${st.min / 1.27}%;width:${(st.max - st.min) / 1.27}%` }));
+                    bar.append(el('span', { class: 'ec-meter-val', style: `width:${st.value / 1.27}%` }));
+                }
+                row.append(bar);
+                const r = monitor.expRange(cfg, i);
+                row.append(el('div', { class: 'ec-meter-foot' },
+                    st.min === null ? el('span', {}, t('t-exp-wait')) : null,
+                    st.min !== null ? el('span', { class: r.reachedMin ? 'ok' : '' }, (r.reachedMin ? '✓ ' : '') + t('t-min') + ' ' + r.lo) : null,
+                    st.min !== null ? el('span', { class: r.reachedMax ? 'ok' : '' }, (r.reachedMax ? '✓ ' : '') + t('t-max') + ' ' + r.hi) : null));
+            }
+            live.append(row);
+        });
+
+        // Registro
+        live.append(el('div', { class: 'ec-log-head' },
+            el('h3', { class: 'ec-h3' }, t('t-log') + (monitor.count ? ' · ' + t('t-total', monitor.count) : '')),
+            el('button', { class: 'ec-link', onclick: () => { monitor.reset(state.bank); scheduleLive(); } }, t('t-reset'))));
+        const log = el('ol', { class: 'ec-log' });
+        if (!monitor.log.length) log.append(el('li', { class: 'ec-log-empty' }, t('t-log-empty')));
+        for (const en of monitor.log.slice(0, 40)) {
+            let who;
+            if (en.exp.length) who = en.exp.map(i => t('exp', i + 1)).join(t('t-or'));
+            else if (en.hits.length) {
+                who = en.hits.map(h => swName(h.index, en.bank) + (h.long ? ' ' + t('t-long') : '')).join(t('t-or')) +
+                    ' · ' + roleText(en.hits[0], en.msg);
+            } else who = null;
+            const time = new Date(Date.now() - (performance.now() - en.time)).toLocaleTimeString([], { hour12: false });
+            log.append(el('li', { class: who ? '' : 'nomatch' },
+                el('time', {}, time),
+                el('span', { class: 'ec-log-who' }, who || t('t-nomatch'),
+                    en.bankGuessed ? el('em', {}, ' ' + t('t-bank-guess', en.bank + 1)) : null),
+                el('span', { class: 'ec-log-msg' }, msgText(en.msg) + (en.repeat > 1 ? ` ×${en.repeat}` : ''))));
+        }
+        live.append(log);
     }
 
     // ---------------------------------------------------------------
@@ -1386,6 +1728,8 @@
         $('ec-download').addEventListener('click', download);
         $('ec-factory').addEventListener('click', factory);
         $('ec-open').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
+        $('ec-mode-edit').addEventListener('click', () => setMode('edit'));
+        $('ec-mode-test').addEventListener('click', () => setMode('test'));
         $('ec-global-btn').addEventListener('click', () => { state.sel = { kind: 'global' }; render(); focusPanel(); });
         $('ec-modal').addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && $('ec-modal-actions').children.length) closeModal();
@@ -1410,7 +1754,7 @@
     }
 
     // Para pruebas automáticas
-    window.EstratoConfig = { state, render, openPort };
+    window.EstratoConfig = { state, render, openPort, monitor };
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();

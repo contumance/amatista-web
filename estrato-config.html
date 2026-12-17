@@ -14,7 +14,7 @@
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Archivo:wght@800&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=12">
-    <link rel="stylesheet" href="estrato-config.css?v=2">
+    <link rel="stylesheet" href="estrato-config.css?v=3">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
 </head>
 
@@ -97,23 +97,39 @@
                             <tr>
                                 <th data-ec="compat-col-where">Dónde</th>
                                 <th data-ec="compat-col-build">Armar y descargar</th>
-                                <th data-ec="compat-col-usb">Conectar y guardar en ESTRATO</th>
+                                <th data-ec="compat-col-usb">Guardar en ESTRATO</th>
+                                <th data-ec="compat-col-test">Probar (MIDI)</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td data-ec="compat-row-chrome">Chrome, Edge u Opera en Windows 10/11, macOS, Linux o ChromeOS</td>
+                                <td data-ec="compat-row-chrome">Chrome, Edge u Opera en computadora</td>
+                                <td class="yes">✓</td>
                                 <td class="yes">✓</td>
                                 <td class="yes">✓</td>
                             </tr>
                             <tr>
-                                <td data-ec="compat-row-safari">Safari (Mac) y Firefox (cualquier sistema)</td>
+                                <td data-ec="compat-row-firefox">Firefox en computadora</td>
                                 <td class="yes">✓</td>
+                                <td class="no" data-ec="compat-no">No</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td data-ec="compat-row-safari">Safari (Mac)</td>
+                                <td class="yes">✓</td>
+                                <td class="no" data-ec="compat-no">No</td>
                                 <td class="no" data-ec="compat-no">No</td>
                             </tr>
                             <tr>
-                                <td data-ec="compat-row-mobile">iPhone, iPad y Android (cualquier navegador)</td>
+                                <td data-ec="compat-row-android">Chrome en Android</td>
                                 <td class="yes">✓</td>
+                                <td class="no" data-ec="compat-no">No</td>
+                                <td class="yes">✓</td>
+                            </tr>
+                            <tr>
+                                <td data-ec="compat-row-ios">iPhone y iPad</td>
+                                <td class="yes">✓</td>
+                                <td class="no" data-ec="compat-no">No</td>
                                 <td class="no" data-ec="compat-no">No</td>
                             </tr>
                         </tbody>
@@ -121,6 +137,7 @@
                     <ul class="ec-compat-notes">
                         <li data-ec="compat-note-why"></li>
                         <li data-ec="compat-note-file"></li>
+                        <li data-ec="compat-note-test"></li>
                         <li data-ec="compat-note-midi"></li>
                         <li data-ec="compat-note-linux"></li>
                     </ul>
@@ -128,6 +145,12 @@
             </details>
 
             <!-- Bancos -->
+            <!-- Editar / Probar -->
+            <div class="ec-modebar" role="tablist">
+                <button class="ec-modebtn is-sel" id="ec-mode-edit" role="tab" data-ec="mode-edit">Editar</button>
+                <button class="ec-modebtn" id="ec-mode-test" role="tab" data-ec="mode-test">Probar</button>
+            </div>
+
             <div class="ec-banks" role="tablist" id="ec-banks"></div>
             <p class="ec-hint" id="ec-bank-hint" hidden></p>
 
@@ -195,7 +218,8 @@
 
     <script src="script.js?v=14"></script>
     <script src="estrato-config-format.js?v=1"></script>
-    <script src="estrato-config.js?v=2"></script>
+    <script src="estrato-config-monitor.js?v=1"></script>
+    <script src="estrato-config.js?v=3"></script>
 </body>
 
 </html>

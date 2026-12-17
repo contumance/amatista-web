@@ -10,3 +10,7 @@
   (`make -C amatista-midi/tests build/sim_device`), arma 3 bancos, guarda y vuelve a leer.
 
 Los `.txt` de `fixtures/` son copias de `amatista-midi/config/`.
+- `node tests/estrato/monitor.test.mjs`: modo «Probar», deducción del switch a partir del MIDI
+  (`estrato-config-monitor.js`).
+- `node tests/estrato/testmode.e2e.mjs [carpeta]`: la pestaña «Probar» en el navegador con un Web MIDI
+  falso (no necesita la placa).
