@@ -8,13 +8,40 @@
  */
 const ESTRATO_GALLERY = [
     {
-        src: 'assets/estrato_01.jpg',
+        src: 'assets/estrato/estrato01_01.jpg',
         alt: {
-            es: 'ESTRATO #01: controlador MIDI de madera clara con vetas de resina epoxi violeta y seis footswitches',
-            en: 'ESTRATO #01: light wood MIDI controller with purple epoxy resin veins and six footswitches'
+            es: 'ESTRATO #01 visto desde arriba: tapa de madera con veta de resina epoxi violeta, marco de madera y seis footswitches',
+            en: 'ESTRATO #01 from above: wooden top with a purple epoxy resin vein, wooden frame and six footswitches'
         }
     },
-    // { src: 'assets/estrato/estrato01_02.jpg', alt: { es: '…', en: '…' } },
+    {
+        src: 'assets/estrato/estrato01_02.jpg',
+        alt: {
+            es: 'ESTRATO #01 en perspectiva: costado de madera con las perforaciones para los conectores',
+            en: 'ESTRATO #01 in perspective: wooden side with the connector cutouts'
+        }
+    },
+    {
+        src: 'assets/estrato/estrato01_03.jpg',
+        alt: {
+            es: 'Detalle de la veta de la madera y la resina violeta junto a un footswitch',
+            en: 'Detail of the wood grain and purple resin next to a footswitch'
+        }
+    },
+    {
+        src: 'assets/estrato/estrato01_04.jpg',
+        alt: {
+            es: 'ESTRATO #01 completo, vista superior en formato vertical',
+            en: 'ESTRATO #01, full top view in portrait format'
+        }
+    },
+    {
+        src: 'assets/estrato/estrato01_05.jpg',
+        alt: {
+            es: 'Detalle de la resina violeta y el logo incrustado',
+            en: 'Detail of the purple resin and the inlaid logo'
+        }
+    },
 ];
 
 // Capas de fondo animadas (SMIL): se pausan si el sistema pide reducir movimiento.
