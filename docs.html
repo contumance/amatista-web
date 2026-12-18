@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <script src="site-flags.js?v=1"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manuales y Documentación | Amatista Efectos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -615,7 +616,7 @@
                                 </li>
                             </ul>
                         </li>
-                        <li>
+                        <li data-feature="estrato">
                             <a href="#estrato" data-i18n="idx5">5. ESTRATO #01 (controlador MIDI)</a>
                             <button class="print-btn" onclick="printSection('estrato')" title="Imprimir manual a PDF">PDF</button>
                         </li>
@@ -639,7 +640,7 @@
 
                 <div class="page-break"></div>
 
-                <section id="estrato" class="docs-section"></section>
+                <section id="estrato" class="docs-section" data-feature="estrato"></section>
             </main>
         </div>
     </div>
