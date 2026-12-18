@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="site-flags.js?v=2" data-page="estrato"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESTRATO #01 — Controlador MIDI · Amatista × Vórtice</title>
+    <meta name="description"
+        content="ESTRATO #01: controlador MIDI de madera y resina epoxi con seis footswitches, diseñado y desarrollado en Uruguay por Amatista y Vórtice. Pieza única, USD 220.">
+    <meta property="og:title" content="ESTRATO #01 — Amatista × Vórtice">
+    <meta property="og:description"
+        content="Capas de materia. Capas de tecnología. Controlador MIDI de madera y resina, pieza única. USD 220.">
+    <meta property="og:image" content="https://amatista-efectos.online/assets/estrato_01.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Archivo:wght@800&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=13">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+</head>
+
+<body class="estrato-page">
+    <nav id="navbar" class="navbar scrolled always-scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo" aria-label="Amatista">
+                <img src="assets/amatista_logo_horizontal.png" alt="Amatista Logo" class="brand-logo-img">
+                <span class="brand-logo-text">AMATISTA</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#about" data-i18n="nav-about">Sobre Amatista</a></li>
+                <li><a href="index.html#plugins" data-i18n="nav-plugins">Plugins</a></li>
+                <li><a href="estrato.html" class="nav-estrato is-current">ESTRATO</a></li>
+                <li><a href="index.html#media" data-i18n="nav-media">Media</a></li>
+                <li><a href="docs.html#pacto-creativo" data-i18n="nav-pact" class="nav-pact">Pacto Creativo</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="es">ES</button>
+                    <span class="lang-sep">|</span>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <a href="#adquirir" class="cta-button" data-i18n="estrato-nav-cta">Adquirir</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round" class="menu-icon">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. Presentación de la sub-marca -->
+    <header class="estrato-hero">
+        <!-- Capas de fondo: la forma de cada onda cambia lentamente (SMIL, funciona en todos los navegadores)
+             y además derivan de lado (CSS). Con "reducir movimiento", estrato.js las pausa. -->
+        <svg class="estrato-strata" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 120 C240 90 420 150 700 115 S1150 80 1440 112">
+                <animate attributeName="d" dur="17s" begin="-3s" repeatCount="indefinite" calcMode="spline"
+                    keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M0 120 C240 90 420 150 700 115 S1150 80 1440 112;M0 106 C240 126 420 116 700 132 S1150 106 1440 96;M0 130 C240 100 420 132 700 100 S1150 94 1440 124;M0 120 C240 90 420 150 700 115 S1150 80 1440 112" />
+            </path>
+            <path class="t" d="M0 210 C260 175 460 245 760 205 S1180 180 1440 214">
+                <animate attributeName="d" dur="21s" begin="-9s" repeatCount="indefinite" calcMode="spline"
+                    keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M0 210 C260 175 460 245 760 205 S1180 180 1440 214;M0 196 C260 218 460 208 760 226 S1180 202 1440 192;M0 220 C260 188 460 232 760 190 S1180 176 1440 226;M0 210 C260 175 460 245 760 205 S1180 180 1440 214" />
+            </path>
+            <path class="p" d="M0 300 C200 262 470 340 790 290 S1200 270 1440 305 L1440 360 C1220 335 980 385 700 350 S240 345 0 372 Z">
+                <animate attributeName="d" dur="26s" begin="-5s" repeatCount="indefinite" calcMode="spline"
+                    keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M0 300 C200 262 470 340 790 290 S1200 270 1440 305 L1440 360 C1220 335 980 385 700 350 S240 345 0 372 Z;M0 288 C200 302 470 298 790 312 S1200 292 1440 284 L1440 350 C1220 364 980 356 700 370 S240 352 0 358 Z;M0 308 C200 274 470 322 790 276 S1200 260 1440 316 L1440 372 C1220 340 980 376 700 338 S240 362 0 380 Z;M0 300 C200 262 470 340 790 290 S1200 270 1440 305 L1440 360 C1220 335 980 385 700 350 S240 345 0 372 Z" />
+            </path>
+            <path d="M0 450 C300 420 520 470 820 440 S1250 425 1440 448">
+                <animate attributeName="d" dur="19s" begin="-12s" repeatCount="indefinite" calcMode="spline"
+                    keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M0 450 C300 420 520 470 820 440 S1250 425 1440 448;M0 438 C300 458 520 446 820 462 S1250 446 1440 432;M0 458 C300 428 520 464 820 428 S1250 418 1440 458;M0 450 C300 420 520 470 820 440 S1250 425 1440 448" />
+            </path>
+        </svg>
+        <div class="container estrato-hero-inner">
+            <div class="estrato-hero-top">
+                <svg class="estrato-mark" width="58" height="58" viewBox="0 0 58 58" role="img"
+                    aria-label="Logotipo de ESTRATO: sección geológica en capas">
+                    <rect x=".5" y=".5" width="57" height="57" fill="none" stroke="#E9E3D9" />
+                    <path d="M0 14 C12 10 22 17 34 13 S52 10 58 13" fill="none" stroke="#E9E3D9" stroke-width="1.5" />
+                    <path d="M0 24 C14 20 24 27 36 23 S50 21 58 24" fill="none" stroke="#A08270" stroke-width="1.5" />
+                    <path d="M0 33 C10 29 24 38 38 32 S52 30 58 34 L58 42 C48 39 38 44 26 40 S8 39 0 43 Z"
+                        fill="#8E3F8A" />
+                    <path d="M0 50 C14 47 26 53 40 49 S54 48 58 50" fill="none" stroke="#E9E3D9" stroke-width="1.5" />
+                </svg>
+                <span class="section-eyebrow estrato-eyebrow" data-i18n="estrato-hero-eyebrow">Nº 01 · Colección ·
+                    Amatista × Vórtice</span>
+            </div>
+            <h1 class="estrato-wordmark">ESTRATO</h1>
+            <div class="estrato-hero-foot">
+                <p class="estrato-serif estrato-tagline" data-i18n="estrato-tagline">Capas de materia.<br>Capas de
+                    tecnología.</p>
+                <p class="estrato-hero-intro" data-i18n="estrato-hero-intro">Una línea de objetos musicales de
+                    colección, diseñados y desarrollados en Uruguay. Amatista pone la tecnología; Vórtice, la
+                    materia.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Ficha de producto (mismo esquema que las fichas de plugins) -->
+    <section class="section estrato-product-section" id="estrato-01">
+        <div class="container">
+            <div class="plugin-single-grid">
+                <div class="plugin-gallery estrato-gallery">
+                    <div class="main-image-container estrato-main" id="eg-main-wrap" role="button" tabindex="0"
+                        aria-label="Ampliar imagen">
+                        <img src="assets/estrato/estrato01_01.jpg" id="eg-main-img" width="1600" height="1280" decoding="async"
+                            alt="ESTRATO #01 visto desde arriba: tapa de madera con veta de resina epoxi violeta, marco de madera y seis footswitches">
+                        <button class="estrato-nav-arrow prev" id="eg-prev" aria-label="Anterior"
+                            hidden>&#8249;</button>
+                        <button class="estrato-nav-arrow next" id="eg-next" aria-label="Siguiente"
+                            hidden>&#8250;</button>
+                        <span class="zoom-hint" data-i18n="zoom-hint">🔍 Clic para ampliar</span>
+                        <span class="estrato-counter" id="eg-counter" hidden></span>
+                    </div>
+                    <div class="gallery-thumbnails estrato-thumbs" id="eg-thumbs"></div>
+                </div>
+
+                <div class="plugin-extended-info">
+                    <h3 class="family-label estrato-family" data-i18n="estrato-family">ESTRATO · Controlador MIDI</h3>
+                    <div class="title-wrap">
+                        <h1>ESTRATO #01</h1>
+                        <span class="tag tag-estrato" data-i18n="estrato-badge">Pieza única</span>
+                    </div>
+
+                    <div class="price-wrap">
+                        <span class="price-large">$220.00 USD</span>
+                    </div>
+
+                    <p class="extended-desc" data-i18n="estrato-desc">El resultado de una cuidadosa selección de
+                        materiales, una construcción de calidad y un diseño boutique. Cada unidad es una pieza única,
+                        concebida para ofrecer la máxima comodidad y personalidad en tu home studio, sin renunciar a la
+                        robustez y exigencia que demanda el escenario.</p>
+
+                    <div class="features-box estrato-features">
+                        <h4 data-i18n="estrato-features-title">Características</h4>
+                        <ul class="features-list-extended">
+                            <li data-i18n="estrato-feat-1">6 footswitches en dos filas de tres</li>
+                            <li data-i18n="estrato-feat-2">Conexión USB-MIDI</li>
+                            <li data-i18n="estrato-feat-3">Carcasa de madera con vetas de resina epoxi</li>
+                            <li data-i18n="estrato-feat-4">Firmware y arquitectura MIDI propios de Amatista</li>
+                            <li data-i18n="estrato-feat-5">Fabricación artesanal de Vórtice: no hay dos iguales</li>
+                        </ul>
+                    </div>
+
+                    <a class="estrato-manual-card" href="docs.html#estrato">
+                        <span class="estrato-manual-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+                                <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" />
+                                <path d="M8 7h8M8 11h6" />
+                            </svg>
+                        </span>
+                        <span class="estrato-manual-txt">
+                            <strong data-i18n="estrato-manual-title">Manual y configuración</strong>
+                            <span data-i18n="estrato-manual-text">Todo lo que hace ESTRATO y cómo elegir la función de
+                                cada footswitch, paso a paso.</span>
+                            <em data-i18n="estrato-manual-btn">Leer el manual de usuario</em>
+                        </span>
+                    </a>
+
+                    <div class="action-box estrato-action" id="adquirir">
+                        <p class="estrato-action-title" data-i18n="estrato-buy-lead">La venta se coordina por mensaje
+                            directo en Instagram.</p>
+                        <a class="btn btn-primary btn-block glow-effect estrato-ig" href="https://ig.me/m/amatista.efectos"
+                            target="_blank" rel="noopener">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4.2" />
+                                <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                            <span data-i18n="estrato-ig-amatista">Escribir a Amatista</span>
+                        </a>
+                        <a class="btn btn-secondary btn-block estrato-ig estrato-ig-vortice"
+                            href="https://ig.me/m/vortice.custom.guitars" target="_blank" rel="noopener">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4.2" />
+                                <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                            <span data-i18n="estrato-ig-vortice">Escribir a Vórtice</span>
+                        </a>
+                        <p class="estrato-action-note" data-i18n="estrato-ig-note">Unidades limitadas. Precio en
+                            dólares; el envío se coordina según tu destino.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Colaboración y conceptos -->
+    <section class="section estrato-collab-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow estrato-eyebrow" data-i18n="estrato-collab">Colaboración</span>
+                <h2 class="section-title center" data-i18n="estrato-collab-title">Dos oficios, <span
+                        class="estrato-highlight">una pieza</span></h2>
+            </div>
+            <div class="estrato-duo">
+                <article class="estrato-card">
+                    <span class="estrato-role" data-i18n="estrato-role-tech">Tecnología</span>
+                    <h3>AMATISTA</h3>
+                    <p data-i18n="estrato-amatista-desc">Pulso invisible: circuitos pensados uno a uno, firmware propio y cada pisada convertida en MIDI.</p>
+                    <a href="https://www.instagram.com/amatista.efectos/" target="_blank"
+                        rel="noopener">@amatista.efectos ↗</a>
+                </article>
+                <div class="estrato-duo-x" aria-hidden="true">×</div>
+                <article class="estrato-card estrato-card-matter">
+                    <span class="estrato-role" data-i18n="estrato-role-matter">Materia</span>
+                    <h3>VÓRTICE</h3>
+                    <p data-i18n="estrato-vortice-desc">Materia viva: madera elegida pieza a pieza, resina que corre por sus vetas y terminaciones pulidas a mano.</p>
+                    <a href="https://www.instagram.com/vortice.custom.guitars/" target="_blank"
+                        rel="noopener">@vortice.custom.guitars ↗</a>
+                </article>
+            </div>
+
+            <div class="estrato-words" aria-label="Conceptos">
+                <span class="m">Firmware</span>
+                <span class="a" data-i18n="estrato-w-midi">Controlador MIDI</span>
+                <span class="s p" data-i18n="estrato-w-resin">resina epoxi</span>
+                <span class="c" data-i18n="estrato-w-elec">Electrónica</span>
+                <span class="s" data-i18n="estrato-w-wood">madera</span>
+                <span class="m">USB-MIDI</span>
+                <span class="a">6 footswitches</span>
+                <span class="c" data-i18n="estrato-w-arch">Arquitectura MIDI</span>
+                <span class="m" data-i18n="estrato-w-config">Configuración</span>
+                <span class="s" data-i18n="estrato-w-design">diseño material</span>
+                <span class="c" data-i18n="estrato-w-finish">Terminaciones</span>
+                <span class="m" data-i18n="estrato-w-prog">Programación</span>
+                <span class="s p" data-i18n="estrato-w-piece">pieza de colección</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Cómo adquirir -->
+    <section class="section estrato-buy-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow estrato-eyebrow" data-i18n="estrato-buy-eyebrow">Cómo adquirir</span>
+                <h2 class="section-title center" data-i18n="estrato-buy-title">Cada ESTRATO se coordina <span
+                        class="estrato-highlight">de forma personal</span></h2>
+                <p class="estrato-buy-text" data-i18n="estrato-buy-text">Por ahora la venta de ESTRATO #01 se
+                    realiza por mensaje directo en Instagram, con Amatista o con Vórtice. Así acordamos contigo
+                    disponibilidad, pago, envío y la configuración de tu unidad.</p>
+            </div>
+            <ol class="estrato-steps">
+                <li>
+                    <span class="estrato-step-n">01</span>
+                    <p data-i18n="estrato-step-1">Escríbenos por Instagram a cualquiera de las dos cuentas.</p>
+                </li>
+                <li>
+                    <span class="estrato-step-n">02</span>
+                    <p data-i18n="estrato-step-2">Coordinamos disponibilidad, pago y envío.</p>
+                </li>
+                <li>
+                    <span class="estrato-step-n">03</span>
+                    <p data-i18n="estrato-step-3">Recibes tu pieza única, lista para configurar.</p>
+                </li>
+            </ol>
+            <div class="estrato-buy-actions">
+                <a class="btn btn-primary btn-estrato glow-effect" href="https://ig.me/m/amatista.efectos" target="_blank"
+                    rel="noopener" data-i18n="estrato-ig-amatista">Escribir a Amatista</a>
+                <a class="btn btn-secondary" href="https://ig.me/m/vortice.custom.guitars" target="_blank"
+                    rel="noopener" data-i18n="estrato-ig-vortice">Escribir a Vórtice</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Firma de la sub-marca -->
+    <div class="estrato-sign">
+        <svg width="34" height="34" viewBox="0 0 58 58" aria-hidden="true">
+            <rect x=".5" y=".5" width="57" height="57" fill="none" stroke="#E9E3D9" stroke-width="1.6" />
+            <path d="M0 14 C12 10 22 17 34 13 S52 10 58 13" fill="none" stroke="#E9E3D9" stroke-width="2.4" />
+            <path d="M0 24 C14 20 24 27 36 23 S50 21 58 24" fill="none" stroke="#A08270" stroke-width="2.4" />
+            <path d="M0 33 C10 29 24 38 38 32 S52 30 58 34 L58 42 C48 39 38 44 26 40 S8 39 0 43 Z" fill="#8E3F8A" />
+            <path d="M0 50 C14 47 26 53 40 49 S54 48 58 50" fill="none" stroke="#E9E3D9" stroke-width="2.4" />
+        </svg>
+        <span class="estrato-serif" data-i18n="estrato-tagline-inline">Capas de materia. Capas de tecnología.</span>
+        <span class="estrato-sign-mono" data-i18n="estrato-made-in">Diseñado y desarrollado en Uruguay</span>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="brand-logo footer-logo" aria-label="Amatista">
+                    <img src="assets/amatista_logo_horizontal.png" alt="Amatista Logo" class="brand-logo-img"
+                        loading="lazy">
+                    <span class="brand-logo-text">AMATISTA</span>
+                </a>
+                <p data-i18n="footer-desc">Efectos digitales boutique.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4 data-i18n="footer-nav">Navegación</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="footer-home">Inicio</a></li>
+                        <li><a href="index.html#plugins" data-i18n="nav-plugins">Plugins</a></li>
+                        <li><a href="estrato.html">ESTRATO</a></li>
+                    </ul>
+                </div>
+                <div class="link-column">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://instagram.com/amatista.efectos" target="_blank"
+                                rel="noopener">Instagram Amatista</a></li>
+                        <li><a href="https://www.instagram.com/vortice.custom.guitars/" target="_blank"
+                                rel="noopener">Instagram Vórtice</a></li>
+                        <li><a href="https://youtube.com/@amatistaefectos" target="_blank" rel="noopener">YouTube</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="link-column">
+                    <h4 data-i18n="footer-legal">Legal & Help</h4>
+                    <ul>
+                        <li><a href="docs.html" data-i18n="footer-docs">Manuales y Docs</a></li>
+                        <li><a href="mailto:orders@amatista-efectos.online" data-i18n="footer-support">Soporte:
+                                orders@amatista-efectos.online</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer-copy">&copy; 2026 Amatista Efectos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=14"></script>
+    <script src="estrato.js?v=3"></script>
+</body>
+
+</html>

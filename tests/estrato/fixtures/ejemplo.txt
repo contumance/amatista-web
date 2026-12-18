@@ -1,0 +1,17 @@
+# Pedalera para Amatista Bass
+CHANNEL = 1
+PCRESET = ON                # al cambiar de banco, los toggles vuelven a apagado
+LONGTIME = 600              # ms para la pisada larga
+
+FS1 = CC 80 TOGGLE          # Drive
+FS2 = CC 81 TOGGLE          # Delay
+FS3 = CC 82 TOGGLE          # Reverb
+FS4 = CC 64 MOMENTARY CH 2  # Tap / Hold
+FS5 = PC -1 MAX 7           # banco LIVE anterior
+FS6 = PC +1 MAX 7           # banco LIVE siguiente
+
+FS5 LONG = PC 0             # mantener FS5: banco 1
+FS6 LONG = PC 7             # mantener FS6: banco 8
+
+EXP1 = CC 11 CURVE SOFT     # Wah
+EXP2 = CC 7                 # Volumen
