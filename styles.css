@@ -2829,6 +2829,11 @@ strong {
     border-radius: 50px;
 }
 
+.estrato-gallery {
+    /* Sin esto la columna de la grilla crece al ancho de la fila de miniaturas (desborde en móvil) */
+    min-width: 0;
+}
+
 .estrato-thumbs .thumb {
     padding: 0;
     overflow: hidden;
