@@ -19,7 +19,7 @@
  * Este archivo se carga en el <head>, antes del CSS, para que no haya parpadeo.
  */
 (function () {
-    var ESTRATO_PUBLIC = true;
+    var ESTRATO_PUBLIC = false;
 
     var PRODUCTION_HOSTS = ['amatista-efectos.online', 'www.amatista-efectos.online'];
     var PREVIEW_KEY = 'amatista_preview_estrato';
