@@ -661,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
             osWinOnly: true,
             images: ["assets/onix.png"],
             price: "17.00",
-            Url: "https://amatistaefectos..com/l/onixoverdrive/BLACKAMATISTA",
+            gumroadUrl: "https://amatistaefectos.gumroad.com/l/onixoverdrive",
             downloadUrl: "",
             videoId: "BYmKtey9NVg",
             docsHash: "#onix",
@@ -778,7 +778,7 @@ document.addEventListener('DOMContentLoaded', () => {
             osWinOnly: true,
             images: ["assets/amatista.png"],
             price: "17.00",
-            Url: "https://amatistaefectos.gumroad.com/l/amatistadistortion",
+            gumroadUrl: "https://amatistaefectos.gumroad.com/l/amatistadistortion",
             downloadUrl: "",
             videoId: "Xu1i8GOV_Lg",
             docsHash: "#amatista",
@@ -1441,19 +1441,21 @@ document.addEventListener('DOMContentLoaded', () => {
             if (ctaBtn) ctaBtn.style.display = 'none';
             if (purchaseContainer) purchaseContainer.style.display = 'block';
 
-            const isBlackFriday = Boolean(window.BLACK_FRIDAY_ACTIVE);
+            const promo = window.PROMO || { active: false };
+            const isPromo = Boolean(promo.active);
             const regularPrice = parseFloat(data.price);
-            const displayPrice = isBlackFriday ? (regularPrice * 0.5).toFixed(2) : regularPrice.toFixed(2);
+            const displayPrice = isPromo ? window.promoSalePrice(regularPrice) : regularPrice.toFixed(2);
+            const buyUrl = isPromo && promo.gumroadCode ? `${data.gumroadUrl}/${promo.gumroadCode}` : data.gumroadUrl;
 
             let discountLabel = "50% OFF";
             let promoTextEs = "a mitad de precio";
             let promoTextEn = "at 50% off";
             let prexPrice = (regularPrice * 0.5).toFixed(2);
 
-            if (isBlackFriday) {
-                discountLabel = "BLACK FRIDAY 50% OFF";
-                promoTextEs = "al 50% OFF de Black Friday";
-                promoTextEn = "at 50% off for Black Friday";
+            if (isPromo) {
+                discountLabel = lang === 'en' ? promo.label.en : promo.label.es;
+                promoTextEs = promo.promoText.es;
+                promoTextEn = promo.promoText.en;
                 prexPrice = displayPrice;
             } else if (data.id === "syko-one") {
                 discountLabel = "33% OFF";
@@ -1465,7 +1467,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const isEn = lang === 'en';
 
             purchaseContainer.innerHTML = `
-                <a href="${data.gumroadUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-block glow-effect">
+                <a href="${buyUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-block glow-effect">
                     ${isEn ? `Buy Now — $${displayPrice} USD` : `Comprar — $${displayPrice} USD`}
                 </a>
                 
@@ -1564,12 +1566,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const priceContainer = document.getElementById('pg-price-container');
     if (data.price) {
         const regularPrice = parseFloat(data.price);
-        if (window.BLACK_FRIDAY_ACTIVE) {
-            const salePrice = (regularPrice * 0.5).toFixed(2);
+        if (window.PROMO && window.PROMO.active) {
+            const salePrice = window.promoSalePrice(regularPrice);
+            let promoLang = 'es';
+            try { promoLang = localStorage.getItem('amatista_lang') || document.documentElement.lang || 'es'; } catch (e) { }
             priceContainer.innerHTML = `
                 <span class="price-old" style="font-size: 1.25rem;">$${regularPrice.toFixed(2)} USD</span>
                 <span class="price-large" id="pg-price">$${salePrice} USD</span>
-                <span class="badge-bf">BLACK FRIDAY -50%</span>
+                ${window.promoBadgeHtml(promoLang)}
             `;
         } else {
             document.getElementById('pg-price').innerText = `$${regularPrice.toFixed(2)} USD`;

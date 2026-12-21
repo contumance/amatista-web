@@ -5,18 +5,40 @@
 // =========================================================================
 // CONFIGURACIÓN DE PROMOCIONES (FEATURE FLAG GLOBAL)
 // =========================================================================
-// true  = Activa Black Friday (50% OFF en todo el catálogo y fichas)
-// false = Muestra los precios regulares normales
-window.BLACK_FRIDAY_ACTIVE = false;
+// active: true  = Activa la promo (descuento en todo el catálogo y fichas)
+//         false = Muestra los precios regulares normales
+// discount:      fracción de descuento (0.5 = 50% OFF)
+// gumroadCode:   código de oferta de Gumroad que se agrega al link de compra
+//                (tiene que existir y estar activo en Gumroad con el mismo %)
+// Historial: Black Friday 2026 (BLACKAMATISTA), Fiestas / Fin de año 2026 (50OFF)
+window.PROMO = {
+    active: true,
+    discount: 0.5,
+    gumroadCode: "50OFF",
+    badge: { es: "FELICES FIESTAS -50%", en: "HAPPY HOLIDAYS -50%" },
+    label: { es: "FELICES FIESTAS 50% OFF", en: "HAPPY HOLIDAYS 50% OFF" },
+    promoText: { es: "al 50% OFF por las fiestas", en: "at 50% off for the holidays" }
+};
+
+window.promoSalePrice = function (regular) {
+    return (regular * (1 - window.PROMO.discount)).toFixed(2);
+};
+
+window.promoBadgeHtml = function (lang) {
+    const text = window.PROMO.badge[lang] || window.PROMO.badge.es;
+    return `<span class="badge-bf" data-i18n="promo-badge">${text}</span>`;
+};
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 0. Black Friday / Catalog Price Rendering
+    // 0. Promo / Catalog Price Rendering
+    let promoLang = 'es';
+    try { promoLang = localStorage.getItem('amatista_lang') || 'es'; } catch (e) { }
     document.querySelectorAll('.plugin-action .price[data-regular-price]').forEach(priceEl => {
         const regular = parseFloat(priceEl.getAttribute('data-regular-price'));
         if (isNaN(regular)) return;
-        if (window.BLACK_FRIDAY_ACTIVE) {
-            const sale = (regular * 0.5).toFixed(2);
-            priceEl.innerHTML = `<span class="price-old">$${regular.toFixed(2)}</span> $${sale} USD <span class="badge-bf">BLACK FRIDAY -50%</span>`;
+        if (window.PROMO.active) {
+            const sale = window.promoSalePrice(regular);
+            priceEl.innerHTML = `<span class="price-old">$${regular.toFixed(2)}</span> $${sale} USD ${window.promoBadgeHtml(promoLang)}`;
         } else {
             priceEl.textContent = `$${regular.toFixed(2)} USD`;
         }
@@ -481,6 +503,9 @@ document.addEventListener('DOMContentLoaded', () => {
             "estrato-manual-btn": "Read the user manual"
         }
     };
+
+    translations.es['promo-badge'] = window.PROMO.badge.es;
+    translations.en['promo-badge'] = window.PROMO.badge.en;
 
     const langBtns = document.querySelectorAll('.lang-btn');
 
