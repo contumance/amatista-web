@@ -93,6 +93,20 @@
             't-note-off': 'Nota {0} off',
             't-vel': 'vel {0}',
             't-ch': 'canal {0}',
+            't-sent': '→ enviado a ESTRATO',
+            't-sent-none': 'ningún switch lo sigue',
+            's-title': 'Enviar a ESTRATO',
+            's-help': 'Haz de cuenta que eres tu software: envía un CC o un Program Change al controlador. Con firmware 0.10.0 o posterior, los LEDs de ESTRATO lo siguen (los toggles que envían ese CC y el switch con ese PC), y aquí se ve lo mismo.',
+            's-type': 'Mensaje',
+            's-channel': 'Canal',
+            's-number-cc': 'Número de CC',
+            's-number-pc': 'Programa',
+            's-value': 'Valor',
+            's-from': 'Copiar de un footswitch',
+            's-send': 'Enviar',
+            's-output': 'Salida MIDI',
+            's-no-output': 'No se encuentra la salida MIDI de ESTRATO (suele llamarse «ESTRATO01»).',
+            's-error': 'No se pudo enviar por {0}: {1}',
             'st-off': 'Sin conectar',
             'st-off-sub': 'Puedes armar la configuración y descargarla. Conecta ESTRATO por USB para leer y guardar.',
             'st-nosupport-sub': 'Arma la configuración y descárgala; para enviarla usa Chrome o Edge.',
@@ -346,6 +360,20 @@
             't-note-off': 'Note {0} off',
             't-vel': 'vel {0}',
             't-ch': 'channel {0}',
+            't-sent': '→ sent to ESTRATO',
+            't-sent-none': 'no switch follows it',
+            's-title': 'Send to ESTRATO',
+            's-help': 'Act as your software: send a CC or a Program Change to the controller. With firmware 0.10.0 or later, ESTRATO\'s LEDs follow it (the toggles that send that CC and the switch with that PC), and you see the same here.',
+            's-type': 'Message',
+            's-channel': 'Channel',
+            's-number-cc': 'CC number',
+            's-number-pc': 'Program',
+            's-value': 'Value',
+            's-from': 'Copy from a footswitch',
+            's-send': 'Send',
+            's-output': 'MIDI output',
+            's-no-output': 'ESTRATO\'s MIDI output was not found (usually called "ESTRATO01").',
+            's-error': 'Could not send through {0}: {1}',
             'st-off': 'Not connected',
             'st-off-sub': 'You can build a configuration and download it. Plug ESTRATO in over USB to read and save.',
             'st-nosupport-sub': 'Build the configuration and download it; use Chrome or Edge to send it.',
@@ -541,7 +569,8 @@
         labels: [[]],                                 // labels[banco][switch]
         bank: 0,
         mode: 'edit',         // edit | test
-        midi: { access: null, input: null, status: 'idle', error: null, inputs: [] },
+        midi: { access: null, input: null, status: 'idle', error: null, inputs: [], outputs: [], output: null, sendError: null },
+        send: { type: 'CC', channel: 0, number: 80, value: 127 },   // canal 0 = el global
         sel: { kind: 'sw', index: 0, long: false },   // kind: sw | exp | global
         deviceText: null,     // lo que tiene el controlador (para saber si hay cambios)
         link: null,
@@ -1128,6 +1157,7 @@
         const mi = state.midi;
         if (!mi.access) return;
         mi.inputs = [...mi.access.inputs.values()].filter(i => i.state !== 'disconnected');
+        refreshOutputs();
         const current = mi.input && mi.inputs.find(i => i.id === mi.input.id);
         if (!current) {
             if (mi.input) { mi.input.onmidimessage = null; mi.input = null; }
@@ -1136,6 +1166,82 @@
             mi.status = mi.inputs.length ? 'choose' : 'none';
         }
         if (state.mode === 'test') render();
+    }
+
+    // Salida hacia ESTRATO: la del mismo nombre que la entrada, o la que se llame ESTRATO.
+    function refreshOutputs() {
+        const mi = state.midi;
+        mi.outputs = mi.access && mi.access.outputs ? [...mi.access.outputs.values()].filter(o => o.state !== 'disconnected') : [];
+        if (mi.output && mi.outputs.some(o => o.id === mi.output.id)) return;
+        const name = mi.input ? mi.input.name : '';
+        mi.output = mi.outputs.find(o => name && o.name === name) || mi.outputs.find(o => /estrato/i.test(o.name || '')) ||
+            (mi.outputs.length === 1 ? mi.outputs[0] : null);
+    }
+
+    async function sendToDevice() {
+        const mi = state.midi, s = state.send;
+        if (!mi.output) return;
+        const ch = ((s.channel || state.cfg.channel) - 1) & 0x0F;
+        const bytes = s.type === 'PC' ? [0xC0 | ch, s.number & 0x7F] : [0xB0 | ch, s.number & 0x7F, s.value & 0x7F];
+        try {
+            if (mi.output.open) await mi.output.open();
+            mi.output.send(bytes);
+            mi.sendError = null;
+        } catch (e) {
+            mi.sendError = t('s-error', mi.output.name, e && e.message ? e.message : String(e));
+            render();
+            return;
+        }
+        monitor.applySent(state.cfg, bytes, performance.now());
+        scheduleLive();
+    }
+
+    function sendBox() {
+        const mi = state.midi, s = state.send, cfg = state.cfg;
+        const box = el('div', { class: 'ec-send' },
+            el('h3', { class: 'ec-h3' }, t('s-title')),
+            el('p', { class: 'ec-panel-help' }, t('s-help')));
+        refreshOutputs();
+        if (mi.outputs.length > 1 || !mi.output) {
+            box.append(selectField(t('s-output'), mi.output ? mi.output.id : '',
+                [{ value: '', label: '—' }, ...mi.outputs.map(o => ({ value: o.id, label: o.name }))],
+                (id) => { mi.output = mi.outputs.find(o => o.id === id) || null; render(); }));
+        }
+        if (!mi.output) { box.append(el('p', { class: 'ec-note' }, t('s-no-output'))); return box; }
+
+        // Copiar el primer CC o PC de un footswitch del banco en pantalla.
+        const bank = cfg.banks[state.bank] || cfg.banks[0];
+        const from = [{ value: '', label: '—' }];
+        for (let i = 0; i < NUM_SW; i++) {
+            const m = bank.sw[i].msgs.find(x => x.type === 'CC' || x.type === 'PC');
+            if (m) from.push({ value: i, label: t('fs', i + 1) + ' · ' + m.type + ' ' + m.number });
+        }
+        if (from.length > 1) {
+            box.append(selectField(t('s-from'), '', from, (v) => {
+                if (v === '') return;
+                const m = bank.sw[+v].msgs.find(x => x.type === 'CC' || x.type === 'PC');
+                Object.assign(s, { type: m.type, channel: m.channel || 0, number: m.number });
+                if (m.type === 'CC') s.value = m.on;
+                render();
+            }));
+        }
+        const row = el('div', { class: 'ec-send-row' });
+        row.append(selectField(t('s-type'), s.type, [{ value: 'CC', label: 'CC' }, { value: 'PC', label: 'PC (Program Change)' }],
+            (v) => { s.type = v; render(); }));
+        row.append(numField(t('s-channel'), s.channel || cfg.channel, 1, 16, (v) => { s.channel = v; }));
+        row.append(numField(t(s.type === 'PC' ? 's-number-pc' : 's-number-cc'), s.number, 0, 127, (v) => { s.number = v; }));
+        if (s.type === 'CC') row.append(numField(t('s-value'), s.value, 0, 127, (v) => { s.value = v; }));
+        box.append(row);
+        box.append(el('button', {
+            class: 'btn btn-primary ec-send-btn',
+            onclick: (ev) => {
+                // Un número escrito sin salir del campo todavía no disparó 'change'.
+                ev.currentTarget.closest('.ec-send').querySelectorAll('input').forEach(i => i.dispatchEvent(new Event('change')));
+                sendToDevice();
+            }
+        }, t('s-send')));
+        if (mi.sendError) box.append(el('p', { class: 'ec-note ec-send-error' }, mi.sendError));
+        return box;
     }
 
     async function useInput(input) {
@@ -1152,6 +1258,8 @@
         }
         mi.input = input;
         mi.status = 'listening';
+        mi.output = null;
+        refreshOutputs();
         input.onmidimessage = (ev) => onMidi(ev.data);
         render();
     }
@@ -1249,7 +1357,9 @@
                 onclick: () => { if (mi.access) { refreshInputs(true); if (mi.status === 'busy' && mi.inputs.length) useInput(mi.inputs.find(i => i.name === mi.error) || mi.inputs[0]); } else startMidi(); }
             }, mi.access ? t('retry') : t('t-start')));
         }
-        box.append(dev, el('div', { id: 'ec-test-live' }));
+        box.append(dev);
+        if (mi.access) box.append(sendBox());
+        box.append(el('div', { id: 'ec-test-live' }));
         return box;   // el contenido en vivo lo completa renderLive (ver renderPanel)
     }
 
@@ -1307,13 +1417,17 @@
         if (!monitor.log.length) log.append(el('li', { class: 'ec-log-empty' }, t('t-log-empty')));
         for (const en of monitor.log.slice(0, 40)) {
             let who;
-            if (en.exp.length) who = en.exp.map(i => t('exp', i + 1)).join(t('t-or'));
+            if (en.sent) {
+                who = t('t-sent') + ' · ' + (en.hits.length
+                    ? en.hits.map(h => swName(h.index, en.bank)).join(t('t-or')) + ' · ' + roleText(en.hits[0], en.msg)
+                    : t('t-sent-none'));
+            } else if (en.exp.length) who = en.exp.map(i => t('exp', i + 1)).join(t('t-or'));
             else if (en.hits.length) {
                 who = en.hits.map(h => swName(h.index, en.bank) + (h.long ? ' ' + t('t-long') : '')).join(t('t-or')) +
                     ' · ' + roleText(en.hits[0], en.msg);
             } else who = null;
             const time = new Date(Date.now() - (performance.now() - en.time)).toLocaleTimeString([], { hour12: false });
-            log.append(el('li', { class: who ? '' : 'nomatch' },
+            log.append(el('li', { class: en.sent ? 'sent' : (who ? '' : 'nomatch') },
                 el('time', {}, time),
                 el('span', { class: 'ec-log-who' }, who || t('t-nomatch'),
                     en.bankGuessed ? el('em', {}, ' ' + t('t-bank-guess', en.bank + 1)) : null),
