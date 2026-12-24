@@ -1309,3 +1309,31 @@
         animation: none;
     }
 }
+
+/* Probar: enviar a ESTRATO */
+.ec-send {
+    margin: 1rem 0 0.4rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.ec-send .ec-h3 {
+    margin-top: 0;
+}
+
+.ec-send-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0 0.8rem;
+}
+
+.ec-send-btn {
+    margin-top: 0.4rem;
+}
+
+.ec-log li.sent .ec-log-who {
+    opacity: .85;
+    font-style: italic;
+}

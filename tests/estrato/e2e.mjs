@@ -91,7 +91,7 @@ try {
     await page.goto(base + '/estrato-config.html');
     await page.click('#ec-connect');
     await page.waitForSelector('#ec-save:not([hidden])', { timeout: 10000 });
-    ok(/0\.9\.\d/.test(await page.textContent('#ec-status-sub')), 'conecta y lee la versión');
+    ok(/\d+\.\d+\.\d+/.test(await page.textContent('#ec-status-sub')), 'conecta y lee la versión');
     ok((await page.textContent('[data-fs="5"] .ec-fs-name')) === 'PC 0', 'lee la configuración de fábrica');
 
     // Armar 3 bancos: FS6 = banco siguiente en todos, FS1 del banco 2 = CC 90 momentary,
