@@ -93,6 +93,20 @@
             't-note-off': 'Nota {0} off',
             't-vel': 'vel {0}',
             't-ch': 'canal {0}',
+            't-sent': '→ enviado a ESTRATO',
+            't-sent-none': 'ningún switch lo sigue',
+            's-title': 'Enviar a ESTRATO',
+            's-help': 'Haz de cuenta que eres tu software: envía un CC o un Program Change al controlador. Con firmware 0.10.0 o posterior, los LEDs de ESTRATO lo siguen (los toggles que envían ese CC y el switch con ese PC), y aquí se ve lo mismo.',
+            's-type': 'Mensaje',
+            's-channel': 'Canal',
+            's-number-cc': 'Número de CC',
+            's-number-pc': 'Programa',
+            's-value': 'Valor',
+            's-from': 'Copiar de un footswitch',
+            's-send': 'Enviar',
+            's-output': 'Salida MIDI',
+            's-no-output': 'No se encuentra la salida MIDI de ESTRATO (suele llamarse «ESTRATO01»).',
+            's-error': 'No se pudo enviar por {0}: {1}',
             'st-off': 'Sin conectar',
             'st-off-sub': 'Puedes armar la configuración y descargarla. Conecta ESTRATO por USB para leer y guardar.',
             'st-nosupport-sub': 'Arma la configuración y descárgala; para enviarla usa Chrome o Edge.',
@@ -112,14 +126,37 @@
             'fs': 'FS{0}',
             'long-badge': '+ larga',
             'nothing': 'Sin función',
+            'tap-to-set': '+ Asignar',
+            'f-cc-toggle': 'Efecto on/off',
+            'f-cc-momentary': 'Efecto momentáneo',
+            'f-cc-trigger': 'Disparo',
+            'f-note': 'Nota {0}',
+            'f-pc': 'Preset {0}',
+            'f-pcup': 'Preset siguiente',
+            'f-pcdown': 'Preset anterior',
+            'f-bank': 'Ir al banco {0}',
+            'f-bankup': 'Banco siguiente',
+            'f-bankdown': 'Banco anterior',
+            'cc-name-1': 'Modulación',
+            'cc-name-7': 'Volumen',
+            'cc-name-11': 'Expresión',
+            'jump-label': 'Editar otro',
+            'savebar': 'Tienes cambios sin guardar.',
+            'cc-free': 'Usar un CC libre ({0})',
+            'cc-shared': 'Ojo: {0} también usa el CC {1} en este banco; se prenden y apagan juntos.',
+            'sum-long-none': 'Al mantenerlo pisado no hace nada (responde al instante).',
+            'seconds': '{0} s',
+            'exp-graph': 'Qué envía según la posición del pedal',
+            'exp-graph-x0': 'talón',
+            'exp-graph-x1': 'punta',
             'exp': 'EXP{0}',
             'exp-off': 'apagado',
             // Panel de switch
             'name': 'Nombre (opcional)',
-            'name-ph': 'p. ej. Drive',
+            'name-ph': 'p. ej. Drive, Delay',
             'tab-short': 'Al pisar',
             'tab-long': 'Al mantener pisado',
-            'long-help': 'Una segunda función al mantener el switch pisado {0} ms (se cambia en Ajustes generales). Si no la usas, el switch responde al instante.',
+            'long-help': 'Una segunda función al mantener el switch pisado {0} (se cambia en Ajustes generales). Si no la usas, el switch responde al instante.',
             'same-all': 'Igual en todos los bancos',
             'same-all-help': 'Lo que elijas aquí vale para los {0} bancos.',
             'what': '¿Qué hace?',
@@ -194,13 +231,16 @@
             'exp-help': 'Un pedal de expresión con cable TRS (estéreo). Envía un CC que sube y baja con el pedal.',
             'exp-enabled': 'Usar esta entrada',
             'exp-cc': 'Número de CC',
-            'exp-cc-help': 'Típicos: 11 expresión / wah, 7 volumen.',
+            'exp-cc-help': 'Toca uno de los típicos o escribe el número que use tu programa.',
             'exp-min': 'Valor mínimo',
             'exp-max': 'Valor máximo',
             'exp-curve': 'Respuesta',
             'curve-linear': 'Pareja (lineal)',
             'curve-soft': 'Suave al principio',
             'curve-hard': 'Rápida al principio',
+            'curve-linear-d': 'Sube igual en todo el recorrido.',
+            'curve-soft-d': 'Más control cerca del talón.',
+            'curve-hard-d': 'Sube rápido y se afina cerca de la punta.',
             'exp-invert': 'Invertir el sentido (pedal al revés)',
             // Archivo
             'file-title': 'Archivo',
@@ -346,6 +386,20 @@
             't-note-off': 'Note {0} off',
             't-vel': 'vel {0}',
             't-ch': 'channel {0}',
+            't-sent': '→ sent to ESTRATO',
+            't-sent-none': 'no switch follows it',
+            's-title': 'Send to ESTRATO',
+            's-help': 'Act as your software: send a CC or a Program Change to the controller. With firmware 0.10.0 or later, ESTRATO\'s LEDs follow it (the toggles that send that CC and the switch with that PC), and you see the same here.',
+            's-type': 'Message',
+            's-channel': 'Channel',
+            's-number-cc': 'CC number',
+            's-number-pc': 'Program',
+            's-value': 'Value',
+            's-from': 'Copy from a footswitch',
+            's-send': 'Send',
+            's-output': 'MIDI output',
+            's-no-output': 'ESTRATO\'s MIDI output was not found (usually called "ESTRATO01").',
+            's-error': 'Could not send through {0}: {1}',
             'st-off': 'Not connected',
             'st-off-sub': 'You can build a configuration and download it. Plug ESTRATO in over USB to read and save.',
             'st-nosupport-sub': 'Build the configuration and download it; use Chrome or Edge to send it.',
@@ -365,13 +419,36 @@
             'fs': 'FS{0}',
             'long-badge': '+ hold',
             'nothing': 'No function',
+            'tap-to-set': '+ Assign',
+            'f-cc-toggle': 'Effect on/off',
+            'f-cc-momentary': 'Momentary effect',
+            'f-cc-trigger': 'One shot',
+            'f-note': 'Note {0}',
+            'f-pc': 'Preset {0}',
+            'f-pcup': 'Next preset',
+            'f-pcdown': 'Previous preset',
+            'f-bank': 'Go to bank {0}',
+            'f-bankup': 'Next bank',
+            'f-bankdown': 'Previous bank',
+            'cc-name-1': 'Modulation',
+            'cc-name-7': 'Volume',
+            'cc-name-11': 'Expression',
+            'jump-label': 'Edit another',
+            'savebar': 'You have unsaved changes.',
+            'cc-free': 'Use a free CC ({0})',
+            'cc-shared': 'Heads up: {0} also uses CC {1} in this bank; they turn on and off together.',
+            'sum-long-none': 'When held, it does nothing (it responds instantly).',
+            'seconds': '{0} s',
+            'exp-graph': 'What it sends for each pedal position',
+            'exp-graph-x0': 'heel',
+            'exp-graph-x1': 'toe',
             'exp': 'EXP{0}',
             'exp-off': 'off',
             'name': 'Name (optional)',
-            'name-ph': 'e.g. Drive',
+            'name-ph': 'e.g. Drive, Delay',
             'tab-short': 'On press',
             'tab-long': 'On hold',
-            'long-help': 'A second function when you hold the switch down for {0} ms (change it in General settings). If unused, the switch responds instantly.',
+            'long-help': 'A second function when you hold the switch down for {0} (change it in General settings). If unused, the switch responds instantly.',
             'same-all': 'Same in all banks',
             'same-all-help': 'What you choose here applies to all {0} banks.',
             'what': 'What does it do?',
@@ -444,13 +521,16 @@
             'exp-help': 'An expression pedal with a TRS (stereo) cable. It sends a CC that follows the pedal.',
             'exp-enabled': 'Use this input',
             'exp-cc': 'CC number',
-            'exp-cc-help': 'Common: 11 expression / wah, 7 volume.',
+            'exp-cc-help': 'Tap a common one or type the number your software uses.',
             'exp-min': 'Minimum value',
             'exp-max': 'Maximum value',
             'exp-curve': 'Response',
             'curve-linear': 'Even (linear)',
             'curve-soft': 'Gentle at first',
             'curve-hard': 'Fast at first',
+            'curve-linear-d': 'Rises evenly along the whole travel.',
+            'curve-soft-d': 'More control near the heel.',
+            'curve-hard-d': 'Rises quickly, finer near the toe.',
             'exp-invert': 'Reverse the direction',
             'file-title': 'File',
             'file-body': 'Save your configuration on your computer as a backup or to share it. It is a text file (<code>config.txt</code>) that can also be edited by hand: the format is in the manual.',
@@ -541,7 +621,8 @@
         labels: [[]],                                 // labels[banco][switch]
         bank: 0,
         mode: 'edit',         // edit | test
-        midi: { access: null, input: null, status: 'idle', error: null, inputs: [] },
+        midi: { access: null, input: null, status: 'idle', error: null, inputs: [], outputs: [], output: null, sendError: null },
+        send: { type: 'CC', channel: 0, number: 80, value: 127 },   // canal 0 = el global
         sel: { kind: 'sw', index: 0, long: false },   // kind: sw | exp | global
         deviceText: null,     // lo que tiene el controlador (para saber si hay cambios)
         link: null,
@@ -668,9 +749,31 @@
         }).join(' + ');
     }
 
-    function modeText(a) {
-        if (!F.hasCcOrNote(a)) return '';
-        return t('mode-' + a.mode.toLowerCase());
+    // Nombre en palabras para la pedalera (el primer mensaje manda).
+    function friendlyText(a) {
+        if (!a.msgs.length) return t('nothing');
+        const m = a.msgs[0];
+        switch (m.type) {
+            case CC: return t('f-cc-' + a.mode.toLowerCase());
+            case NOTE: return t('f-note', noteName(m.number).split(' ')[0]);
+            case PC: return t('f-pc', m.number);
+            case PC_UP: return t('f-pcup');
+            case PC_DOWN: return t('f-pcdown');
+            case BANK: return t('f-bank', m.number + 1);
+            case BANK_STEP: return t(m.number ? 'f-bankup' : 'f-bankdown');
+            default: return '?';
+        }
+    }
+
+    // "Expresión (CC 11)" para los CC conocidos; si no, "CC n".
+    function ccName(n) {
+        const k = 'cc-name-' + n;
+        const v = t(k);
+        return v !== k ? v + ' · CC ' + n : 'CC ' + n;
+    }
+
+    function secondsText(ms) {
+        return t('seconds', (ms / 1000).toLocaleString(lang === 'es' ? 'es' : 'en', { maximumFractionDigits: 2 }));
     }
 
     // ---------------------------------------------------------------
@@ -713,6 +816,8 @@
         $('ec-save').hidden = !on;
         $('ec-disconnect').hidden = !on;
         $('ec-save').classList.toggle('ec-pulse', isDirty());
+        $('ec-savebar').hidden = !(on && isDirty() && state.mode === 'edit');
+        document.body.classList.toggle('has-savebar', !$('ec-savebar').hidden);
     }
 
     function renderBanks() {
@@ -775,15 +880,18 @@
             const label = (state.labels[state.bank] || [])[i];
             if (state.mode === 'test') { sw.append(testSwitch(i, a, long, label)); continue; }
             const sel = state.sel.kind === 'sw' && state.sel.index === i;
+            // En Editar los LEDs quedan apagados: el estado de los efectos se ve en Probar.
+            const tech = a.msgs.length ? shortText(a) : t('tap-to-set');
+            const name = label || friendlyText(a);
             sw.append(el('button', {
                 class: 'ec-fs' + (sel ? ' is-sel' : '') + (a.msgs.length ? '' : ' is-empty'),
                 'data-fs': i + 1,
-                onclick: () => { state.sel = { kind: 'sw', index: i, long: false }; render(); focusPanel(); }
+                onclick: () => selectSw(i)
             },
-                el('span', { class: 'ec-led' + (a.msgs.length ? ' on' : '') }),
+                el('span', { class: 'ec-led' }),
                 el('span', { class: 'ec-fs-num' }, t('fs', i + 1)),
-                el('span', { class: 'ec-fs-name' }, label || shortText(a)),
-                el('span', { class: 'ec-fs-sub' }, label ? shortText(a) : modeText(a)),
+                el('span', { class: 'ec-fs-name' }, name),
+                el('span', { class: 'ec-fs-sub' }, tech === name ? '' : tech),
                 long.msgs.length ? el('span', { class: 'ec-fs-long' }, t('long-badge')) : null,
                 el('span', { class: 'ec-fs-cap' })
             ));
@@ -795,13 +903,17 @@
             const sel = state.sel.kind === 'exp' && state.sel.index === i;
             ex.append(el('button', {
                 class: 'ec-exp' + (sel ? ' is-sel' : '') + (e.enabled ? '' : ' is-off'),
-                onclick: () => { state.sel = { kind: 'exp', index: i }; render(); focusPanel(); }
+                onclick: () => selectExp(i)
             }, el('span', { class: 'ec-jack' }), el('span', { class: 'ec-exp-name' }, t('exp', i + 1)),
-                el('span', { class: 'ec-exp-sub' }, e.enabled ? 'CC ' + e.cc : t('exp-off'))));
+                el('span', { class: 'ec-exp-sub' }, e.enabled ? ccName(e.cc) : t('exp-off'))));
         });
         $('ec-global-btn').classList.toggle('is-sel', state.sel.kind === 'global');
         $('ec-global-btn').hidden = state.mode === 'test';
     }
+
+    function selectSw(i) { state.sel = { kind: 'sw', index: i, long: false }; render(); focusPanel(); }
+    function selectExp(i) { state.sel = { kind: 'exp', index: i }; render(); focusPanel(); }
+    function selectGlobal() { state.sel = { kind: 'global' }; render(); focusPanel(); }
 
     function focusPanel() {
         const p = $('ec-panel');
@@ -844,6 +956,42 @@
         return el('label', { class: 'ec-check' }, input, el('span', {}, label, help ? el('small', {}, help) : null));
     }
 
+    // Botones de un toque con valores típicos.
+    function chips(items, current, onpick) {
+        return el('div', { class: 'ec-quick' }, items.map(it => el('button', {
+            type: 'button', class: 'ec-quick-btn' + (it.value === current ? ' is-sel' : ''),
+            onclick: () => onpick(it.value)
+        }, it.label)));
+    }
+
+    // CC que usan los otros switches (todos los bancos) y los pedales.
+    function usedCcs(exceptSlot) {
+        const used = new Set(state.cfg.exp.filter(e => e.enabled).map(e => e.cc));
+        state.cfg.banks.forEach((bk, b) => [...bk.sw, ...bk.long].forEach((a, s) => {
+            if (b === state.bank && s === exceptSlot) return;
+            a.msgs.forEach(m => { if (m.type === CC) used.add(m.number); });
+        }));
+        return used;
+    }
+
+    function freeCc(exceptSlot) {
+        const used = usedCcs(exceptSlot);
+        for (let n = 80; n < 128; n++) if (!used.has(n)) return n;
+        for (let n = 20; n < 80; n++) if (!used.has(n)) return n;
+        return null;
+    }
+
+    // Otros switches de este banco que envían el mismo CC.
+    function sharedCc(exceptSlot, number) {
+        const out = [];
+        [...currentBank().sw, ...currentBank().long].forEach((a, s) => {
+            if (s === exceptSlot || !a.msgs.some(m => m.type === CC && m.number === number)) return;
+            const name = t('fs', (s % NUM_SW) + 1) + (s >= NUM_SW ? ' ' + t('t-long') : '');
+            if (!out.includes(name)) out.push(name);
+        });
+        return out;
+    }
+
     function channelOptions() {
         const o = [{ value: 0, label: t('channel-global', state.cfg.channel) }];
         for (let c = 1; c <= 16; c++) o.push({ value: c, label: String(c) });
@@ -854,9 +1002,30 @@
         const p = $('ec-panel');
         p.innerHTML = '';
         if (state.mode === 'test') { p.append(testPanel()); renderLive(); }
-        else if (state.sel.kind === 'global') p.append(globalPanel());
-        else if (state.sel.kind === 'exp') p.append(expPanel(state.sel.index));
-        else p.append(switchPanel(state.sel.index));
+        else {
+            p.append(jumpBar());
+            if (state.sel.kind === 'global') p.append(globalPanel());
+            else if (state.sel.kind === 'exp') p.append(expPanel(state.sel.index));
+            else p.append(switchPanel(state.sel.index));
+        }
+    }
+
+    // En pantallas angostas la pedalera queda arriba, fuera de vista: esta fila
+    // permite pasar a otro switch o pedal sin volver a subir (CSS la oculta en escritorio).
+    function jumpBar() {
+        const s = state.sel;
+        const b = (label, full, isSel, fn, extra) => el('button', {
+            type: 'button', class: 'ec-jump-btn' + (isSel ? ' is-sel' : '') + (extra || ''),
+            'aria-label': full, title: full, onclick: fn
+        }, label);
+        return el('nav', { class: 'ec-jump', 'aria-label': t('jump-label') },
+            el('span', { class: 'ec-jump-group' }, el('span', { class: 'ec-jump-tag' }, 'FS'),
+                Array.from({ length: NUM_SW }, (_, i) => b(String(i + 1), t('fs', i + 1), s.kind === 'sw' && s.index === i,
+                    () => selectSw(i), currentBank().sw[i].msgs.length ? '' : ' is-empty'))),
+            el('span', { class: 'ec-jump-group' }, el('span', { class: 'ec-jump-tag' }, 'EXP'),
+                state.cfg.exp.map((e, i) => b(String(i + 1), t('exp', i + 1), s.kind === 'exp' && s.index === i,
+                    () => selectExp(i), e.enabled ? '' : ' is-empty'))),
+            b('⚙', t('global-title'), s.kind === 'global', selectGlobal, ' ec-jump-gear'));
     }
 
     function globalPanel() {
@@ -867,10 +1036,72 @@
             selectField(t('g-channel'), c.channel,
                 Array.from({ length: 16 }, (_, i) => ({ value: i + 1, label: String(i + 1) })),
                 v => { c.channel = Number(v); changed(); }, t('g-channel-help')),
-            numField(t('g-longtime'), c.longMs, F.LONG_MS_MIN, F.LONG_MS_MAX,
-                v => { c.longMs = v; changed(); }, t('g-longtime-help'), el('span', { class: 'ec-unit' }, 'ms')),
+            longTimeField(c),
             checkField(t('g-pcreset'), c.pcReset, v => { c.pcReset = v; changed(); }, t('g-pcreset-help'))
         );
+    }
+
+    function longTimeField(c) {
+        const id = 'f' + Math.random().toString(36).slice(2, 8);
+        const out = el('output', { class: 'ec-range-val', for: id }, secondsText(c.longMs));
+        const r = el('input', { type: 'range', id, min: F.LONG_MS_MIN, max: F.LONG_MS_MAX, step: 50, value: c.longMs });
+        r.addEventListener('input', () => { out.textContent = secondsText(Number(r.value)); });
+        r.addEventListener('change', () => { c.longMs = Number(r.value); changed(); });
+        return el('div', { class: 'ec-field' },
+            el('label', { for: id }, t('g-longtime')),
+            el('div', { class: 'ec-field-row ec-range' }, r, out),
+            el('div', { class: 'ec-range-ends' }, el('span', {}, secondsText(F.LONG_MS_MIN)), el('span', {}, secondsText(F.LONG_MS_MAX))),
+            el('small', {}, t('g-longtime-help')));
+    }
+
+    // Misma cuenta que el firmware (analog.cpp): invertir, curva, rango de salida.
+    function expValue(e, x) {
+        if (e.invert) x = 1 - x;
+        if (e.curve === 'SOFT') x = x * x;
+        else if (e.curve === 'HARD') x = Math.sqrt(x);
+        return e.outMin + x * (e.outMax - e.outMin);
+    }
+
+    const SVG = 'http://www.w3.org/2000/svg';
+    function svg(tag, attrs, ...kids) {
+        const n = document.createElementNS(SVG, tag);
+        for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+        for (const c of kids) n.append(c);
+        return n;
+    }
+
+    function curvePath(e, w, h, pad) {
+        const pts = [];
+        for (let k = 0; k <= 48; k++) {
+            const x = k / 48;
+            pts.push((pad + x * w).toFixed(1) + ',' + (pad + h - expValue(e, x) / 127 * h).toFixed(1));
+        }
+        return 'M' + pts.join(' L');
+    }
+
+    // Icono chico para elegir la curva.
+    function curveIcon(curve) {
+        return svg('svg', { viewBox: '0 0 40 28', class: 'ec-curve-icon', 'aria-hidden': 'true' },
+            svg('path', { d: curvePath({ curve, invert: false, outMin: 0, outMax: 127 }, 32, 20, 4) }));
+    }
+
+    // Gráfico: posición del pedal (talón → punta) contra el valor que envía.
+    function expGraph(e) {
+        const W = 260, H = 110, L = 30, T = 8, B = 20;
+        const w = W - L - 8, h = H - T - B;
+        const y = (v) => T + h - v / 127 * h;
+        const pts = [];
+        for (let k = 0; k <= 64; k++) pts.push((L + k / 64 * w).toFixed(1) + ',' + y(expValue(e, k / 64)).toFixed(1));
+        const txt = (x, yy, s, anchor) => svg('text', { x, y: yy, 'text-anchor': anchor || 'middle' }, s);
+        return el('figure', { class: 'ec-graph' },
+            svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t('exp-graph') },
+                svg('rect', { x: L, y: T, width: w, height: h, class: 'ec-graph-bg' }),
+                svg('line', { x1: L, y1: y(e.outMin), x2: L + w, y2: y(e.outMin), class: 'ec-graph-guide' }),
+                svg('line', { x1: L, y1: y(e.outMax), x2: L + w, y2: y(e.outMax), class: 'ec-graph-guide' }),
+                svg('polyline', { points: pts.join(' '), class: 'ec-graph-line' }),
+                txt(L - 5, y(127) + 4, '127', 'end'), txt(L - 5, y(0) + 3, '0', 'end'),
+                txt(L, H - 5, t('exp-graph-x0'), 'start'), txt(L + w, H - 5, t('exp-graph-x1'), 'end')),
+            el('figcaption', {}, t('exp-graph')));
     }
 
     function expPanel(i) {
@@ -881,14 +1112,21 @@
             el('p', { class: 'ec-panel-help' }, t('exp-help')),
             checkField(t('exp-enabled'), e.enabled, upd(v => { e.enabled = v; })));
         if (!e.enabled) return box;
+        const curves = el('div', { class: 'ec-modes ec-curves', role: 'radiogroup', 'aria-label': t('exp-curve') });
+        for (const c of ['LINEAR', 'SOFT', 'HARD']) {
+            curves.append(el('button', {
+                type: 'button', class: 'ec-mode ec-curve' + (e.curve === c ? ' is-sel' : ''), role: 'radio',
+                'aria-checked': e.curve === c ? 'true' : 'false', 'data-curve': c,
+                onclick: () => { e.curve = c; changed(); }
+            }, curveIcon(c), el('strong', {}, t('curve-' + c.toLowerCase())), el('span', {}, t('curve-' + c.toLowerCase() + '-d'))));
+        }
         box.append(
             numField(t('exp-cc'), e.cc, 0, 127, upd(v => { e.cc = v; }), t('exp-cc-help')),
-            selectField(t('exp-curve'), e.curve, [
-                { value: 'LINEAR', label: t('curve-linear') },
-                { value: 'SOFT', label: t('curve-soft') },
-                { value: 'HARD', label: t('curve-hard') }
-            ], upd(v => { e.curve = v; })),
+            chips([1, 7, 11].map(n => ({ value: n, label: t('cc-name-' + n) + ' ' + n })), e.cc, upd(v => { e.cc = v; })),
+            el('h3', { class: 'ec-h3' }, t('exp-curve')),
+            curves,
             checkField(t('exp-invert'), e.invert, upd(v => { e.invert = v; })),
+            expGraph(e),
             el('details', { class: 'ec-adv' },
                 el('summary', {}, t('advanced')),
                 el('div', { class: 'ec-grid2' },
@@ -951,7 +1189,7 @@
                 el('button', { class: 'ec-tab' + (isLong ? ' is-sel' : ''), role: 'tab', onclick: () => { state.sel.long = true; render(); } },
                     t('tab-long'), getAction(i + NUM_SW).msgs.length ? el('span', { class: 'ec-tab-dot' }) : null))
         );
-        if (isLong) box.append(el('p', { class: 'ec-panel-help' }, t('long-help', state.cfg.longMs)));
+        if (isLong) box.append(el('p', { class: 'ec-panel-help' }, t('long-help', secondsText(state.cfg.longMs))));
 
         if (multi) {
             box.append(checkField(t('same-all'), state.common[slot], v => {
@@ -968,12 +1206,12 @@
 
         // Primer selector: incluye "Nada"
         if (!a.msgs.length) {
-            box.append(selectField(t('msg-n', 1), 'NONE',
+            box.append(el('div', { class: 'ec-msg' }, selectField('', 'NONE',
                 [{ value: 'NONE', label: t('type-none') }, ...KINDS.map(([v, k]) => ({ value: v, label: t(k) }))],
-                v => { if (v !== 'NONE') { a.msgs = [newMessage(v)]; a.mode = 'TOGGLE'; commit(); } }));
+                v => { if (v !== 'NONE') { a.msgs = [newMessage(v)]; a.mode = 'TOGGLE'; commit(); } })));
         }
 
-        a.msgs.forEach((m, mi) => box.append(messageCard(a, m, mi, commit)));
+        a.msgs.forEach((m, mi) => box.append(messageCard(a, m, mi, commit, slot)));
 
         if (a.msgs.length && a.msgs.length < F.MAX_MSGS) {
             box.append(el('button', {
@@ -996,11 +1234,16 @@
             box.append(modes);
         }
 
-        box.append(el('div', { class: 'ec-summary' }, el('span', {}, t('summary')), el('p', {}, describe(a, isLong))));
+        // El resumen cuenta las dos funciones del switch.
+        const short = isLong ? getAction(i) : a;
+        const long = isLong ? a : getAction(i + NUM_SW);
+        box.append(el('div', { class: 'ec-summary' }, el('span', {}, t('summary')),
+            el('p', {}, describe(short, false)),
+            long.msgs.length ? el('p', {}, describe(long, true)) : (isLong ? el('p', {}, t('sum-long-none')) : null)));
         return box;
     }
 
-    function messageCard(a, m, mi, commit) {
+    function messageCard(a, m, mi, commit, slot) {
         const kind = msgKind(m);
         const otherStep = a.msgs.some((x, j) => j !== mi && F.isStep(x.type));
         const otherBank = a.msgs.some((x, j) => j !== mi && (x.type === BANK || x.type === BANK_STEP));
@@ -1030,15 +1273,20 @@
         const chan = () => selectField(t('channel'), m.channel, channelOptions(), set(v => { m.channel = Number(v); }));
 
         switch (m.type) {
-            case CC:
-                card.append(numField(t('cc-number'), m.number, 0, 127, set(v => { m.number = v; }), t('cc-help')),
+            case CC: {
+                const free = freeCc(slot);
+                const shared = sharedCc(slot, m.number);
+                card.append(...[numField(t('cc-number'), m.number, 0, 127, set(v => { m.number = v; }), t('cc-help')),
+                    shared.length ? el('p', { class: 'ec-warn' }, t('cc-shared', shared.join(', '), m.number)) : null,
+                    shared.length && free !== null ? chips([{ value: free, label: t('cc-free', free) }], null, set(v => { m.number = v; })) : null,
                     el('details', { class: 'ec-adv', open: !!(m.channel || m.on !== 127 || m.off !== 0) },
                         el('summary', {}, t('advanced')),
                         el('div', { class: 'ec-grid2' },
                             numField(t('value-on'), m.on, 0, 127, set(v => { m.on = v; })),
                             a.mode === 'TRIGGER' ? null : numField(t('value-off'), m.off, 0, 127, set(v => { m.off = v; }))),
-                        chan()));
+                        chan())].filter(Boolean));
                 break;
+            }
             case NOTE:
                 card.append(numField(t('note-number'), m.number, 0, 127, set(v => { m.number = v; }), null,
                     el('span', { class: 'ec-unit' }, noteName(m.number))),
@@ -1128,6 +1376,7 @@
         const mi = state.midi;
         if (!mi.access) return;
         mi.inputs = [...mi.access.inputs.values()].filter(i => i.state !== 'disconnected');
+        refreshOutputs();
         const current = mi.input && mi.inputs.find(i => i.id === mi.input.id);
         if (!current) {
             if (mi.input) { mi.input.onmidimessage = null; mi.input = null; }
@@ -1136,6 +1385,82 @@
             mi.status = mi.inputs.length ? 'choose' : 'none';
         }
         if (state.mode === 'test') render();
+    }
+
+    // Salida hacia ESTRATO: la del mismo nombre que la entrada, o la que se llame ESTRATO.
+    function refreshOutputs() {
+        const mi = state.midi;
+        mi.outputs = mi.access && mi.access.outputs ? [...mi.access.outputs.values()].filter(o => o.state !== 'disconnected') : [];
+        if (mi.output && mi.outputs.some(o => o.id === mi.output.id)) return;
+        const name = mi.input ? mi.input.name : '';
+        mi.output = mi.outputs.find(o => name && o.name === name) || mi.outputs.find(o => /estrato/i.test(o.name || '')) ||
+            (mi.outputs.length === 1 ? mi.outputs[0] : null);
+    }
+
+    async function sendToDevice() {
+        const mi = state.midi, s = state.send;
+        if (!mi.output) return;
+        const ch = ((s.channel || state.cfg.channel) - 1) & 0x0F;
+        const bytes = s.type === 'PC' ? [0xC0 | ch, s.number & 0x7F] : [0xB0 | ch, s.number & 0x7F, s.value & 0x7F];
+        try {
+            if (mi.output.open) await mi.output.open();
+            mi.output.send(bytes);
+            mi.sendError = null;
+        } catch (e) {
+            mi.sendError = t('s-error', mi.output.name, e && e.message ? e.message : String(e));
+            render();
+            return;
+        }
+        monitor.applySent(state.cfg, bytes, performance.now());
+        scheduleLive();
+    }
+
+    function sendBox() {
+        const mi = state.midi, s = state.send, cfg = state.cfg;
+        const box = el('div', { class: 'ec-send' },
+            el('h3', { class: 'ec-h3' }, t('s-title')),
+            el('p', { class: 'ec-panel-help' }, t('s-help')));
+        refreshOutputs();
+        if (mi.outputs.length > 1 || !mi.output) {
+            box.append(selectField(t('s-output'), mi.output ? mi.output.id : '',
+                [{ value: '', label: '—' }, ...mi.outputs.map(o => ({ value: o.id, label: o.name }))],
+                (id) => { mi.output = mi.outputs.find(o => o.id === id) || null; render(); }));
+        }
+        if (!mi.output) { box.append(el('p', { class: 'ec-note' }, t('s-no-output'))); return box; }
+
+        // Copiar el primer CC o PC de un footswitch del banco en pantalla.
+        const bank = cfg.banks[state.bank] || cfg.banks[0];
+        const from = [{ value: '', label: '—' }];
+        for (let i = 0; i < NUM_SW; i++) {
+            const m = bank.sw[i].msgs.find(x => x.type === 'CC' || x.type === 'PC');
+            if (m) from.push({ value: i, label: t('fs', i + 1) + ' · ' + m.type + ' ' + m.number });
+        }
+        if (from.length > 1) {
+            box.append(selectField(t('s-from'), '', from, (v) => {
+                if (v === '') return;
+                const m = bank.sw[+v].msgs.find(x => x.type === 'CC' || x.type === 'PC');
+                Object.assign(s, { type: m.type, channel: m.channel || 0, number: m.number });
+                if (m.type === 'CC') s.value = m.on;
+                render();
+            }));
+        }
+        const row = el('div', { class: 'ec-send-row' });
+        row.append(selectField(t('s-type'), s.type, [{ value: 'CC', label: 'CC' }, { value: 'PC', label: 'PC (Program Change)' }],
+            (v) => { s.type = v; render(); }));
+        row.append(numField(t('s-channel'), s.channel || cfg.channel, 1, 16, (v) => { s.channel = v; }));
+        row.append(numField(t(s.type === 'PC' ? 's-number-pc' : 's-number-cc'), s.number, 0, 127, (v) => { s.number = v; }));
+        if (s.type === 'CC') row.append(numField(t('s-value'), s.value, 0, 127, (v) => { s.value = v; }));
+        box.append(row);
+        box.append(el('button', {
+            class: 'btn btn-primary ec-send-btn',
+            onclick: (ev) => {
+                // Un número escrito sin salir del campo todavía no disparó 'change'.
+                ev.currentTarget.closest('.ec-send').querySelectorAll('input').forEach(i => i.dispatchEvent(new Event('change')));
+                sendToDevice();
+            }
+        }, t('s-send')));
+        if (mi.sendError) box.append(el('p', { class: 'ec-note ec-send-error' }, mi.sendError));
+        return box;
     }
 
     async function useInput(input) {
@@ -1152,6 +1477,8 @@
         }
         mi.input = input;
         mi.status = 'listening';
+        mi.output = null;
+        refreshOutputs();
         input.onmidimessage = (ev) => onMidi(ev.data);
         render();
     }
@@ -1249,7 +1576,9 @@
                 onclick: () => { if (mi.access) { refreshInputs(true); if (mi.status === 'busy' && mi.inputs.length) useInput(mi.inputs.find(i => i.name === mi.error) || mi.inputs[0]); } else startMidi(); }
             }, mi.access ? t('retry') : t('t-start')));
         }
-        box.append(dev, el('div', { id: 'ec-test-live' }));
+        box.append(dev);
+        if (mi.access) box.append(sendBox());
+        box.append(el('div', { id: 'ec-test-live' }));
         return box;   // el contenido en vivo lo completa renderLive (ver renderPanel)
     }
 
@@ -1307,13 +1636,17 @@
         if (!monitor.log.length) log.append(el('li', { class: 'ec-log-empty' }, t('t-log-empty')));
         for (const en of monitor.log.slice(0, 40)) {
             let who;
-            if (en.exp.length) who = en.exp.map(i => t('exp', i + 1)).join(t('t-or'));
+            if (en.sent) {
+                who = t('t-sent') + ' · ' + (en.hits.length
+                    ? en.hits.map(h => swName(h.index, en.bank)).join(t('t-or')) + ' · ' + roleText(en.hits[0], en.msg)
+                    : t('t-sent-none'));
+            } else if (en.exp.length) who = en.exp.map(i => t('exp', i + 1)).join(t('t-or'));
             else if (en.hits.length) {
                 who = en.hits.map(h => swName(h.index, en.bank) + (h.long ? ' ' + t('t-long') : '')).join(t('t-or')) +
                     ' · ' + roleText(en.hits[0], en.msg);
             } else who = null;
             const time = new Date(Date.now() - (performance.now() - en.time)).toLocaleTimeString([], { hour12: false });
-            log.append(el('li', { class: who ? '' : 'nomatch' },
+            log.append(el('li', { class: en.sent ? 'sent' : (who ? '' : 'nomatch') },
                 el('time', {}, time),
                 el('span', { class: 'ec-log-who' }, who || t('t-nomatch'),
                     en.bankGuessed ? el('em', {}, ' ' + t('t-bank-guess', en.bank + 1)) : null),
@@ -1730,7 +2063,8 @@
         $('ec-open').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
         $('ec-mode-edit').addEventListener('click', () => setMode('edit'));
         $('ec-mode-test').addEventListener('click', () => setMode('test'));
-        $('ec-global-btn').addEventListener('click', () => { state.sel = { kind: 'global' }; render(); focusPanel(); });
+        $('ec-global-btn').addEventListener('click', selectGlobal);
+        $('ec-savebar-btn').addEventListener('click', save);
         $('ec-modal').addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && $('ec-modal-actions').children.length) closeModal();
         });

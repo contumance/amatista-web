@@ -87,6 +87,39 @@
         return { bank: preferBank, hits: here, exp: [], bankGuessed: false };
     }
 
+
+    // PC: LED "radio" de los switches de preset de ese canal y PCRESET (los
+    // toggles de ese canal se apagan, menos los de `from`).
+    function applyPc(cfg, bank, leds, msg, from) {
+        for (let j = 0; j < NUM_SW; j++) {
+            const a = bank.sw[j];
+            const only = a.msgs.length && a.msgs.every(m => m.type === 'PC' || m.type === 'BANK' || m.type === 'BANK_STEP');
+            const pc = a.msgs.find(m => m.type === 'PC');
+            if (only && pc && chOf(cfg, pc) === msg.channel) leds[j] = pc.number === msg.number;
+            if (cfg.pcReset && !from.has(j) && a.mode === 'TOGGLE' &&
+                a.msgs.some(m => (m.type === 'CC' || m.type === 'NOTE') && chOf(cfg, m) === msg.channel)) {
+                leds[j] = false;
+            }
+        }
+    }
+
+    // MIDI que la computadora envía al controlador (FW 0.10.0, switches.cpp:
+    // remoteState): estado que toma un toggle con ese CC o nota; null si no le toca.
+    function remoteState(cfg, a, msg) {
+        if (a.mode !== 'TOGGLE') return null;
+        if (!a.msgs.some(m => m.type === 'CC' || m.type === 'NOTE')) return null;
+        for (const m of a.msgs) {
+            if (chOf(cfg, m) !== msg.channel || m.number !== msg.number) continue;
+            if (msg.type === 'CC' && m.type === 'CC') {
+                const dOn = Math.abs(msg.value - m.on), dOff = Math.abs(msg.value - m.off);
+                return dOn === dOff ? null : dOn < dOff;
+            }
+            if (msg.type === 'NOTE_ON' && m.type === 'NOTE') return true;
+            if (msg.type === 'NOTE_OFF' && m.type === 'NOTE') return false;
+        }
+        return null;
+    }
+
     // ---------------------------------------------------------------
     // Estado del modo prueba
     // ---------------------------------------------------------------
@@ -143,19 +176,7 @@
             }
 
             // PC: LED "radio" de los switches de preset de ese canal, y PCRESET.
-            if (msg.type === 'PC') {
-                const from = new Set(hits.map(h => h.index));
-                for (let j = 0; j < NUM_SW; j++) {
-                    const a = bank.sw[j];
-                    const only = a.msgs.length && a.msgs.every(m => m.type === 'PC' || m.type === 'BANK' || m.type === 'BANK_STEP');
-                    const pc = a.msgs.find(m => m.type === 'PC');
-                    if (only && pc && chOf(cfg, pc) === msg.channel) leds[j] = pc.number === msg.number;
-                    if (cfg.pcReset && !from.has(j) && a.mode === 'TOGGLE' &&
-                        a.msgs.some(m => (m.type === 'CC' || m.type === 'NOTE') && chOf(cfg, m) === msg.channel)) {
-                        leds[j] = false;
-                    }
-                }
-            }
+            if (msg.type === 'PC') applyPc(cfg, bank, leds, msg, new Set(hits.map(h => h.index)));
 
             const entry = {
                 time: now, msg, bank: this.bank, bankGuessed: where.bankGuessed,
@@ -175,6 +196,38 @@
             return entry;
         }
 
+
+        // Un mensaje enviado AL controlador: los LEDs cambian como en el
+        // firmware (toggles de todos los bancos, PC "radio" y PCRESET). No
+        // cuenta como respuesta de un switch. Devuelve la entrada del registro.
+        applySent(cfg, bytes, now) {
+            const msg = decode(bytes);
+            if (!msg) return null;
+            if (this.bank >= cfg.banks.length) this.bank = 0;
+            const hits = [];
+            if (msg.type === 'PC') {
+                const bank = cfg.banks[this.bank], leds = this.ledsOf(this.bank);
+                applyPc(cfg, bank, leds, msg, new Set());
+                for (let j = 0; j < NUM_SW; j++) {
+                    const pc = bank.sw[j].msgs.find(m => m.type === 'PC');
+                    if (pc && pc.number === msg.number && chOf(cfg, pc) === msg.channel) hits.push({ index: j, long: false, role: 'on', exact: true });
+                }
+            } else {
+                cfg.banks.forEach((b, bi) => {
+                    for (let i = 0; i < NUM_SW; i++) {
+                        const on = remoteState(cfg, b.sw[i], msg);
+                        if (on === null) continue;
+                        this.ledsOf(bi)[i] = on;
+                        if (bi === this.bank) hits.push({ index: i, long: false, role: on ? 'on' : 'off', exact: true });
+                    }
+                });
+            }
+            const entry = { time: now, msg, bank: this.bank, bankGuessed: false, exp: [], hits, sent: true };
+            this.log.unshift(entry);
+            if (this.log.length > 60) this.log.length = 60;
+            return entry;
+        }
+
         // ¿El pedal i llegó a los extremos de su rango?
         expRange(cfg, i) {
             const e = this.exp[i], c = cfg.exp[i];
@@ -187,7 +240,7 @@
         isFlashing(i, now) { return this.flash[i] > now; }
     }
 
-    const api = { decode, matchBank, matchExp, locate, Monitor };
+    const api = { decode, matchBank, matchExp, locate, remoteState, Monitor };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.EstratoMonitor = api;
 })(typeof window !== 'undefined' ? window : globalThis);

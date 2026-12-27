@@ -42,6 +42,7 @@ window.docsTranslations.es.estrato = {
                 <li><strong>Un disparo (trigger):</strong> envía siempre lo mismo en cada pisada; el LED da un destello.</li>
             </ul>
             <p>En los switches de preset se enciende el LED del preset actual y se apagan los de los otros presets del mismo canal.</p>
+            <p><strong>Los LEDs siguen a tu software</strong> (firmware 0.10.0 o posterior): si la computadora le envía a ESTRATO el mismo CC o Program Change que manda un footswitch, su LED se actualiza aunque el cambio lo hayas hecho con el mouse, y la próxima pisada envía lo opuesto. En Ableton Live, activa <strong>Remote</strong> en la salida ESTRATO01 (Preferencias → Link, Tempo &amp; MIDI).</p>
 
             <h4>Pisada larga</h4>
             <p>Cada footswitch puede tener una <strong>segunda función al mantenerlo pisado</strong> (medio segundo de fábrica; se puede cambiar entre 0,2 y 3 segundos). Por ejemplo: un toque pasa al preset siguiente y mantenerlo vuelve al primero. Un destello breve del LED confirma la pisada larga. Si un switch no tiene pisada larga, responde al instante.</p>
@@ -73,11 +74,11 @@ window.docsTranslations.es.estrato = {
             <ol>
                 <li>Abre el configurador en <strong>Chrome</strong> o <strong>Edge</strong> en una computadora (Safari, Firefox y el iPad todavía no permiten la conexión por USB desde una página).</li>
                 <li>Conecta ESTRATO por USB y toca <strong>Conectar ESTRATO</strong>. Elige el puerto (suele llamarse «ESTRATO01», «Arduino» o «usbmodem»). Se carga la configuración que tiene el controlador.</li>
-                <li>Toca un footswitch o un pedal en el dibujo y elige qué hace. Con <strong>+ Banco</strong> agregas bancos.</li>
-                <li>Toca <strong>Guardar en ESTRATO</strong>. ESTRATO primero revisa la configuración (si algo está mal no cambia nada y te dice qué) y después la guarda. Listo: ya puedes desconectarlo.</li>
+                <li>Toca un footswitch o un pedal (EXP1 y EXP2, arriba del dibujo) y elige qué hace. Cada footswitch muestra en palabras lo que hace («Efecto on/off», «Preset 3») y abajo el mensaje MIDI («CC 80», «PC 3»); el panel termina con un <strong>resumen</strong> de lo que pasa al pisarlo y al mantenerlo. Si dos switches usan el mismo CC, te avisa y te ofrece uno libre. En los pedales, un gráfico muestra qué valor envía en cada posición según la respuesta, el rango y si está invertido. Con <strong>+ Banco</strong> agregas bancos. En el celular, la fila <strong>FS 1–6 · EXP 1 2 · ⚙</strong> arriba del panel pasa de uno a otro sin volver a subir. Mientras editas, los LEDs del dibujo quedan apagados: el estado de los efectos se ve en <strong>Probar</strong>.</li>
+                <li>Toca <strong>Guardar en ESTRATO</strong> (mientras haya cambios sin guardar, también aparece abajo en la pantalla). ESTRATO primero revisa la configuración (si algo está mal no cambia nada y te dice qué) y después la guarda. Listo: ya puedes desconectarlo.</li>
             </ol>
             <h4>Probar ESTRATO</h4>
-            <p>En la pestaña <strong>Probar</strong> del configurador ves en vivo lo que envía ESTRATO: al pisar un footswitch se enciende en pantalla, con el mensaje MIDI que envió, y los pedales muestran una barra de 0 a 127. Una lista marca qué switches respondieron y si cada pedal llegó a su mínimo y su máximo. Sirve para comprobar que todo funciona sin abrir el DAW. No necesita conectar el puerto de configuración: escucha el MIDI, como cualquier programa (si en Windows tu DAW tiene tomado ESTRATO01, ciérralo mientras pruebas).</p>
+            <p>En la pestaña <strong>Probar</strong> del configurador ves en vivo lo que envía ESTRATO: al pisar un footswitch se enciende en pantalla, con el mensaje MIDI que envió, y los pedales muestran una barra de 0 a 127. Una lista marca qué switches respondieron y si cada pedal llegó a su mínimo y su máximo. Sirve para comprobar que todo funciona sin abrir el DAW. En <strong>Enviar a ESTRATO</strong> puedes mandarle un CC o un Program Change, como lo haría tu software, para ver que los LEDs lo siguen. No necesita conectar el puerto de configuración: escucha el MIDI, como cualquier programa (si en Windows tu DAW tiene tomado ESTRATO01, ciérralo mientras pruebas).</p>
 
             <h4>Compatibilidad del configurador</h4>
             <table class='estrato-doc-table'>
@@ -188,6 +189,7 @@ window.docsTranslations.en.estrato = {
                 <li><strong>One shot (trigger):</strong> sends the same thing on every press; the LED blinks.</li>
             </ul>
             <p>On preset switches, the LED of the current preset lights up and the other presets on the same channel turn off.</p>
+            <p><strong>The LEDs follow your software</strong> (firmware 0.10.0 or later): if the computer sends ESTRATO the same CC or Program Change a footswitch sends, its LED updates even if you made the change with the mouse, and the next press sends the opposite. In Ableton Live, enable <strong>Remote</strong> on the ESTRATO01 output (Preferences → Link, Tempo &amp; MIDI).</p>
 
             <h4>Hold</h4>
             <p>Each footswitch can have a <strong>second function when held down</strong> (half a second by default; adjustable from 0.2 to 3 seconds). For example: a tap goes to the next preset and holding it goes back to the first. A short LED blink confirms the hold. A switch without a hold function responds instantly.</p>
@@ -219,11 +221,11 @@ window.docsTranslations.en.estrato = {
             <ol>
                 <li>Open the configurator in <strong>Chrome</strong> or <strong>Edge</strong> on a computer (Safari, Firefox and iPad do not allow USB connections from a web page yet).</li>
                 <li>Plug ESTRATO in over USB and press <strong>Connect ESTRATO</strong>. Choose the port (usually called "ESTRATO01", "Arduino" or "usbmodem"). The controller's current configuration is loaded.</li>
-                <li>Tap a footswitch or a pedal in the drawing and choose what it does. Add banks with <strong>+ Bank</strong>.</li>
-                <li>Press <strong>Save to ESTRATO</strong>. ESTRATO first checks the configuration (if something is wrong it changes nothing and tells you what) and then saves it. Done: you can unplug it.</li>
+                <li>Tap a footswitch or a pedal (EXP1 and EXP2, above the drawing) and choose what it does. Each footswitch shows what it does in words («Effect on/off», «Preset 3») with the MIDI message below («CC 80», «PC 3»); the panel ends with a <strong>summary</strong> of what happens when you press it and when you hold it. If two switches use the same CC, it warns you and offers a free one. For the pedals, a graph shows which value is sent at each position, given the response, the range and whether it is reversed. Add banks with <strong>+ Bank</strong>. On a phone, the <strong>FS 1–6 · EXP 1 2 · ⚙</strong> row above the panel moves between them without scrolling back up. While editing, the LEDs in the drawing stay off: the effects' state is shown in <strong>Test</strong>.</li>
+                <li>Press <strong>Save to ESTRATO</strong> (while there are unsaved changes, it also shows at the bottom of the screen). ESTRATO first checks the configuration (if something is wrong it changes nothing and tells you what) and then saves it. Done: you can unplug it.</li>
             </ol>
             <h4>Testing ESTRATO</h4>
-            <p>The configurator's <strong>Test</strong> tab shows live what ESTRATO sends: when you press a footswitch it lights up on screen with the MIDI message it sent, and the pedals show a bar from 0 to 127. A list marks which switches responded and whether each pedal reached its minimum and maximum. Use it to check that everything works without opening your DAW. It does not need the configuration port: it listens to MIDI like any software (on Windows, if your DAW has ESTRATO01 open, close it while testing).</p>
+            <p>The configurator's <strong>Test</strong> tab shows live what ESTRATO sends: when you press a footswitch it lights up on screen with the MIDI message it sent, and the pedals show a bar from 0 to 127. A list marks which switches responded and whether each pedal reached its minimum and maximum. Use it to check that everything works without opening your DAW. In <strong>Send to ESTRATO</strong> you can send it a CC or a Program Change, as your software would, to check that the LEDs follow it. It does not need the configuration port: it listens to MIDI like any software (on Windows, if your DAW has ESTRATO01 open, close it while testing).</p>
 
             <h4>Configurator compatibility</h4>
             <table class='estrato-doc-table'>

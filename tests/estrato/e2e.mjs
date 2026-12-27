@@ -91,8 +91,9 @@ try {
     await page.goto(base + '/estrato-config.html');
     await page.click('#ec-connect');
     await page.waitForSelector('#ec-save:not([hidden])', { timeout: 10000 });
-    ok(/0\.9\.\d/.test(await page.textContent('#ec-status-sub')), 'conecta y lee la versión');
-    ok((await page.textContent('[data-fs="5"] .ec-fs-name')) === 'PC 0', 'lee la configuración de fábrica');
+    ok(/\d+\.\d+\.\d+/.test(await page.textContent('#ec-status-sub')), 'conecta y lee la versión');
+    ok((await page.textContent('[data-fs="5"] .ec-fs-name')) === 'Preset 0'
+        && (await page.textContent('[data-fs="5"] .ec-fs-sub')) === 'PC 0', 'lee la configuración de fábrica');
 
     // Armar 3 bancos: FS6 = banco siguiente en todos, FS1 del banco 2 = CC 90 momentary,
     // FS1 del banco 3 = PC 5 canal 2 + banco 1; EXP2 apagado; tiempo largo 700.
@@ -118,9 +119,9 @@ try {
     await page.click('.ec-exp:nth-child(2)');
     await page.uncheck('.ec-check input');
     await page.click('#ec-global-btn');
-    await page.fill('.ec-panel input[type=number]', '700');
-    await page.press('.ec-panel input[type=number]', 'Enter');
-    ok(!(await page.isHidden('#ec-dirty')), 'avisa que hay cambios sin guardar');
+    await page.$eval('.ec-panel input[type=range]', (r) => { r.value = '700'; r.dispatchEvent(new Event('change')); });
+    ok((await page.textContent('.ec-range-val')) === '0,7 s', 'tiempo de pisada larga en segundos');
+    ok(!(await page.isHidden('#ec-dirty')) && !(await page.isHidden('#ec-savebar')), 'avisa que hay cambios sin guardar');
     if (shots) await page.screenshot({ path: join(shots, 'e2e-edit.png'), fullPage: false });
 
     await page.click('#ec-save');
@@ -129,7 +130,7 @@ try {
     ok(/Guardado/.test(title), 'guarda: ' + title + ' ' + (await page.textContent('#ec-modal-body')));
     if (shots) await page.screenshot({ path: join(shots, 'e2e-saved.png') });
     await page.click('#ec-modal-actions button');
-    ok(await page.isHidden('#ec-dirty'), 'sin cambios pendientes tras guardar');
+    ok(await page.isHidden('#ec-dirty') && await page.isHidden('#ec-savebar'), 'sin cambios pendientes tras guardar');
 
     // Leer de nuevo desde el controlador: lo mismo, con los nombres conservados
     const before = await page.textContent('#ec-text');

@@ -93,5 +93,32 @@ eq(M.decode(pc(16, 5)), { type: 'PC', channel: 16, number: 5, value: 0 }, 'decod
     eq([e3.bank, where(e3)], [2, ['FS4:on']], 'PC 3 canal 2: banco 3 FS4');
 }
 
+// Enviado al controlador (FW 0.10.0): los toggles siguen al software, en todos los bancos
+{
+    const cfg = F.parseFile([
+        'PCRESET = ON', 'FS1 = CC 80', 'FS2 = CC 70 ON 10 OFF 90', 'FS3 = CC 82 MOMENTARY',
+        'FS4 = NOTE 38 TOGGLE', 'FS5 = PC 0', 'FS6 = PC 1'
+    ].join('\n')).config;
+    const mon = new M.Monitor();
+    eq(where(mon.applySent(cfg, cc(1, 80, 64), 0)), ['FS1:on'], '64 está más cerca de 127');
+    eq(mon.ledsOf(0)[0], true, 'FS1 encendido');
+    eq(mon.responded.size, 0, 'enviar no cuenta como respuesta');
+    eq(where(mon.applySent(cfg, cc(1, 80, 63), 0)), ['FS1:off'], '63 apaga');
+    eq(where(mon.applySent(cfg, cc(1, 70, 20), 0)), ['FS2:on'], 'ON 10 / OFF 90: 20 enciende');
+    eq(where(mon.applySent(cfg, cc(1, 70, 50), 0)), [], 'a igual distancia: nada');
+    eq(where(mon.applySent(cfg, cc(1, 82, 127), 0)), [], 'MOMENTARY no sigue');
+    eq(where(mon.applySent(cfg, cc(2, 80, 127), 0)), [], 'otro canal');
+    eq(where(mon.applySent(cfg, non(1, 38, 1), 0)), ['FS4:on'], 'nota');
+    eq(where(mon.applySent(cfg, noff(1, 38), 0)), ['FS4:off'], 'nota off');
+    eq(where(mon.applySent(cfg, pc(1, 1), 0)), ['FS6:on'], 'PC 1');
+    eq([mon.ledsOf(0)[4], mon.ledsOf(0)[5], mon.ledsOf(0)[1]], [false, true, false], 'radio y PCRESET');
+    eq(mon.log[0].sent, true, 'el registro lo marca como enviado');
+
+    const banks = F.parseFile(readFileSync(join(here, 'fixtures', 'ejemplo_bancos.txt'), 'utf8')).config;
+    const m2 = new M.Monitor();
+    m2.applySent(banks, cc(1, 84, 127), 0);
+    eq([m2.bank, m2.ledsOf(1)[0]], [0, true], 'actualiza el banco 2 sin cambiar el banco mostrado');
+}
+
 console.log(`${checks} checks, ${failures} failures`);
 process.exit(failures ? 1 : 0);

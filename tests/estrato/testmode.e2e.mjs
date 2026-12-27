@@ -38,8 +38,11 @@ await page.addInitScript(() => {
     localStorage.clear();
     const input = { id: 'in1', name: 'ESTRATO01', state: 'connected', onmidimessage: null, async open() { } };
     const other = { id: 'in2', name: 'IAC Bus 1', state: 'connected', onmidimessage: null, async open() { } };
+    window.__sent = [];
+    const out = { id: 'out1', name: 'ESTRATO01', state: 'connected', async open() { }, send(b) { window.__sent.push([...b]); } };
+    const outOther = { id: 'out2', name: 'IAC Bus 1', state: 'connected', async open() { }, send() { } };
     window.__midi = (bytes) => input.onmidimessage && input.onmidimessage({ data: new Uint8Array(bytes) });
-    navigator.requestMIDIAccess = async () => ({ inputs: new Map([['in2', other], ['in1', input]]), onstatechange: null });
+    navigator.requestMIDIAccess = async () => ({ inputs: new Map([['in2', other], ['in1', input]]), outputs: new Map([['out2', outOther], ['out1', out]]), onstatechange: null });
 });
 
 const send = (b) => page.evaluate((x) => window.__midi(x), b);
@@ -68,6 +71,25 @@ try {
     await send([0xB0, 99, 1]); await frame();
     ok(/no coincide/.test(await page.textContent('.ec-log li')), 'mensaje desconocido');
     if (shots) await page.screenshot({ path: join(shots, 'test-mode.png'), fullPage: false });
+
+    // Enviar a ESTRATO: sale por la salida del mismo nombre y los LEDs siguen como en el firmware
+    const sent = () => page.evaluate(() => window.__sent.splice(0));
+    ok(await page.$('.ec-send') !== null, 'bloque Enviar a ESTRATO');
+    ok(await page.$eval('.ec-send select', s => s.selectedOptions[0].textContent) === 'ESTRATO01', 'elige la salida ESTRATO01');
+    await page.selectOption('.ec-send .ec-field:nth-of-type(2) select', '0');   // copiar de FS1
+    await page.click('.ec-send-btn'); await frame();
+    ok(JSON.stringify(await sent()) === '[[176,80,127]]', 'envía CC 80 = 127 por el canal 1');
+    ok(await page.$('[data-fs="1"] .ec-led.on') !== null, 'FS1 prende su LED como en el equipo');
+    ok(/enviado a ESTRATO · FS1 · prende/.test(await page.textContent('.ec-log li.sent')), 'registro: enviado y quién lo sigue');
+    await page.fill('.ec-send-row .ec-field:nth-child(4) input', '0');
+    await page.click('.ec-send-btn'); await frame();
+    ok(JSON.stringify(await sent()) === '[[176,80,0]]' && await page.$('[data-fs="1"] .ec-led.on') === null, 'CC 80 = 0 apaga FS1');
+    await page.selectOption('.ec-send-row .ec-field:nth-child(1) select', 'PC');
+    await page.fill('.ec-send-row .ec-field:nth-child(3) input', '0');
+    await page.click('.ec-send-btn'); await frame();
+    ok(JSON.stringify(await sent()) === '[[192,0]]', 'envía PC 0');
+    ok(await page.$('[data-fs="5"] .ec-led.on') !== null && await page.$('[data-fs="6"] .ec-led.on') === null, 'PC 0: LED de FS5, se apaga el de FS6');
+    if (shots) await page.screenshot({ path: join(shots, 'test-mode-send.png'), fullPage: false });
 
     // Con bancos: un mensaje que solo existe en el banco 2 cambia el banco mostrado
     await page.click('#ec-mode-edit');
