@@ -584,7 +584,7 @@
     position: relative;
     aspect-ratio: 210 / 150;
     border-radius: 18px;
-    padding: 9% 6% 7% 9%;
+    padding: 9% 6% 7% 6%;
     background:
         radial-gradient(120% 60% at 30% 115%, rgba(142, 63, 138, 0.55) 0%, rgba(142, 63, 138, 0) 55%),
         linear-gradient(170deg, transparent 0 46%, rgba(142, 63, 138, 0.45) 47% 49%, transparent 50%),
@@ -640,28 +640,28 @@
 }
 
 .ec-exps {
-    position: absolute;
-    left: 0;
-    top: 34%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    transform: translateX(-35%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    margin-bottom: 0.8rem;
 }
 
 .ec-exp {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: auto auto;
     column-gap: 0.4rem;
     align-items: center;
     text-align: left;
-    background: rgba(9, 9, 12, 0.85);
+    background: linear-gradient(160deg, #2a1f1a 0%, #1d1512 100%);
     border: 1px solid rgba(233, 227, 217, 0.2);
-    border-radius: 8px;
-    padding: 0.35rem 0.6rem 0.35rem 0.45rem;
+    border-radius: 12px;
+    padding: 0.6rem 0.9rem 0.6rem 0.7rem;
+    column-gap: 0.7rem;
     color: var(--estrato-ink);
     cursor: pointer;
+    min-width: 0;
+    transition: var(--trans-fast);
 }
 
 .ec-exp:hover,
@@ -679,22 +679,25 @@
 
 .ec-jack {
     grid-row: span 2;
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: radial-gradient(circle, #000 0 35%, #9a9aa3 38% 60%, #5d5d66 62%);
 }
 
 .ec-exp-name {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 1px;
 }
 
 .ec-exp-sub {
-    font-size: 0.68rem;
-    color: var(--clr-text-muted);
+    font-size: 0.82rem;
+    color: rgba(233, 227, 217, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .ec-switches {
@@ -750,11 +753,22 @@
     box-shadow: none;
 }
 
+/* Sin función: atenuado, pero se lee qué hacer */
+.ec-fs.is-empty .ec-fs-name {
+    color: rgba(233, 227, 217, 0.55);
+    font-style: italic;
+    font-weight: 500;
+}
+
+.ec-fs.is-empty .ec-fs-cap {
+    opacity: 0.55;
+}
+
 .ec-fs-num {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.68rem;
     letter-spacing: 1.5px;
-    color: rgba(233, 227, 217, 0.55);
+    color: rgba(233, 227, 217, 0.72);
 }
 
 .ec-fs-name {
@@ -768,8 +782,9 @@
 }
 
 .ec-fs-sub {
-    font-size: 0.68rem;
-    color: rgba(233, 227, 217, 0.6);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: rgba(233, 227, 217, 0.78);
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -779,7 +794,7 @@
 
 .ec-fs-long {
     font-family: var(--font-mono);
-    font-size: 0.58rem;
+    font-size: 0.66rem;
     color: var(--estrato-plum-light);
     border: 1px solid rgba(201, 162, 201, 0.35);
     border-radius: 50px;
@@ -808,8 +823,8 @@
 }
 
 .ec-board-help {
-    font-size: 0.85rem;
-    color: var(--clr-text-dim);
+    font-size: 0.92rem;
+    color: var(--clr-text-muted);
     margin-top: 0.9rem;
     padding-left: 0.3rem;
 }
@@ -889,8 +904,9 @@
 }
 
 .ec-tab-dot {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
+    box-shadow: 0 0 8px rgba(201, 162, 201, 0.8);
     border-radius: 50%;
     background: var(--estrato-plum-light);
 }
@@ -925,8 +941,8 @@
 .ec-note,
 .ec-add-help,
 .ec-check small {
-    font-size: 0.8rem;
-    color: var(--clr-text-dim);
+    font-size: 0.84rem;
+    color: var(--clr-text-muted);
     line-height: 1.45;
 }
 
@@ -1256,16 +1272,13 @@
 /* --- Responsive --- */
 @media (max-width: 900px) {
     .ec-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .ec-board-wrap {
         position: static;
     }
 
-    .ec-board {
-        padding-left: 11%;
-    }
 }
 
 @media (max-width: 560px) {
@@ -1279,11 +1292,29 @@
         padding: 3rem 0.6rem 1.6rem 0.6rem;
     }
 
-    .ec-exps {
-        position: static;
-        transform: none;
-        flex-direction: row;
-        margin-bottom: 0.8rem;
+    .ec-exp {
+        padding: 0.5rem 0.6rem;
+        column-gap: 0.5rem;
+    }
+
+    .ec-exp-sub {
+        font-size: 0.74rem;
+    }
+
+    .ec-fs-sub {
+        font-size: 0.7rem;
+    }
+
+    .ec-panel {
+        padding: 1.2rem 1rem 1.4rem;
+    }
+
+    .ec-fs-name {
+        white-space: normal;
+        text-align: center;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
     }
 
     .ec-fs-name {
@@ -1336,4 +1367,272 @@
 .ec-log li.sent .ec-log-who {
     opacity: .85;
     font-style: italic;
+}
+
+/* --- Mejoras de uso (Editar) --- */
+
+/* Botones de un toque (CC típicos, CC libre) */
+.ec-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: -0.2rem 0 0.6rem;
+}
+
+.ec-quick-btn {
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--clr-text-main);
+    background: var(--clr-bg-surface);
+    border: 1px solid var(--clr-border-strong);
+    border-radius: 50px;
+    padding: 0.3rem 0.75rem;
+    cursor: pointer;
+}
+
+.ec-quick-btn:hover {
+    border-color: var(--estrato-plum-light);
+}
+
+.ec-quick-btn.is-sel {
+    background: rgba(142, 63, 138, 0.35);
+    border-color: var(--estrato-plum-light);
+}
+
+/* Curvas del pedal */
+.ec-curve {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.6rem;
+    align-items: center;
+}
+
+.ec-curve strong,
+.ec-curve span {
+    grid-column: 2;
+}
+
+.ec-curve-icon {
+    grid-row: span 2;
+    width: 40px;
+    height: 28px;
+}
+
+.ec-curve-icon path {
+    fill: none;
+    stroke: var(--estrato-plum-light);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.ec-curves {
+    grid-template-columns: 1fr;
+}
+
+/* Gráfico de respuesta del pedal */
+.ec-graph {
+    margin: 0.4rem 0 0.8rem;
+}
+
+.ec-graph svg {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    display: block;
+}
+
+.ec-graph-bg {
+    fill: rgba(255, 255, 255, 0.03);
+    stroke: var(--clr-border);
+}
+
+.ec-graph-guide {
+    stroke: rgba(233, 227, 217, 0.18);
+    stroke-dasharray: 3 3;
+}
+
+.ec-graph-line {
+    fill: none;
+    stroke: var(--estrato-plum-light);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.ec-graph text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: var(--clr-text-muted);
+}
+
+.ec-graph figcaption {
+    font-size: 0.84rem;
+    color: var(--clr-text-muted);
+    margin-top: 0.2rem;
+}
+
+/* Tiempo de la pisada larga */
+.ec-range input[type="range"] {
+    flex: 1;
+    accent-color: var(--estrato-plum);
+    cursor: pointer;
+}
+
+.ec-range-val {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    min-width: 4.5rem;
+    text-align: right;
+    color: var(--clr-text-main);
+}
+
+.ec-range-ends {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--clr-text-dim);
+    margin-right: 5.1rem;
+}
+
+/* Fila para pasar a otro switch o pedal (solo pantallas angostas) */
+.ec-jump {
+    display: none;
+    position: sticky;
+    top: 4.6rem;
+    z-index: 5;
+    gap: 0.3rem;
+    align-items: center;
+    justify-content: space-between;
+    margin: -0.5rem -0.5rem 1rem;
+    padding: 0.5rem;
+    background: var(--clr-bg-card);
+    border-bottom: 1px solid var(--clr-border);
+    scrollbar-width: none;
+}
+
+.ec-jump-group {
+    display: flex;
+    align-items: center;
+    background: var(--clr-bg-surface);
+    border: 1px solid var(--clr-border-strong);
+    border-radius: 50px;
+    padding: 2px;
+}
+
+.ec-jump-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 1px;
+    color: var(--clr-text-muted);
+    padding: 0 0.15rem 0 0.4rem;
+}
+
+.ec-jump-btn {
+    flex: 0 0 auto;
+    min-width: 1.6rem;
+    height: 1.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--clr-text-main);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    padding: 0 0.3rem;
+    cursor: pointer;
+}
+
+.ec-jump-gear {
+    border-color: var(--clr-border-strong);
+    background: var(--clr-bg-surface);
+}
+
+.ec-jump-btn.is-empty {
+    color: var(--clr-text-dim);
+}
+
+.ec-jump-btn.is-sel {
+    color: var(--estrato-ink);
+    background: rgba(142, 63, 138, 0.45);
+    border-color: var(--estrato-plum-light);
+}
+
+@media (max-width: 900px) {
+    .ec-jump {
+        display: flex;
+    }
+}
+
+/* Barra fija de cambios sin guardar */
+.ec-savebar {
+    position: fixed;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0.7rem 0.6rem 1.1rem;
+    background: rgba(20, 17, 22, 0.96);
+    border: 1px solid var(--estrato-plum-light);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+.ec-savebar-text {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+    color: var(--clr-text-main);
+}
+
+.ec-savebar-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f5b14c;
+    box-shadow: 0 0 10px rgba(245, 177, 76, 0.7);
+    flex: 0 0 auto;
+}
+
+.ec-savebar .btn {
+    white-space: nowrap;
+}
+
+.ec-page.has-savebar .ec-main {
+    padding-bottom: 6rem;
+}
+
+@media (max-width: 560px) {
+    .ec-savebar {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        transform: none;
+        gap: 0.6rem;
+        padding: 0.5rem 0.5rem 0.5rem 0.8rem;
+    }
+
+    .ec-savebar-text {
+        flex: 1;
+        font-size: 0.84rem;
+        line-height: 1.3;
+    }
+
+    .ec-savebar .btn {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.74rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .ec-jump-tag {
+        display: none;
+    }
+
+    .ec-jump-btn {
+        min-width: 1.45rem;
+    }
 }
