@@ -14,3 +14,6 @@ Los `.txt` de `fixtures/` son copias de `amatista-midi/config/`.
   (`estrato-config-monitor.js`).
 - `node tests/estrato/testmode.e2e.mjs [carpeta]`: la pestaña «Probar» en el navegador con un Web MIDI
   falso (no necesita la placa).
+- `node tests/estrato/edit.e2e.mjs [carpeta]`: la pestaña «Editar» en el navegador (textos de la pedalera,
+  LEDs, botones de un toque, aviso de CC repetido, gráfico del pedal con la cuenta del firmware,
+  resumen, segundos, barra de guardar y la fila del celular a 320 y 390 px). No necesita la placa.
