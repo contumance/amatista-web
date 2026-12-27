@@ -15,7 +15,7 @@
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Archivo:wght@800&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=13">
-    <link rel="stylesheet" href="estrato-config.css?v=4">
+    <link rel="stylesheet" href="estrato-config.css?v=5">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
 </head>
 
@@ -158,13 +158,13 @@
             <div class="ec-layout">
                 <!-- Pedalera -->
                 <section class="ec-board-wrap">
+                    <div class="ec-exps" id="ec-exps"></div>
                     <div class="ec-board" id="ec-board">
                         <div class="ec-board-top">
                             <span class="ec-port">MIDI OUT</span>
                             <span class="ec-port">USB</span>
                             <button class="ec-global-btn" id="ec-global-btn" data-ec="global-btn">Ajustes generales</button>
                         </div>
-                        <div class="ec-exps" id="ec-exps"></div>
                         <div class="ec-switches" id="ec-switches"></div>
                         <div class="ec-board-brand">ESTRATO</div>
                     </div>
@@ -200,6 +200,12 @@
         </div>
     </main>
 
+    <!-- Cambios sin guardar: siempre a mano mientras editas -->
+    <div class="ec-savebar" id="ec-savebar" role="status" hidden>
+        <span class="ec-savebar-text"><span class="ec-savebar-dot"></span><span data-ec="savebar">Tienes cambios sin guardar.</span></span>
+        <button class="btn btn-primary" id="ec-savebar-btn" data-ec="save">Guardar en ESTRATO</button>
+    </div>
+
     <!-- Diálogo de progreso / resultado -->
     <div class="ec-modal" id="ec-modal" hidden>
         <div class="ec-modal-card" role="dialog" aria-modal="true" aria-labelledby="ec-modal-title">
@@ -220,7 +226,7 @@
     <script src="script.js?v=16"></script>
     <script src="estrato-config-format.js?v=1"></script>
     <script src="estrato-config-monitor.js?v=2"></script>
-    <script src="estrato-config.js?v=4"></script>
+    <script src="estrato-config.js?v=5"></script>
 </body>
 
 </html>
