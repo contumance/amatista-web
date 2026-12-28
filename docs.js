@@ -163,6 +163,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 html += `</div>`;
             }
+            if (t.grav) {
+                // Oculto en producción hasta publicar (site-flags.js, FEATURES.grav).
+                const g = t.grav;
+                html += `<div class="manual-family" id="grav" data-feature="grav" style="margin-top: 60px;">`;
+                html += `<h2>${g.title}</h2>`;
+                html += `<p class="muted">${g.subtitle}</p>`;
+                html += `<div class="plugin-manual manual-aside grav-pdf">`;
+                html += `<h4>${g.pdfTitle}</h4><p>${g.pdfBody}</p>`;
+                html += `<div class="grav-pdf-buttons">`;
+                html += `<a class="btn btn-primary" href="assets/grav/GRAV_Manual_ES.pdf" download>${g.pdfEs}</a>`;
+                html += `<a class="btn btn-secondary" href="assets/grav/GRAV_Manual_EN.pdf" download>${g.pdfEn}</a>`;
+                html += `</div></div>`;
+                html += g.sections.join('');
+                html += `</div>`;
+            }
             secMan.innerHTML = html;
         }
 
