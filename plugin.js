@@ -1022,7 +1022,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 "assets/grav/grav_amp.jpg",
                 "assets/grav/grav_expert.jpg",
                 "assets/grav/grav_live.jpg",
-                "assets/grav/grav_career.jpg",
                 "assets/grav/grav_bass_card.jpg"
             ],
             price: "",
@@ -1142,7 +1141,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             points: [
                                 "LIVE: 6 footswitches, bancos y MIDI learn",
                                 "Afinador, A/B, deshacer y rehacer",
-                                "Carrera (objetivos que te enseñan el plugin) y BASS CARD: la carta de tu bajo para compartir"
+                                "BASS CARD: la carta de tu bajo para compartir, con su foto y tu gusto"
                             ]
                         }
                     ]
@@ -1209,7 +1208,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             points: [
                                 "LIVE: 6 footswitches, banks and MIDI learn",
                                 "Tuner, A/B, undo and redo",
-                                "Career (goals that teach you the plugin) and BASS CARD: your bass as a card to share"
+                                "BASS CARD: your bass as a card to share, with its photo and your taste"
                             ]
                         }
                     ]
