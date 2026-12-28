@@ -1028,6 +1028,7 @@ document.addEventListener('DOMContentLoaded', () => {
             price: "",
             downloadUrl: "",
             videoId: "",
+            docsHash: "#grav",
             manualPdf: {
                 es: "assets/grav/GRAV_Manual_ES.pdf",
                 en: "assets/grav/GRAV_Manual_EN.pdf"
@@ -1390,9 +1391,13 @@ document.addEventListener('DOMContentLoaded', () => {
             docsBtn.insertAdjacentElement('afterend', alt);
         }
         if (alt) {
-            alt.innerHTML = isEn
+            const other = isEn
                 ? `<a href="${data.manualPdf.es}" download>Manual en español (PDF)</a>`
                 : `<a href="${data.manualPdf.en}" download>Manual in English (PDF)</a>`;
+            const guide = data.docsHash
+                ? ` · <a href="docs.html${data.docsHash}">${isEn ? 'Quick guide' : 'Guía rápida'}</a>`
+                : '';
+            alt.innerHTML = other + guide;
         }
     }
 

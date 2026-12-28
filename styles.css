@@ -3314,3 +3314,11 @@ strong {
 .manual-alt-link a:hover {
     color: var(--clr-amethyst-light);
 }
+
+/* GRAV en docs.html: descarga del manual completo */
+.grav-pdf-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+}
