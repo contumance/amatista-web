@@ -1142,7 +1142,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             points: [
                                 "LIVE: 6 footswitches, bancos y MIDI learn",
                                 "Afinador, A/B, deshacer y rehacer",
-                                "Carrera, gaps de tono y BASS CARD: la carta de tu bajo para compartir"
+                                "Carrera (objetivos que te enseñan el plugin) y BASS CARD: la carta de tu bajo para compartir"
                             ]
                         }
                     ]
@@ -1209,7 +1209,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             points: [
                                 "LIVE: 6 footswitches, banks and MIDI learn",
                                 "Tuner, A/B, undo and redo",
-                                "Career, tone gaps and BASS CARD: your bass as a card to share"
+                                "Career (goals that teach you the plugin) and BASS CARD: your bass as a card to share"
                             ]
                         }
                     ]

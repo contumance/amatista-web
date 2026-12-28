@@ -54,7 +54,7 @@ window.docsTranslations.es.grav = {
 window.docsTranslations.en.grav = {
     "title": "GRAV dumb&amp;bass",
     "subtitle": "A bass processor for modern metal, made together with G F Fiebelkorn. Free. This is the quick guide; the full manual is a PDF.",
-    "pdfTitle": "Full manual (PDF, 47 pages)",
+    "pdfTitle": "Full manual (PDF, 45 pages)",
     "pdfBody": "Every pedal, amp and knob explained, with screenshots, factory presets, tone tips and troubleshooting.",
     "pdfEs": "Descargar en español",
     "pdfEn": "Download in English",
