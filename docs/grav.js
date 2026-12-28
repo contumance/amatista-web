@@ -5,7 +5,7 @@ window.docsTranslations = window.docsTranslations || { es: {}, en: {} };
 window.docsTranslations.es.grav = {
     "title": "GRAV dumb&amp;bass",
     "subtitle": "Procesador de bajo para metal moderno, creado junto a G F Fiebelkorn. Gratis. Esta es la guía rápida; el manual completo está en PDF.",
-    "pdfTitle": "Manual completo (PDF, 47 páginas)",
+    "pdfTitle": "Manual completo (PDF, 46 páginas)",
     "pdfBody": "Cada pedal, amp y perilla explicados, con capturas, presets de fábrica, consejos de tono y solución de problemas.",
     "pdfEs": "Descargar en español",
     "pdfEn": "Download in English",
@@ -54,7 +54,7 @@ window.docsTranslations.es.grav = {
 window.docsTranslations.en.grav = {
     "title": "GRAV dumb&amp;bass",
     "subtitle": "A bass processor for modern metal, made together with G F Fiebelkorn. Free. This is the quick guide; the full manual is a PDF.",
-    "pdfTitle": "Full manual (PDF, 47 pages)",
+    "pdfTitle": "Full manual (PDF, 44 pages)",
     "pdfBody": "Every pedal, amp and knob explained, with screenshots, factory presets, tone tips and troubleshooting.",
     "pdfEs": "Descargar en español",
     "pdfEn": "Download in English",
