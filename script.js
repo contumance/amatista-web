@@ -161,7 +161,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 pluginFamilies.forEach(family => {
                     const fCats = (family.getAttribute('data-family-cats') || '').split(/\s+/);
-                    if (fCats.includes(targetCategory)) {
+                    // Una familia se ve si tiene alguna tarjeta de esa pestaña que no esté oculta
+                    // por una bandera (site-flags.js): la de Colaboraciones suma GRAV a Bajo y Gratis.
+                    const flags = window.AMATISTA_FLAGS || {};
+                    const hasCard = Array.from(family.querySelectorAll('.plugin-card[data-categories]')).some(card => {
+                        const feature = card.getAttribute('data-feature');
+                        if (feature && flags[feature] === false) return false;
+                        return (card.getAttribute('data-categories') || '').split(/\s+/).includes(targetCategory);
+                    });
+                    if (fCats.includes(targetCategory) && hasCard) {
                         family.classList.remove('is-hidden');
                     } else {
                         family.classList.add('is-hidden');
@@ -258,6 +266,11 @@ document.addEventListener('DOMContentLoaded', () => {
             "desc-syko": "La colaboración definitiva con SYKO Cabs. Un ecosistema completo, 4 amps, cabs, efectos y un set de herramientas suficiente para construir tu sonido moderno de guitarras, tanto en estudio como en vivo.",
             "feat-syko-1": "Suite completa (Plugin y Standalone)",
             "feat-syko-2": "Versatilidad total desde tonos cleans hasta highgain",
+            "desc-grav": "Junto a G F Fiebelkorn: un procesador de bajo para metal moderno que escucha tu bajo, aprende cómo tocas y arma cuatro sonidos a tu medida.",
+            "feat-grav-1": "Escaneo del bajo y sonidos hechos a medida",
+            "feat-grav-2": "10 pedales con drive multibanda, 3 amps y cargador de IR",
+            "os-grav": "Windows / macOS · VST3, AU y Standalone",
+            "btn-grav-manual": "Manual (PDF)",
 
             "os-win-only": "Solo Windows (macOS próximamente)",
             "os-win-mac": "Windows / macOS (Unsigned)",
@@ -421,6 +434,11 @@ document.addEventListener('DOMContentLoaded', () => {
             "desc-syko": "The ultimate collaboration with SYKO Cabs. A complete ecosystem, 4 amps, cabs, effects and an essential toolset to build your modern guitar tone, both in the studio and live.",
             "feat-syko-1": "Complete suite (Plugin and Standalone)",
             "feat-syko-2": "Total versatility from clean tones to high gain",
+            "desc-grav": "With G F Fiebelkorn: a bass processor for modern metal that listens to your bass, learns how you play and builds four sounds made for it.",
+            "feat-grav-1": "Bass scan and sounds made for your bass",
+            "feat-grav-2": "10 pedals with a multiband drive, 3 amps and an IR loader",
+            "os-grav": "Windows / macOS · VST3, AU and Standalone",
+            "btn-grav-manual": "Manual (PDF)",
 
             "os-win-only": "Windows only (macOS coming soon)",
             "os-win-mac": "Windows / macOS (Unsigned)",
@@ -528,6 +546,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (translations[lang] && translations[lang][translationKey]) {
                 el.innerHTML = translations[lang][translationKey];
             }
+        });
+
+        // Manual de GRAV en PDF: el del idioma elegido.
+        document.querySelectorAll('[data-grav-manual]').forEach(el => {
+            el.setAttribute('href', lang === 'en' ? 'assets/grav/GRAV_Manual_EN.pdf' : 'assets/grav/GRAV_Manual_ES.pdf');
         });
     }
 

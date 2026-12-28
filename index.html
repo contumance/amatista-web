@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <script src="site-flags.js?v=3"></script>
+    <script src="site-flags.js?v=5"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amatista Efectos - High End Modern Audio Plugins</title>
     <meta name="description" content="Amatista Efectos: Premium audio plugins for modern and low-tuned guitar tones.">
@@ -12,7 +12,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Archivo:wght@800&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=13">
+    <link rel="stylesheet" href="styles.css?v=15">
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
 </head>
 
@@ -99,7 +99,7 @@
                 <div id="catalog-pane" class="tab-pane active fade-in-section is-visible">
 
                     <!-- 1. Colaboraciones Especiales -->
-                    <div class="plugin-family" data-family-cats="tab-todos tab-guitar tab-collab">
+                    <div class="plugin-family" data-family-cats="tab-todos tab-guitar tab-collab tab-bass tab-free">
                         <h3 class="family-title" data-i18n="family-collab">Colaboraciones <span
                                 class="highlight">Especiales</span></h3>
                         <div class="plugins-grid">
@@ -133,6 +133,39 @@
                                                 data-i18n="btn-learn-more">Ver más</a>
                                             <a href="plugin.html?id=syko-one" class="btn btn-primary btn-block"
                                                 data-i18n="btn-buy">Adquirir</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- GRAV dumb&bass (oculto en producción: site-flags.js, FEATURES.grav) -->
+                            <div class="plugin-card plugin-card-featured" data-accent="grav" data-feature="grav"
+                                data-categories="tab-todos tab-bass tab-collab tab-free">
+                                <div class="plugin-image-container">
+                                    <img src="assets/grav/grav_sound.jpg" alt="GRAV dumb&amp;bass Plugin" class="plugin-img"
+                                        loading="lazy" decoding="async">
+                                    <div class="overlay-glow"></div>
+                                </div>
+                                <div class="plugin-info">
+                                    <h3>GRAV dumb&amp;bass <span class="tag tag-free" data-i18n="tag-free">Gratis</span></h3>
+                                    <p data-i18n="desc-grav">Junto a G F Fiebelkorn: un procesador de bajo para metal
+                                        moderno que escucha tu bajo, aprende cómo tocas y arma cuatro sonidos a tu
+                                        medida.</p>
+                                    <ul class="features">
+                                        <li data-i18n="feat-grav-1">Escaneo del bajo y sonidos hechos a medida</li>
+                                        <li data-i18n="feat-grav-2">10 pedales con drive multibanda, 3 amps y cargador de IR</li>
+                                    </ul>
+                                    <div class="plugin-action">
+                                        <div class="plugin-meta-row">
+                                            <div class="price-free" data-i18n="tag-free">Gratis</div>
+                                            <p class="os-alert">
+                                                <span data-i18n="os-grav">Windows / macOS · VST3, AU y Standalone</span>
+                                            </p>
+                                        </div>
+                                        <div class="plugin-buttons-row">
+                                            <a href="plugin.html?id=grav" class="btn btn-secondary btn-block"
+                                                data-i18n="btn-learn-more">Ver más</a>
+                                            <a href="assets/grav/GRAV_Manual_ES.pdf" class="btn btn-primary btn-block"
+                                                data-grav-manual download data-i18n="btn-grav-manual">Manual (PDF)</a>
                                         </div>
                                     </div>
                                 </div>
@@ -522,7 +555,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=16"></script>
+    <script src="script.js?v=17"></script>
 </body>
 
 </html>

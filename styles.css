@@ -920,6 +920,13 @@ strong {
     background: radial-gradient(circle, rgba(168, 85, 247, 0.5) 0%, transparent 70%);
 }
 
+.plugin-card[data-accent="grav"] .overlay-glow {
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.45) 0%, rgba(157, 78, 221, 0.3) 50%, transparent 72%);
+    opacity: 0.25;
+}
+
 .plugin-card[data-accent="granate"] .overlay-glow {
     background: radial-gradient(circle, rgba(239, 68, 68, 0.5) 0%, transparent 70%);
 }
@@ -3289,4 +3296,29 @@ strong {
     .estrato-doc-cta {
         display: none;
     }
+}
+
+/* Link al manual en el otro idioma (plugin.html, plugins con manualPdf) */
+.manual-alt-link {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.88rem;
+}
+
+.manual-alt-link a {
+    color: var(--clr-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.manual-alt-link a:hover {
+    color: var(--clr-amethyst-light);
+}
+
+/* GRAV en docs.html: descarga del manual completo */
+.grav-pdf-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
 }

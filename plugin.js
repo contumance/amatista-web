@@ -1006,6 +1006,216 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         },
+        "grav": {
+            // Oculto en producción hasta que se publique (site-flags.js, FEATURES.grav).
+            id: "grav",
+            // false = sin descarga todavía (se muestra "Descarga próximamente" y el manual).
+            // Al publicar: true y downloadUrl con el link de descarga.
+            isReleased: false,
+            badgeClass: "tag-free",
+            osWinOnly: false,
+            images: [
+                "assets/grav/grav_sound.jpg",
+                "assets/grav/grav_build.jpg",
+                "assets/grav/grav_fx.jpg",
+                "assets/grav/grav_drive.jpg",
+                "assets/grav/grav_amp.jpg",
+                "assets/grav/grav_expert.jpg",
+                "assets/grav/grav_live.jpg",
+                "assets/grav/grav_career.jpg",
+                "assets/grav/grav_bass_card.jpg"
+            ],
+            price: "",
+            downloadUrl: "",
+            videoId: "",
+            docsHash: "#grav",
+            manualPdf: {
+                es: "assets/grav/GRAV_Manual_ES.pdf",
+                en: "assets/grav/GRAV_Manual_EN.pdf"
+            },
+            comingSoon: {
+                es: {
+                    title: "Descarga próximamente",
+                    desc: "GRAV es gratis y está en su etapa final de pruebas. Mientras tanto, puedes descargar el manual de usuario y recorrer todo lo que hace.",
+                    button: "Descarga próximamente",
+                    badge: "Gratis · Próximamente"
+                },
+                en: {
+                    title: "Download coming soon",
+                    desc: "GRAV is free and in its final round of testing. In the meantime, you can download the user manual and explore everything it does.",
+                    button: "Download coming soon",
+                    badge: "Free · Coming soon"
+                }
+            },
+            translations: {
+                es: {
+                    badge: "Gratis",
+                    ctaText: "Descargar Gratis",
+                    osText: "Windows / macOS · VST3, AU (macOS) y Standalone",
+                    title: "GRAV dumb&amp;bass",
+                    family: "Colaboraciones · Amatista × G F Fiebelkorn",
+                    description: "Un procesador de bajo para metal moderno, y para todo lo que toques con cuatro, cinco, seis o más cuerdas, creado junto a <a href='https://www.instagram.com/gffkorn/' target='_blank' rel='noopener'>G F Fiebelkorn</a>.<br><br>Su idea es simple: <strong>tú tocas y el plugin se adapta.</strong> La primera vez, GRAV escucha tu bajo, aprende sus cuerdas, su salida, su tono y cómo tocas. Después te pregunta qué música tocas y arma cuatro sonidos para tu bajo: <strong>CLEAN</strong>, <strong>GRIT</strong>, <strong>HEAVY</strong> y <strong>STACK</strong>. Desde ahí, cada perilla está a mano si quieres afinar el detalle.",
+                    features: [
+                        "Escanea tu bajo y arma cuatro sonidos a tu medida (BUILD MY SOUND)",
+                        "SHAPE IT: más graves, más gruñido, más clank… sin tocar una perilla",
+                        "10 pedales con drive multibanda de 4 modelos, 3 amps y cargador de IR",
+                        "EXPERT: tres canales en paralelo con mezclador y crossover",
+                        "Gratis, en español e inglés"
+                    ]
+                },
+                en: {
+                    badge: "Free",
+                    ctaText: "Download Free",
+                    osText: "Windows / macOS · VST3, AU (macOS) and Standalone",
+                    title: "GRAV dumb&amp;bass",
+                    family: "Collaborations · Amatista × G F Fiebelkorn",
+                    description: "A bass processor for modern metal, and for everything else you play with four, five, six or more strings, made together with <a href='https://www.instagram.com/gffkorn/' target='_blank' rel='noopener'>G F Fiebelkorn</a>.<br><br>Its main idea is simple: <strong>you play and the plugin adapts.</strong> The first time, GRAV listens to your bass and learns its strings, output, tone and how you play. Then it asks what music you play and builds four sounds for your bass: <strong>CLEAN</strong>, <strong>GRIT</strong>, <strong>HEAVY</strong> and <strong>STACK</strong>. From there, every knob is at hand if you want to fine-tune.",
+                    features: [
+                        "Scans your bass and builds four sounds made for it (BUILD MY SOUND)",
+                        "SHAPE IT: more low end, more growl, more clank… without touching a knob",
+                        "10 pedals with a 4-model multiband drive, 3 amps and an IR loader",
+                        "EXPERT: three parallel channels with a mixer and a crossover",
+                        "Free, in English and Spanish"
+                    ]
+                }
+            },
+            pedalSpecs: {
+                es: {
+                    badge: "BASS · PLUG AND PLAY",
+                    title: "Todo lo que trae <span class='highlight'>GRAV</span>",
+                    subtitle: "Un rig completo de bajo que empieza escuchando cómo suenas tú.",
+                    cards: [
+                        {
+                            name: "YOUR SOUND",
+                            tag: "Plug & Play",
+                            desc: "Enchufas, tocas y GRAV arma tu sonido:",
+                            points: [
+                                "Escaneo: cuerdas, afinación, salida, tono y cómo tocas (púa, dedos, slap)",
+                                "Eliges tus estilos y BUILD MY SOUND arma CLEAN, GRIT, HEAVY y STACK",
+                                "Cada preset se adapta a tu bajo; un perfil por bajo"
+                            ]
+                        },
+                        {
+                            name: "SHAPE IT y tu gusto",
+                            tag: "Aprende de ti",
+                            desc: "Ajustas en palabras, no en perillas:",
+                            points: [
+                                "Seis stats: LOW END, GROWL, CLANK, DRIVE, SQUASH y TIGHT",
+                                "GRAV aprende de los sonidos que conservas y te sugiere presets",
+                                "Todo queda en tu computadora: no se envía nada"
+                            ]
+                        },
+                        {
+                            name: "FX",
+                            tag: "10 pedales",
+                            desc: "Una pedalera que puedes reordenar, antes del amp o en el FX LOOP:",
+                            points: [
+                                "GATE, COMP (OPTO / FET), OCTAVE, BOOST, CHORUS, WAH, GRANATE, FILTER y POLY SHIFT",
+                                "DRIVE multibanda: los graves limpios, la distorsión arriba",
+                                "Cuatro modelos de drive, entre ellos CARNAGE (con permiso de Atlantic Electronics)"
+                            ]
+                        },
+                        {
+                            name: "AMP & CAB",
+                            tag: "3 voces + IR",
+                            desc: "El amp y la caja, con la toma directa (DI) a mano:",
+                            points: [
+                                "VINTAGE, MODERN y SOLID STATE",
+                                "Cargador de IR con mezcla y filtros; cinco IRs de caja GFF Mix",
+                                "Busca y carga IRs de TONE3000 desde el plugin"
+                            ]
+                        },
+                        {
+                            name: "EXPERT",
+                            tag: "3 canales",
+                            desc: "El rig de bajo moderno, en paralelo y alineado:",
+                            points: [
+                                "CH1 CLEAN (comp + EQ), CH2 GRIT (segundo amp y caja), CH3 la cadena completa",
+                                "Mezclador por canal y crossover para separar graves y agudos",
+                                "MASTER EQ, limitador de salida y DRIVE EQ"
+                            ]
+                        },
+                        {
+                            name: "LIVE y extras",
+                            tag: "Escenario",
+                            desc: "Para tocar en vivo y para jugar:",
+                            points: [
+                                "LIVE: 6 footswitches, bancos y MIDI learn",
+                                "Afinador, A/B, deshacer y rehacer",
+                                "Carrera, gaps de tono y BASS CARD: la carta de tu bajo para compartir"
+                            ]
+                        }
+                    ]
+                },
+                en: {
+                    badge: "BASS · PLUG AND PLAY",
+                    title: "Everything in <span class='highlight'>GRAV</span>",
+                    subtitle: "A complete bass rig that starts by listening to how you sound.",
+                    cards: [
+                        {
+                            name: "YOUR SOUND",
+                            tag: "Plug & Play",
+                            desc: "Plug in, play and GRAV builds your sound:",
+                            points: [
+                                "Scan: strings, tuning, output, tone and how you play (pick, fingers, slap)",
+                                "Choose your styles and BUILD MY SOUND makes CLEAN, GRIT, HEAVY and STACK",
+                                "Every preset adapts to your bass; one profile per bass"
+                            ]
+                        },
+                        {
+                            name: "SHAPE IT and your taste",
+                            tag: "Learns from you",
+                            desc: "Tweak in words, not knobs:",
+                            points: [
+                                "Six stats: LOW END, GROWL, CLANK, DRIVE, SQUASH and TIGHT",
+                                "GRAV learns from the sounds you keep and suggests presets",
+                                "Everything stays on your computer: nothing is sent"
+                            ]
+                        },
+                        {
+                            name: "FX",
+                            tag: "10 pedals",
+                            desc: "A pedalboard you can reorder, before the amp or in the FX LOOP:",
+                            points: [
+                                "GATE, COMP (OPTO / FET), OCTAVE, BOOST, CHORUS, WAH, GRANATE, FILTER and POLY SHIFT",
+                                "Multiband DRIVE: clean lows, distortion on top",
+                                "Four drive models, including CARNAGE (with Atlantic Electronics' permission)"
+                            ]
+                        },
+                        {
+                            name: "AMP & CAB",
+                            tag: "3 voices + IR",
+                            desc: "The amp and the cab, with the direct (DI) signal at hand:",
+                            points: [
+                                "VINTAGE, MODERN and SOLID STATE",
+                                "IR loader with mix and filters; five GFF Mix cab IRs",
+                                "Browse and load TONE3000 IRs from the plugin"
+                            ]
+                        },
+                        {
+                            name: "EXPERT",
+                            tag: "3 channels",
+                            desc: "The modern bass rig, in parallel and time-aligned:",
+                            points: [
+                                "CH1 CLEAN (comp + EQ), CH2 GRIT (second amp and cab), CH3 the full chain",
+                                "Per-channel mixer and a crossover to split lows and highs",
+                                "MASTER EQ, output limiter and DRIVE EQ"
+                            ]
+                        },
+                        {
+                            name: "LIVE and extras",
+                            tag: "Stage",
+                            desc: "For playing live, and for fun:",
+                            points: [
+                                "LIVE: 6 footswitches, banks and MIDI learn",
+                                "Tuner, A/B, undo and redo",
+                                "Career, tone gaps and BASS CARD: your bass as a card to share"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
         "granate": {
             id: "granate",
             badgeClass: "tag-free",
@@ -1157,7 +1367,38 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         renderActionBox(lang);
+        renderManualLinks(lang);
         renderSpecs(lang);
+    }
+
+    // Manual descargable en PDF (data.manualPdf): el botón baja el del idioma de la página
+    // y un link chico ofrece el otro idioma.
+    function renderManualLinks(lang) {
+        if (!data.manualPdf) return;
+        const isEn = lang === 'en';
+        const docsBtn = document.getElementById('pg-docs-btn');
+        if (docsBtn) {
+            docsBtn.href = data.manualPdf[isEn ? 'en' : 'es'];
+            docsBtn.setAttribute('download', '');
+            docsBtn.removeAttribute('data-i18n');
+            docsBtn.innerHTML = isEn ? 'Download the manual (PDF)' : 'Descargar el manual (PDF)';
+        }
+        let alt = document.getElementById('pg-manual-alt');
+        if (!alt && docsBtn) {
+            alt = document.createElement('p');
+            alt.id = 'pg-manual-alt';
+            alt.className = 'manual-alt-link';
+            docsBtn.insertAdjacentElement('afterend', alt);
+        }
+        if (alt) {
+            const other = isEn
+                ? `<a href="${data.manualPdf.es}" download>Manual en español (PDF)</a>`
+                : `<a href="${data.manualPdf.en}" download>Manual in English (PDF)</a>`;
+            const guide = data.docsHash
+                ? ` · <a href="docs.html${data.docsHash}">${isEn ? 'Quick guide' : 'Guía rápida'}</a>`
+                : '';
+            alt.innerHTML = other + guide;
+        }
     }
 
     function renderSpecs(lang) {
@@ -1399,29 +1640,31 @@ document.addEventListener('DOMContentLoaded', () => {
             if (purchaseContainer) purchaseContainer.style.display = 'none';
             if (downloadSection) downloadSection.style.display = 'none';
 
+            // Textos por plugin (data.comingSoon); si no tiene, los del lanzamiento de SYKO One.
+            const cs = data.comingSoon ? (data.comingSoon[lang] || data.comingSoon['es']) : {
+                title: lang === 'en' ? 'Coming Soon: Launch 11/11' : 'Próximamente lanzamiento 11/11',
+                desc: lang === 'en'
+                    ? 'SYKO One will be available for purchase and download on November 11th. In the meantime, you can explore the user manual and technical specifications below.'
+                    : 'SYKO One estará disponible para adquisición y descarga a partir del 11 de Noviembre. Mientras tanto, puedes explorar las especificaciones y el manual de usuario a continuación.',
+                button: lang === 'en' ? 'Available on 11/11' : 'Próximamente lanzamiento 11/11',
+                badge: lang === 'en' ? 'Coming Soon (11/11)' : 'Próximamente (11/11)'
+            };
+
             if (comingSoonContainer) {
                 comingSoonContainer.style.display = 'block';
                 comingSoonContainer.innerHTML = `
                     <div class="coming-soon-box">
                         <div class="coming-soon-icon">🚀</div>
-                        <h3 class="coming-soon-title">
-                            ${lang === 'en' ? 'Coming Soon: Launch 11/11' : 'Próximamente lanzamiento 11/11'}
-                        </h3>
-                        <p class="coming-soon-desc">
-                            ${lang === 'en'
-                        ? 'SYKO One will be available for purchase and download on November 11th. In the meantime, you can explore the user manual and technical specifications below.'
-                        : 'SYKO One estará disponible para adquisición y descarga a partir del 11 de Noviembre. Mientras tanto, puedes explorar las especificaciones y el manual de usuario a continuación.'}
-                        </p>
-                        <button class="btn btn-primary btn-block btn-coming-soon" disabled>
-                            ${lang === 'en' ? 'Available on 11/11' : 'Próximamente lanzamiento 11/11'}
-                        </button>
+                        <h3 class="coming-soon-title">${cs.title}</h3>
+                        <p class="coming-soon-desc">${cs.desc}</p>
+                        <button class="btn btn-primary btn-block btn-coming-soon" disabled>${cs.button}</button>
                     </div>
                 `;
             }
 
             const badgeEl = document.getElementById('pg-badge');
             if (badgeEl) {
-                badgeEl.innerHTML = lang === 'en' ? 'Coming Soon (11/11)' : 'Próximamente (11/11)';
+                badgeEl.innerHTML = cs.badge;
             }
             return;
         }
@@ -1582,7 +1825,7 @@ document.addEventListener('DOMContentLoaded', () => {
         priceContainer.style.display = 'none';
     }
 
-    if (data.docsHash) {
+    if (data.docsHash && !data.manualPdf) {
         document.getElementById('pg-docs-btn').href = `docs.html${data.docsHash}`;
     }
 
